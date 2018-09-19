@@ -8,7 +8,7 @@ Pyparsing 2.3.0
 - fix inconsistencies in ParseResults structure-building which may break some current code
 
 Pyparsing 2.2.2
-- add LICENSE, CONTRIBUTING, and CODE_OF_CONDUCT files to repo, and include in source tarball
+- add LICENSE, CONTRIBUTING, and CODE_OF_CONDUCT files to repo, and include in source tarball on PyPI
 - fix issue with ParseResults returned from a parse action in another level of ParseResults (may have to move to 2.3.0)
 - fix ParseResult returned from SkipTo to be consistent (may have to move to 2.3.0)
 - convert IndexError's raised in parse actions to ParseExceptions that wrap the original IndexError (may have to move to 2.3.0)
