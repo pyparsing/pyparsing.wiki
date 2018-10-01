@@ -5,7 +5,11 @@ Pyparsing 3.0.0
 - PEP8 the API (will break lots of stuff)
 
 Pyparsing 2.3.0
-- fixing inconsistencies in ParseResults structure-building which may break some current code:
+- fixing inconsistencies in ParseResults structure-building and exceptions which may break some current code:
+  - convert IndexError's raised in parse actions to ParseExceptions that wrap the original IndexError
+      Since IndexError sometimes occurs as part of pyparsing's normal parsing logic, IndexErrors that are raised
+      during a parse action may get reinterpreted as parsing errors. To retain the information from the IndexError,
+      these exceptions will now be raised as ParseExceptions that reference the original IndexError.
   - fix issue with ParseResults returned from a parse action in another level of ParseResults
       Occurs when a parse action is called and it returns the same tokens passed in:
           def parseAction(parse_string, locn, tokens):
