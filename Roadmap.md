@@ -23,7 +23,6 @@ Pyparsing 2.3.0
 - add unicode forms of printables, alphas, nums, etc.; probably as part of a pyparsing_unicode namespace class, similar to pyparsing_common
 - migrate docstrings from epydoc to sphinx, to support upload to readthedocs; maybe publish epydoc2sphinx pyparsing example in examples directory
 - conditionAsParseAction
-- `__format__` for ParseResults
 - drop support for Python 2.6
 
 Pyparsing 2.2.2 (released September 30, 2018)
