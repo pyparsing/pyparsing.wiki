@@ -4,8 +4,13 @@ Pyparsing 3.0.0
 - drop support for Python 2.x
 - PEP8 the API (will break lots of stuff)
 
+Pyparsing 2.3.next
+- migrate docstrings from epydoc to sphinx, to support upload to readthedocs; maybe publish epydoc2sphinx pyparsing example in examples directory
+- conditionAsParseAction
+- drop support for Python 2.6
+
 Pyparsing 2.3.0
-- fixing inconsistencies in ParseResults structure-building and exceptions which may break some current code:
+- Note: _these changes may break some current code_. Fixing inconsistencies in ParseResults structure-building and exceptions:
   - convert IndexError's raised in parse actions to ParseExceptions that wrap the original IndexError
       Since IndexError sometimes occurs as part of pyparsing's normal parsing logic, IndexErrors that are raised
       during a parse action may get reinterpreted as parsing errors. To retain the information from the IndexError,
@@ -19,11 +24,8 @@ Pyparsing 2.3.0
       if the parse action returns None. To prepare for this fix, remove any return statements in your parse actions
       that simply return the given tokens.
 
-- add PrecededBy for lookbehind expression (complement to FollowedBy)
 - add unicode forms of printables, alphas, nums, etc.; probably as part of a pyparsing_unicode namespace class, similar to pyparsing_common
-- migrate docstrings from epydoc to sphinx, to support upload to readthedocs; maybe publish epydoc2sphinx pyparsing example in examples directory
-- conditionAsParseAction
-- drop support for Python 2.6
+- add PrecededBy for lookbehind expression (complement to FollowedBy)
 
 Pyparsing 2.2.2 (released September 30, 2018)
 - add LICENSE and CODE_OF_CONDUCT files to repo, and include in source tarball on PyPI
