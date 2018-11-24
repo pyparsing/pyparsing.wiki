@@ -10,4 +10,4 @@ Also, there is [this fascinating SlideShare presentation](https://www.slideshare
 
 ## Acknowledgments
 
-Special thanks to [JetBrains](https://www.jetbrains.com/) for providing a development license for their suite of products, in support of this open source project!
+Special thanks to [JetBrains](https://www.jetbrains.com/) for providing a full professional development license for their suite of products, in support of this open source project!
