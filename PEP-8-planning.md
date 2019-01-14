@@ -23,6 +23,7 @@ migration path for existing pyparsing users. These include:
     - `commonHTMLentity` -> `CommonHtmlEntity`
     - `restOfLine` -> `RestOfLine`
     - `commaSeparatedList` -> `CommaSeparatedList`
+    - `ungroup` -> `Ungroup`
 
    Method argument names in synonyms will be retained as-is, while 
    argument names in new classes will be PEP-8.
@@ -41,6 +42,7 @@ migration path for existing pyparsing users. These include:
     - `line`
     - `alphas8bit` (may be deprecated in favor of `pyparsing_unicode.Latin1.alphas`)
     - `punc8bit` (may be deprecated in favor of `pyparsing_unicode.Latin1.printables`)
+    - `srange`
 
  - renaming (with retained synonyms):
     - `quotedString` -> `quoted_string`
@@ -60,19 +62,15 @@ migration path for existing pyparsing users. These include:
     - `withAttribute` -> `with_attribute`
     - `withClass` -> `with_class`
     - `replaceHTMLentity` -> `replace_html_entity`
- 
+    - `cStyleComment` -> `c_style_comment`
+    - `cppStyleComment` -> `cpp_style_comment`
+    - `htmlComment` -> `html_comment`
+    - `dblSlashComment` -> `dbl_slash_comment`
+    - `javaStyleComment` -> `java_style_comment`
+    - `pythonStyleComment` -> `python_style_comment`
+
  - deprecate
     - `empty`, `lineStart`, `lineEnd`, `stringStart`, `stringEnd` - these module-level
       names are just predefined instances for classes `Empty`, `LineStart`, etc., and 
       can be replaced with in-place instantiation of their respective classes
- 
- - TBD
-   - `ungroup`
-   - `srange`
-   - `cStyleComment`
-   - `cppStyleComment`
-   - `htmlComment`
-   - `dblSlashComment`
-   - `javaStyleComment`
-   - `pythonStyleComment`
-  
+   
