@@ -2,7 +2,8 @@ Migration of Pyparsing's API over to PEP-8 will be a multi-step process,
 involving synonym definitions of many methods, method arguments, and module-level variables to provide a 
 migration path for existing pyparsing users. These include:
 
- - no change to existing class names, as they are already PEP-8 compliant
+ - no change to existing class names, as they are already PEP-8 compliant; constructor
+   arguments that are camel case will be duplicated with current naming and PEP-8 naming
 
  - no change to `pyparsing_unicode` or `pyparsing_common`; even though these are classes, their intent is
    to serve as module-like namespaces, so they will retain module naming style
@@ -55,8 +56,6 @@ migration path for existing pyparsing users. These include:
     - `matchOnlyAtCol` -> `match_only_at_col`
     - `replaceWith` -> `replace_with`
     - `tokenMap` -> `token_map`
-    - `upcaseTokens` -> `upcase_tokens`
-    - `downcaseTokens` -> `downcase_tokens`
     - `makeHTMLTags` -> `make_html_tags`
     - `makeXMLTags` -> `make_xml_tags`
     - `withAttribute` -> `with_attribute`
@@ -68,9 +67,25 @@ migration path for existing pyparsing users. These include:
     - `dblSlashComment` -> `dbl_slash_comment`
     - `javaStyleComment` -> `java_style_comment`
     - `pythonStyleComment` -> `python_style_comment`
-
+    - `pyparsing_common` methods:
+      - `convertToFloat` -> `convert_to_float`
+      - `convertToInteger` -> `convert_to_integer`
+      - `upcaseTokens` -> `upcase_tokens`
+      - `downcaseTokens` -> `downcase_tokens`
+      
  - deprecate
     - `empty`, `lineStart`, `lineEnd`, `stringStart`, `stringEnd` - these module-level
       names are just predefined instances for classes `Empty`, `LineStart`, etc., and 
       can be replaced with in-place instantiation of their respective classes
+    - `upcaseTokens` -> `pyparsing_common.upcase_tokens`
+    - `downcaseTokens` -> `pyparsing_common.downcase_tokens`
+
+ - other PEP-8 considerations:
+    - whitespace
+       - spaces after opening '('s and before closing ')'s will be deleted
+       - commas in argument and name lists will changed from `a,b,c` to `a, b, c`
+    - blank lines
+       - no special effort to add blank lines before classes or methods
+    - line length
+       - no effort to adhere to 78-character line limit
    
