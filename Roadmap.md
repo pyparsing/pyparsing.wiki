@@ -5,9 +5,12 @@ Pyparsing 3.0.0
 - PEP8 the API (will break lots of stuff)
 
 Pyparsing 2.3.next
-- migrate docstrings from epydoc to sphinx, to support upload to readthedocs; maybe publish epydoc2sphinx pyparsing example in examples directory
 - conditionAsParseAction
 - drop support for Python 2.6
+
+Pyparsing 2.3.1
+- add ParseException.explain() method to aid in debugging parser errors
+- migrate docstrings from epydoc to sphinx, to support upload to readthedocs; maybe publish epydoc2sphinx pyparsing example in examples directory
 
 Pyparsing 2.3.0
 - Note: _these changes may break some current code_. Fixing inconsistencies in ParseResults structure-building and exceptions:
