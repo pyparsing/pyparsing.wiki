@@ -1,5 +1,3 @@
-#PEP-8 Migration planning
-
 Migration of Pyparsing's API over to PEP-8 will be a multi-step process, involving synonym definitions of many methods, method arguments, and module-level variables to provide a migration path for existing pyparsing users. These include:
 
  - no change to existing class names, as they are already PEP-8 compliant
@@ -8,7 +6,7 @@ Migration of Pyparsing's API over to PEP-8 will be a multi-step process, involvi
  - conversion of non-PEP-8 methods to classes (while redefining current names as synonyms to the new names):
     - `delimitedList` -> `DelimitedList`
     - `oneOf` -> `OneOf`
-    ` `dictOf` -> `DictOf`
+    - `dictOf` -> `DictOf`
     - `infixNotation` -> `InfixNotation`
     ` `countedArray` -> `CountedArray`
     ` `matchPreviousLiteral` -> `MatchPreviousLiteral`
@@ -30,6 +28,11 @@ Migration of Pyparsing's API over to PEP-8 will be a multi-step process, involvi
     - `col`
     - `lineno`
     - `line`
+
+ - renaming (with retained synonyms):
+    - `quotedString` -> `quoted_string`
+    - `dblQuotedString` -> `dbl_quoted_string`
+    - `sglQuotedString` -> `sgl_quoted_string`
 
 
 
