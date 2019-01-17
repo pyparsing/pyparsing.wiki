@@ -1,6 +1,6 @@
 While it is convenient and easy to write parsers with pyparsing, these parsers are not always lightning fast. Even so, there are a few things that can be done in a pyparsing parser to help move things along.
 
-1. Packrat parsing. For recursive grammars (including those defined with `infixNotation`, packrat parsing is probably the easiest and most effective speedup you can do. Packrat parsing is a special form of memoization (function argument cacheing) specifically for parser applications. If a single parsing construct appears multiple times in a grammar such that it can get evaluated at the same position in the incoming text, then the parse results are not re-evaluated, but are retrieved from the packrat cache.
+1. Packrat parsing. For recursive grammars (including those defined with `infixNotation`), packrat parsing is probably the easiest and most effective speedup you can do. Packrat parsing is a special form of memoization (function argument cacheing) specifically for parser applications. If a single parsing construct appears multiple times in a grammar such that it can get evaluated at the same position in the incoming text, then the parse results are not re-evaluated, but are retrieved from the packrat cache.
 
    To activate packrat parsing, insert this line immediately after importing pyparsing:
 
@@ -45,9 +45,11 @@ While it is convenient and easy to write parsers with pyparsing, these parsers a
 
    This *could* be an ambiguous expression if constructed using pyparsing `Literal` classes. `Literal` parses text without regard to any surrounding text, so `Literal('if') | Literal('ifonly')` will never match "ifonly", because the MatchFirst will parse the leading 'if' and then return. There are several workaround for this:
 
-   * order longest-to-shortest, or most-specific to least-specific - you can manually construct your `MatchFirst` expression putting the longest words first, so that there is no risk of masking a short word with a longer one. This might cause some inefficiencies if one of your keywords is `alongkeywordthatishardlyeverused`. Since it would be at the front of the line in the `MatchFirst`'s list of expressions, it would be tested in many cases, even though it would rarely match.
+   * order longest-to-shortest, or most-specific to least-specific - You can manually construct your `MatchFirst` expression putting the longest words first, so that there is no risk of masking a short word with a longer one. This might cause some inefficiencies if one of your keywords is `alongkeywordthatishardlyeverused`. Since it would be at the front of the line in the `MatchFirst`'s list of expressions, it would be tested in many cases, even though it would rarely match.
 
-   * use `oneOf`
-   * use `Keyword`
-   * use `Or`
+   * use `oneOf` - `oneOf` is a helper method provided by pyparsing to take a list of strings and reorder them as necessary to avoid ambiguity, but to otherwise keep them in the provided order. In this way, the parser writer still has some control over the general sequence of evaluation of the alternatives if overlapping is not a problem.
+
+   * use `Keyword` - Instead of using `Literal` for your individual keyword items, use the pyparsing `Keyword` class. Unlike Literal, Keyword *does* look at the surrounding text, such that `Keyword`("if") would *not* match an input word of "ifonly" or "iffy". Since Keyword is not confused in this way, then the words in the list could be ordered in any way, and `MatchFirst` would not choose the wrong one. This has the added benefit of allowing the parser writer to order the keywords in a preferred evaluation order, if some _a priori_ knowledge of the likely frequency of keywords is known.
+
+   * use `Or` - Sometimes it can't be helped. But at least you have some alternatives that can buy some better performance, especially for expressions that are defined at a low-level in the grammar (meaning that they are likely to be used frequently).
 
