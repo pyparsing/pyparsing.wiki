@@ -4,3 +4,5 @@ This page will carry links to other online articles and blog posts that talk abo
    - https://blog.close.io/sales-data-search-writing-a-query-parser-ast-using-part-1
    - https://blog.close.io/sales-data-search-writing-a-query-parser-ast-using-part-2
 
+- Andrew J Lawrence - Pyparsing workshop materials from PyCon UK September, 2018
+   - https://github.com/andrewjlawrence/pyparsingworkshop
