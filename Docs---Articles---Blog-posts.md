@@ -7,5 +7,9 @@ This page will carry links to other online articles and blog posts that talk abo
 - Andrew J Lawrence - Pyparsing workshop materials from PyCon UK September, 2018
    - https://github.com/andrewjlawrence/pyparsingworkshop
 
+- ViperMonkey v0.07 released: A VBA parser and emulation engine to analyze malicious macros
+   - https://www.prodefence.org/vipermonkey-v0-07-released-a-vba-parser-and-emulation-engine-to-analyze-malicious-macros/
+   - package by Phillip Lagadec - http://www.decalage.info
+
 - Paul McGuire's _Things Python_ blog
    - Parsing superscript exponents - https://thingspython.wordpress.com/2018/12/22/adventures-in-unicode-parsing-superscript-exponent
