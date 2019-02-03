@@ -1,180 +1,392 @@
 The previous website for pyparsing was hosted on the Wikispaces free wiki. This page replicates content archived from that site.
 
+[2006-05-17 08:01:32 - knguyen - Grammar Suggestion](Wikispaces-Content#2006-05-17-080132---knguyen---grammar-suggestion)  
+[2006-05-31 00:26:48 - ideefixe - Parse actions return values](Wikispaces-Content#2006-05-31-002648---ideefixe---parse-actions-return-values)  
+[2006-06-04 02:51:18 - prologic - Wiki Parser](Wikispaces-Content#2006-06-04-025118---prologic---wiki-parser)  
+[2006-06-16 05:22:10 - peter21081944 - Exceptions](Wikispaces-Content#2006-06-16-052210---peter21081944---exceptions)  
+[2006-07-19 10:29:15 - lenx - bug report: wrong pos when strings contain '\t'](Wikispaces-Content#2006-07-19-102915---lenx---bug-report-wrong-pos-when-strings-contain-\t)  
+[2006-07-23 14:12:47 - Qman - Help with parsing](Wikispaces-Content#2006-07-23-141247---qman---help-with-parsing)  
+[2006-07-23 14:13:41 - Qman - problem](Wikispaces-Content#2006-07-23-141341---qman---problem)  
+[2006-08-11 07:31:58 - kndyer - Matching question](Wikispaces-Content#2006-08-11-073158---kndyer---matching-question)  
+[2006-08-26 14:00:10 - kwm - Plural possessives](Wikispaces-Content#2006-08-26-140010---kwm---plural-possessives)  
 [2006-08-28 12:17:57 - cie - a bug? combine and recursion](Wikispaces-Content#2006-08-28-121757---cie---a-bug-combine-and-recursion)  
-[2007-05-01 11:24:05 - shinewu - A bug in error msg](Wikispaces-Content#2007-05-01-112405---shinewu---a-bug-in-error-msg)  
-[2009-04-02 13:41:59 - dbv - 64-bit Windows](Wikispaces-Content#2009-04-02-134159---dbv---64-bit-windows)  
-[2009-04-10 07:10:57 - JaimeWyant - 1.5.2 pypi release?](Wikispaces-Content#2009-04-10-071057---jaimewyant---152-pypi-release)  
-[2009-08-27 07:12:31 - akonsu - (newbie) setResultsName question](Wikispaces-Content#2009-08-27-071231---akonsu---newbie-setresultsname-question)  
-[2009-08-31 23:05:00 - marjoj - (newbie) What is needed to run pyparsing?](Wikispaces-Content#2009-08-31-230500---marjoj---newbie-what-is-needed-to-run-pyparsing)  
-[2010-05-03 04:22:51 - rgammans - (Easy_)Installing on windows....](Wikispaces-Content#2010-05-03-042251---rgammans---easy_installing-on-windows)  
-[2011-07-23 08:21:11 - joslin01 - 'str' object is not callable](Wikispaces-Content#2011-07-23-082111---joslin01---str-object-is-not-callable)  
-[2015-10-19 05:12:31 - heronils - 2to3 required?](Wikispaces-Content#2015-10-19-051231---heronils---2to3-required)  
-[2017-08-27 19:25:52 - vacaut - += operator and user function for math equation](Wikispaces-Content#2017-08-27-192552---vacaut----operator-and-user-function-for-math-equation)  
+
 
 ---
-## 2011-07-23 08:21:11 - joslin01 - 'str' object is not callable
-Hi, does anyone have any idea as to where to look for this kind of error message: 
+##2006-05-17 08:01:32 - knguyen - Grammar Suggestion
+I am trying to come up with a grammar that describes the following:
 
 
 
-*TypeError: 'str' object is not callable*
+record = f1,f2,...,fn END_RECORD
+
+All the fi has to be in that order.
+
+Any fi can be absent (e.g. f1,,f3,f4,,f6 END_RECORD)
+
+Number of fi's can vary. For example, the following are allowed:
+
+f1,f2 END_RECORD
+
+f1,f2,,f4,,f6 END_RECORD
 
 
 
-The debug statements make it look like everything is going to get parsed perfectly, but then it hits this error and stops. Some of my grammars compile into classes that look like this:
+Any suggestions?
 
 
 
+Thanks,
 
-
-    class WhileStatement(CompoundStatement):
-        def __init__(self,t):
-            self.arg = t
-            pprint.pprint(t.asList())
-        def __str__(self):
-            return pprint.pformat(self.arg.asList())
+Khoa
+### # 2006-05-18 21:45:28 - ptmcg
+In the discussion on c.l.py, you indicated that not all fi's are created equal, that each has a different matching expression.  You might try building up a list of expressions and then construct an And with the list.  Something like:
 
 
 
-They're not complete..
+f1 = (whatever this matches, for instance, if f1 is an integer:
+
+f1 = Word(nums).setResultsName('F1')
+
+f2 = ...
+
+f3 = ...
+
+...
 
 
 
-This is the entire traceback:
+expr = And( [ Optional(',') + Optional(f) for f in (f1,f2,f3,f4,f5,f6) ] ) + 'END_RECORD'
 
 
 
-    Traceback (most recent call last):
-      File 'tests.py', line 151, in \<module\>
-        test_files(arg + '.gup')
-      File 'tests.py', line 124, in test_files
-        tokens = grammar.file_input.parseFile(file)
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 1410, in parseFile
-        return self.parseString(file_contents, parseAll)
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 1021, in parseString
-        loc, tokens = self._parse( instring, 0 )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 894, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2735, in parseImpl
-        loc, tokens = self.expr._parse( instring, loc, doActions, callPreParse=False
-     )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 894, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2478, in parseImpl
-        ret = e._parse( instring, loc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 894, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2623, in parseImpl
-        return self.expr._parse( instring, loc, doActions, callPreParse=False )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 872, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2435, in parseImpl
-        return maxMatchExp._parse( instring, loc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 872, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2478, in parseImpl
-        ret = e._parse( instring, loc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 872, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2368, in parseImpl
-        loc, exprtokens = e._parse( instring, loc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 872, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2478, in parseImpl
-        ret = e._parse( instring, loc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 872, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2368, in parseImpl
-        loc, exprtokens = e._parse( instring, loc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 872, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2769, in parseImpl
-        loc, tokens = self.expr._parse( instring, loc, doActions, callPreParse=False
-     )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 894, in _parseNoCache
-        loc,tokens = self.parseImpl( instring, preloc, doActions )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 2623, in parseImpl
-        return self.expr._parse( instring, loc, doActions, callPreParse=False )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 907, in _parseNoCache
-        tokens = fn( instring, tokensStart, retTokens )
-      File 'c:\python27\lib\site-packages\pyparsing.py', line 675, in wrapper
-        return func(*args[limit[0]:])
-
-
-### # 2011-07-23 11:05:23 - joslin01
-I set a parse action as ('...') by accident!! So used to using setName('..') and ('...').
-### # 2011-07-24 05:02:09 - ptmcg
-:) Glad you found your bug!  This does seem to be a downside to the new parse action wrapping, in that exceptions raised in parse actions end up in some pretty cryptic stack traces.  I'll try to look at that some more to see if I can be more selective about exception catching in the trim_arity code.
+Use setResultsName to help keep track of which items have been included in the input list.
 
 
 
 -- Paul
 
 ---
-## [[2010-05-03 04:22:51 - rgammans - (Easy_)Installing on windows....|ref-11]]
-If pyparsing is a dependency of another then then setuptools can be configured to automatically call 'easy_install pyparsing' if it is not already installed.
+##2006-05-31 00:26:48 - ideefixe - Parse actions return values
+Hi!
 
 
 
-Unfortunately it downloads the windows install and tries to run setup.py from inside it. - Which it doesn't contain.
-
-See:-
+First of all, thank you for your cute and witty pyparsing module. I'm using it to parse the output of fluid (fltk) designer.
 
 
 
-C:\\>c:\Python26\Scripts\easy_install.exe pyparsing
-
-Searching for pyparsing
-
-Reading 
-
-Reading 
-
-Reading 
-
-Reading 
-
-Reading 
-
-Reading 
-
-Best match: pyparsing 1.5.2
-
-Downloading 
-
-1.5.2/pyparsing-1.5.2.win32.exe/download
-
-Processing download
-
-error: Couldn't find a setup script in c:\docume~1\roger\locals~1\temp\easy_inst
-
-all-heexie\download
+During parsing I have to turn lists of paired tokens (eg 'name1 val1 name2 val2 name3 val3') into python dicts. So some of my grammar rules are stuff like:
 
 
 
+prop = name + val
+
+props = ZeroOrMore(prop)
+
+props.setParseAction(lambda s,l,t: dict(t.asList()))
+
+props.setResultsName('properties')
 
 
-The executable is not easy to run either as it requires MSVCR71.dll which is not universally deployed on windows XP.  
+
+(here I'm using dict(iter_of_pairs) to build the dict)
 
 
 
-Is there any chance of having a window bdist zipfile or something similiar on pypi which will let this work. 
+When trying to parse properties using these rules an exception is thrown. That's because of pyparsing trying to index a dict (line 215 in version 1.4.2):
 
 
 
-Otherwise I hae to put a seriously complicated set of installation instructions for my app which the non-technical users will shy away from.
-### # 2010-05-03 18:25:19 - ptmcg
-I have been promising this next release (1.5.3) for months now, but I think I'll actually get some time for it very soon, and I'll try to include a windows bdist zip as one of the options.  As a workaround, you can just include the pyparsing.py file in with your own code.  I intentionally kept pyparsing's code footprint down to a single source file, so it would be easy to include with a project's code.
-### # 2010-05-28 04:27:59 - merridus
-If you download the pyparse zip file and then easy_install \<location of zip file\> it should work.
+try:
+
+self[name] = toklist[0]
+
+except TypeError:
+
+self[name] = toklist
+
+
+
+The raised exception is KeyError instead of TypeError, so it's not catched by the except clause.
+
+
+
+Anyway, I'm not sure about what a parse action is expected to return. Since I'm implementing the action as a lambda, I'm not able to modify the received ParseResults; so I must return something. I guess a returned list would be handled by pyparsing just as if it were a ParseResults. From the examples, it's crystal clear that simple scalars (as floats or ints) would be taken as 'atomic' results. But what about returning tuples, dicts or other indexable objects? Should these be avoided? Should I rewrite the action as:
+
+
+
+props.setParseAction(lambda s,l,t: [dict(t.asList())])
+
+
+
+?
+
+
+
+Could you clarify the above in the reference documentation? I think the doc is a bit vague in this respect as of today.
+
+
+
+Thank you in advance.
+
+Regards,
+
+Carlos
+### # 2006-05-31 01:23:53 - ideefixe
+It's me again.
+
+
+
+Just to make it a bit more juicy, a couple of troublesome cases follow:
+
+
+
+1) returning a tuple from a parse action. Pyparsing moans when:
+
+
+
+  if isinstance(tokens,tuple):
+
+     tokens = tokens[1]
+
+     warnings.warn('Returning loc from parse actions is deprecated...')
+
+
+
+2) returning a dict from a parse action. It's just the case described on my previous post. Pyparsing groans when trying to index the dict, which leads to piteux failure announced by the raising of a KeyError exception.
+
+
+
+So I'm stucked here. I need to return both tuples and dicts. Perhaps it would be better to handle every returned object as a 'scalar', despite of its type and/or sequence/map protocol implementation, wouldn't it?
+
+
+
+Nevertheless I'd like to get this right just for now, even if by means of an eye-injuring patch. Could you help me?
+
+
+
+Thank you again.
+
+Best regards.
+### # 2006-05-31 04:36:19 - ideefixe
+I've written a patch to allow the creation of ParseResults from common python objects (as tuples or dicts) avoiding the problems described above.
+
+
+
+I tried to be the less intrusive I could. Briefly, any python object is handled as an scalar (ie. single-token) by ParseResults, being lists the only exception. If you pass a list, its items would become the tokens in <u>toklist. How do you pass a list as a single-token then? You wrap it inside a OneToken (more on this in a minute).
+
+
+
+
+
+    
+    <span class="kw1">class</span> OneToken<span class="br0">&#40;</span><span class="kw2">tuple</span><span class="br0">&#41;</span>:
+        <span class="kw1">def</span> <span class="kw4">__new__</span><span class="br0">&#40;</span>cls<span class="sy0">,</span> tok<span class="sy0">,</span> off <span class="sy0">=</span> <span class="nu0">0</span><span class="br0">&#41;</span>:
+            <span class="kw1">return</span> <span class="kw2">tuple</span>.<span class="kw4">__new__</span><span class="br0">&#40;</span>cls<span class="sy0">,</span> <span class="br0">&#40;</span>tok<span class="sy0">,</span> off<span class="br0">&#41;</span><span class="br0">&#41;</span>
+    
+    <span class="kw1">class</span> ParseResults:
+        <span class="kw1">def</span> <span class="kw4">__init__</span><span class="br0">&#40;</span><span class="kw2">self</span><span class="sy0">,</span> toklist<span class="sy0">,</span> ...<span class="br0">&#41;</span>:
+           <span class="br0">&#91;</span>...<span class="br0">&#93;</span>
+           <span class="kw1">if</span> <span class="kw2">isinstance</span><span class="br0">&#40;</span>toklist<span class="sy0">,</span> <span class="kw2">list</span><span class="br0">&#41;</span>:
+               <span class="kw2">self</span>.__toklist <span class="sy0">=</span> toklist<span class="br0">&#91;</span>:<span class="br0">&#93;</span>
+           <span class="kw1">elif</span> <span class="kw2">isinstance</span><span class="br0">&#40;</span>toklist<span class="sy0">,</span> OneToken<span class="br0">&#41;</span>:
+               <span class="kw2">self</span>.__toklist <span class="sy0">=</span> <span class="br0">&#91;</span>toklist<span class="br0">&#91;</span><span class="nu0">0</span><span class="br0">&#93;</span><span class="br0">&#93;</span>
+           <span class="kw1">else</span>:
+               <span class="kw2">self</span>.__toklist <span class="sy0">=</span> <span class="br0">&#91;</span>toklist<span class="br0">&#93;</span>
+    
+
+
+
+Even so if you try to pass a tuple it would be remorselessly dismembered by </u>getitem<u>/</u>setitem__:
+
+
+
+
+
+    
+    <span class="kw1">def</span> <span class="kw4">__setitem__</span><span class="br0">&#40;</span> <span class="kw2">self</span><span class="sy0">,</span> k<span class="sy0">,</span> v <span class="br0">&#41;</span>:
+        <span class="kw1">if</span> <span class="kw2">isinstance</span><span class="br0">&#40;</span>v<span class="sy0">,</span><span class="kw2">tuple</span><span class="br0">&#41;</span>:
+           <span class="kw2">self</span>.__tokdict<span class="br0">&#91;</span>k<span class="br0">&#93;</span> <span class="sy0">=</span> <span class="kw2">self</span>.__tokdict.<span class="me1">get</span><span class="br0">&#40;</span>k<span class="sy0">,</span><span class="kw2">list</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="br0">&#41;</span> + <span class="br0">&#91;</span>v<span class="br0">&#93;</span>
+        <span class="br0">&#91;</span>...<span class="br0">&#93;</span>
+    
+    <span class="kw1">def</span> <span class="kw4">__getitem__</span><span class="br0">&#40;</span> <span class="kw2">self</span><span class="sy0">,</span> i <span class="br0">&#41;</span>:
+        <span class="br0">&#91;</span>...<span class="br0">&#93;</span>
+        <span class="kw1">return</span> ParseResults<span class="br0">&#40;</span><span class="br0">&#91;</span> v<span class="br0">&#91;</span><span class="nu0">0</span><span class="br0">&#93;</span> <span class="kw1">for</span> v <span class="kw1">in</span> <span class="kw2">self</span>.__tokdict<span class="br0">&#91;</span>i<span class="br0">&#93;</span> <span class="br0">&#93;</span><span class="br0">&#41;</span>
+    
+
+
+
+So for the same price you just get more from petty OneToken. As it stands out, a second optional argument allows the caller to specify an offset. Being a dummy tuple subclass, OneToken is no more, but no less, that our (tok, off) fellow in disguise. Since the subclass act as a tag, you retain the ability to put tuples into another more mundane uses:
+
+
+
+
+
+    <span class="kw1">def</span> <span class="kw4">__setitem__</span><span class="br0">&#40;</span> <span class="kw2">self</span><span class="sy0">,</span> k<span class="sy0">,</span> v <span class="br0">&#41;</span>:
+       <span class="kw1">if</span> <span class="kw2">isinstance</span><span class="br0">&#40;</span>v<span class="sy0">,</span>OneToken<span class="br0">&#41;</span>:
+          <span class="kw2">self</span>.__tokdict<span class="br0">&#91;</span>k<span class="br0">&#93;</span> <span class="sy0">=</span> <span class="kw2">self</span>.__tokdict.<span class="me1">get</span><span class="br0">&#40;</span>k<span class="sy0">,</span><span class="kw2">list</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="br0">&#41;</span> + <span class="br0">&#91;</span>v<span class="br0">&#93;</span>
+
+
+
+There are another changes here and there, mainly makeover for turning (tok, off) into OneToken(tok, off). And that's all. The distributed examples seem to have worked out fine after the change.
+
+
+
+If you're interested in the patch, I could send you the diffs.
+
+
+
+Best regards,
+
+Carlos.
+### # 2006-06-01 20:28:44 - ptmcg
+Carlos -
+
+
+
+Thanks for your detailed comments (and compliments, of course!).  I will take a look at your proposed enhancements to ParseResults - I actually have some nagging problems with ParseResults, which I've not gotten to look at in a while, so I appreciate your comments and suggestions.
+
+
+
+Early in pyparsing's life, parse actions would return a pair of values: a modified parse location, and modified parse tokens.  At the time, I had in mind that parse actions could not only return modified tokens, but could also reposition the parse location before parsing would continue.  Since a pair of values was returned, Python wraps these as a tuple.  This idea never really went anywhere, so I deprecated this behavior (after warning about it about 2 years ago).  The biggest problem with this 'in-between' backwards-compatbility state is that parse actions can return lists, dicts, ints, ParseResults - but *not* tuples!  So as of the next release, I am removing the backwards-compatibility support, so that parse actions can return tuples and they will be treated as tuples (and not unpacked into a location and list of tokens).
+
+
+
+But except for this tuple issue, my intent is that parse actions should be able to return just about anything, even custom application objects (like the Command objects created in my adventure game presentation, which now ships with pyparsing).
+
+
+
+An alternative approach might be to try using the pyparsing Dict class (shown here being created with the dictOf helper factory method).  For your data, I think this would look something like:
+
+
+
+
+
+from pyparsing import *
+
+
+
+data = 'name1 val1 name2 val2 name3 val3'
+
+
+
+key = Word(alphanums)
+
+value = Word(alphanums)
+
+proplist = dictOf(key, value)
+
+
+
+props = proplist.parseString(data)
+
+
+
+print props.items()
+
+for k in sorted(props.keys()):
+
+    print k,'-\>',props[k]
+
+
+
+Giving:
+
+
+
+[('name2', 'val2'), ('name3', 'val3'), ('name1', 'val1')]
+
+name1 -\> val1
+
+name2 -\> val2
+
+name3 -\> val3
+
+
+
+
+
+I hope to get the next release out sometime in June, if work will just let up for a few days!
+
+
+
+-- Paul
+### # 2006-06-01 23:06:18 - ideefixe
+Oh, thank you for your support. No doubt that I'll put that dictOf() goody to proper use.
+
+
+
+\>backwards-compatbility state is that parse actions can
+
+\>return lists, dicts, ints, ParseResults - but *not* 
+
+\>tuples! So as of the next release, I am removing the
+
+
+
+Regarding parse actions returning dicts, if you let me repeat myself, there is at least a problem when they are named, which shows off at ParseResults construction time:
+
+
+
+
+
+    try:
+      self[name] = toklist[0]
+    except TypeError:
+      self[name] = toklist
+
+
+
+(a KeyError but not a TypeError is raised)
+
+
+
+Nice to hear that you would get a new release out about June.
+
+
+
+Best regards,
+
+Carlos
+### # 2006-06-04 17:33:53 - ptmcg
+Yes, this is very good, I've got a placeholder fix in my code, so this fix will be included in 1.4.3.
+
+
+
+(Do you mind if I delete your discussion comment on the Feedback page?  It looks like a duplicate of this comment.)
+
+
+
+-- Paul
 
 ---
-## [[2009-08-27 07:12:31 - akonsu - (newbie) setResultsName question|ref-12]]
-hello,
+##2006-06-04 02:51:18 - prologic - Wiki Parser
+Hi all,
 
 
 
-i have this grammar and a sample string:
+Thanks for such a great library :) I've been looking at PyParsing to build a Wiki Parser for quite a while not, but unfortunately I don't quite know enough about how it works to do this, I keep getting stuck :/
+
+
+
+Was wondering if someone would be so kind as to provide a simple example ?
+
+
+
+cheers
+
+James
+### # 2006-06-04 17:26:07 - ptmcg
+Pyparsing can quickly crank out a *simple* Wiki parser, such as bold, or italic, or http URL link.  Things get trickier and more ambiguous when you have something that is both bold *and* italic, unless you define your own wiki emphasis syntax for this.
+
+
+
+Here is a *very* crude wiki marker-upper.
+
+
+
+-- Paul
 
 
 
@@ -182,785 +394,669 @@ i have this grammar and a sample string:
 
     from pyparsing import *
     
-    slug = Word(srange('[a-zA-Z0-9_-]'))
-    
-    date = Keyword('date') + '=' + Combine(Word(nums, exact = 4) + ('-' + Word(nums, exact = 2)) * 2).setResultsName('date')
-    
-    name = Keyword('name') + '=' + slug.setResultsName('name')
-    
-    template = (Combine('.' + slug) + '=' + QuotedString('{', endQuoteChar = '}', multiline = True)).setResultsName('template', listAllMatches = True)
-    
-    plate = Keyword('plate') + '=' + (date & name & ZeroOrMore(template)).setResultsName('plate', listAllMatches = True)
-    
-    grammar = ZeroOrMore(plate) + StringEnd()
-    
-    doc = '''
-    plate=
-        name=        1-my_Name
-        date=        2009-08-22
-        .summary=       {
-                            some long text
-                            consisting of two lines
-                            }
-        .default=       {
-                            even longer text
-                            that can span even more
-                            than two lines
-                            }
+    wikiInput = '''
+    Here is a simple Wiki input:
+      *This is in italics.*
+      **This is in bold!**
+      ***This is in bold italics!***
+      Here's a URL to {{Pyparsing's Wiki Page-\>http://pyparsing.wikispaces.com}}
     '''
-    tokens = grammar.parseString(doc)
     
-    for t in tokens.plate[0].template :
-        print t
+    def convertToHTML(opening,closing):
+        def conversionParseAction(s,l,t):
+            return opening + t[0] + closing
+        return conversionParseAction
+    
+    italicized = QuotedString('*').setParseAction(convertToHTML('\<I\>','\</I\>'))
+    bolded = QuotedString('**').setParseAction(convertToHTML('\<B\>','\</B\>'))
+    boldItalicized = QuotedString('***').setParseAction(convertToHTML('\<B\>\<I\>','\</I\>\</B\>'))
+    def convertToHTML_A(s,l,t):
+        try:
+            text,url=t[0].split('-\>')
+        except ValueError:
+            raise ParseFatalException(s,l,'invalid URL link reference: ' + t[0])
+        return '\<A href='%s'\>%s\</A\>' % (url,text)
+    
+    urlRef = QuotedString('{{',endQuoteChar='}}').setParseAction(convertToHTML_A)
+    
+    wikiMarkup = urlRef | boldItalicized | bolded | italicized
+    
+    print wikiInput
+    print
+    print wikiMarkup.transformString(wikiInput)
+    
+    prints:
+    
+    
+    Here is a simple Wiki input:
+      *This is in italics.*
+      **This is in bold!**
+      ***This is in bold italics!***
+      Here's a URL to {{Pyparsing's Wiki Page-\>http://pyparsing.wikispaces.com}}
+    
+    
+    
+    Here is a simple Wiki input:
+      \<I\>This is in italics.\</I\>
+      \<B\>This is in bold!\</B\>
+      \<B\>\<I\>This is in bold italics!\</I\>\</B\>
+      Here's a URL to \<A href='http://pyparsing.wikispaces.com'\>Pyparsing's Wiki Page\</A\>
+
+
+### # 2006-06-04 17:35:17 - prologic
+Thank you for your response Paul.
+
+I knew using PyParsing would be a good choice :) Ihmo, parsers that use traditional regex or custom built are too tedious to extend or modify for some other syntax.
 
 
 
-it procudes this output:
+Just a few thoughts though...
+
+How would you handle such cases that you described above ? How about keeping track of depth (ie: headings) ? And table syntax ?
+
+
+
+Thanks again, I'll keep hacking away till I understand PyParsing back-to-front :)
+
+
+
+cheers
+
+James
+### # 2006-06-05 06:40:14 - ptmcg
+Overall, I think transformString is the best way to do a Wiki, since it modifies only the matched text, and passes everything else through unharmed.
+
+
+
+So when working with transformString, the general process is to layout the pattern you will search for, define the transformation, implement that in a parse action, and then attach the parse action to the pattern's corresponding parse expression.
+
+
+
+Since you are doing your own wiki marker upper, you have the luxury/burden of designing your own markup patterns (much like I made up bold, italic, and URL link off the top of my head).  To keep track of depth for headings, you'll need to keep a stack of headings, and push and pop the stack as necessary in a parse action.  For tables, I would define a parse expression that matches the entire table, with nested expressions for table rows and column fields, and then build the appropriate HTML in that expression's parse action.  If you use Group to wrap the rows and column fields, then the tokens argument to the parse action will have the correct hierarchy to it, and you can just iterate through that, assembling \<TR\>, \<TD\>, etc. tags as you go.  Then emit the whole mess from the parse action, so that transformString will replace the marked-up table text with the HTML-ified table text.
+
+
+
+-- Paul
+### # 2006-06-05 06:44:57 - ptmcg
+But as I mentioned earlier, things can get trickier the more elaborate your wiki becomes.  For instance, the next thing you will want to do is have bold text embedded in the headings of your table.  If you are going to get this from the markup, then the parser will have to handle nested constructs within the table - this is not impossible, just a bit more complex.  An alternative would be for your parser to implicitly bold table headings, without requiring **'s around the heading text.  This makes your wiki less flexible, but simple wiki users might very well appreciate it.
+
+
+
+-- Paul
+### # 2006-06-05 06:49:45 - prologic
+Thanks Paul for your comments.
+
+
+
+Just one question. Could you show
+
+an example of handling a nexted construct ? (By hand I'd write a recursive parser!)
+
+
+
+cheers
+
+James
+### # 2006-06-07 08:33:08 - ptmcg
+James -
+
+
+
+I'm a little short on time today, but look at the list parsing examples on slides 21-26 of my PyCon presentation, at .
+
+
+
+This goes through the steps for parsing a stringified Python list back into a list, including a nested list of lists (of lists...).
+
+
+
+Hope this helps,
+
+-- Paul
+### # 2008-07-31 13:28:38 - abalter
+This link is dead:
+
+
+
+    ptmcg re: Wiki Parser
+
+James -
+
+
+
+I'm a little short on time today, but look at the list parsing examples on slides 21-26 of my PyCon presentation, at .
+### # 2008-07-31 15:30:53 - ptmcg
+Sorry, try this one:
 
 
 
 
 
-    ['.summary', '=', '\r\n                        some long text\r\n
-             consisting of two lines\r\n                        ']
-    ['.default', '=', '\r\n                        even longer text\r\n
-               that can span even more\r\n                        than two lines\r\n
-                            ']
-    [['.summary', '=', '\r\n                        some long text\r\n
-              consisting of two lines\r\n                        '], ['.default', '=
-    ', '\r\n                        even longer text\r\n                        that
-     can span even more\r\n                        than two lines\r\n
-             ']]
 
 
-
-i expected just two lists in the output, where is the third list of lists come from? is this by design? if i set listAllMatches = False in the template definition below
-
-
-
-    template = (Combine('.' + slug) + '=' + QuotedString('{', endQuoteChar = '}', multiline = True)).setResultsName('template')
-
-
-
-the program outputs just templates (not lists/arrays) and there are just two templates instead of three. this is what i need. can someone explain why this is happening? i am trying to understand how pyparsing works.
-
-
-
-thanks
-
-konstantin
-### # 2009-08-27 11:28:30 - akonsu
-i was wrong.
-
-
-
-
-
-template = (Combine('.' + slug) + '=' + QuotedString('{', endQuoteChar = '}', multiline = True)).setResultsName('template')
-
-
-
-
-
-outputs all tokens in both templates as a flat list, i need to return the tokens that constitute each template just like the original code does (each token set in its own list or tuple), i only do not need the third array...
-
----
-## [[2009-08-31 23:05:00 - marjoj - (newbie) What is needed to run pyparsing?|ref-13]]
-Hi,
-
-
-
-I have been doing scripting with Lex/Yacc and regular expressions and I just run into pyparsing by accident yesterday. So, what do I need to try it out? I checked the download/installation pages, but I still wonder if I already need to have python installed? If so where to get one for Linux?
-
-
-
-Thanks for helping me out.
-### # 2009-09-01 05:14:13 - ptmcg
-You wonder correctly. You have to have Python installed, pyparsing is a class library written in Python.
-
-
-
-Python is very often already installed in Linux, or if not, easily added using your Linux distributions package manager.  I would suggest that you install Python 2.6, as I have done only minimal testing with Python 3.x.
+Note slides 21-26 on how to parse nested ()'s or []'s.
 
 
 
 -- Paul
 
 ---
-## [[2017-08-27 19:25:52 - vacaut - += operator and user function for math equation|ref-14]]
-I am new to parsing and have just come accross this tool which looks great.
+##2006-06-16 05:22:10 - peter21081944 - Exceptions
+In the  example below pyParsing fails to parse the input string with the error ' Expected 'value' (at char 12), (line:1, col:13)': 
 
 
 
-For my work, I need to parse multiple lines of math equations with variables and user defined functions inside. For example, with 3 lines of string:
 
-x = 1
 
-y = Max(1,2)
-
-x += y
-
-I want to be able to get x = 3 and y = 2 at the end.
+<tt>from pyparsing import *
 
 
 
-Below is my attempt on this. I am just trying to make a slight modification to the fourFn.py and SimpleCalc.py examples in the wiki page.
+A = Keyword('Quote') + QuotedString(''')
+
+B = Word(alphas) + Literal('thing') + Literal('value')
+
+S = A | B
+
+print S.parseString('Quote thing here?')</tt>
 
 
 
-    <span class="kw1">import</span> <span class="kw3">operator</span>
-    <span class="kw1">from</span> pyparsing <span class="kw1">import</span> Literal<span class="sy0">,</span>Word<span class="sy0">,</span>Combine<span class="sy0">,</span>Optional<span class="sy0">,</span>ZeroOrMore<span class="sy0">,</span>Forward<span class="sy0">,</span>nums<span class="sy0">,</span>\
-        alphas
-    <span class="kw1">from</span> <span class="kw3">collections</span> <span class="kw1">import</span> defaultdict
+I have no problem with this as default behaviour but I have a use case where I want to fail the parse when the
+
+QuotedString fails. What is the best way to do this? I was sort of looking for a SetFailAction to call when a match failed analogous to SetParseAction when it succeeded. 
+
+
+
+Thanks for any help
+### # 2006-06-16 06:21:58 - ptmcg
+Hmm, SetFailAction sounds interesting.  Two things you can try:
+
+- add a parse action to QuotedString, no wait, that wont work..., parse actions only fire when the expression matches (which it doesn't here)
+
+- add a failure debug action to QuotedString (see setDebugActions) and throw ParseFatalException in the body of your debug method - ParseExceptions are routine, and signal when an alternative wont work.  ParseFatalExceptions will kill parsing immediately.
+
+
+
+But it feels kind of hacky to use a debugging mechanism for handling of a functional use case.  Why not post a Feature Request on SF for me, describing setFailAction?  Do fail actions need to support chaining the way parse actions do now?
+
+
+
+Thanks for using pyparsing!
+
+-- Paul
+### # 2006-06-16 07:47:07 - peter21081944
+OK - I submitted a request. What I did for my use-case (which was to kill the parse if a quoted string with the wrong delimniters was enterd) was to subclass QuotedString and then call QuotedString.parseImpl(..) and catch the ParseException and then terminate with sys.exit(). 
+
+
+
+BTW For my purposes it is <em>much</em> better than the other 'compiler' options. It is flexible, maintainable and convenient. So thanks for providing pyparsing!
+
+
+
+--Peter
+### # 2006-07-01 11:19:56 - peter21081944
+I got the new release with setFailAction call which works fine. Many thanks. A couple of questions: what is the 'RetryFailedExpressionException' and where is the 'countedArray helper'? You mention these in your post on sourceforge  ()
+
+
+
+Cheers
+
+-- Peter
+### # 2006-07-01 15:57:00 - ptmcg
+'RetryFailedExpressionException' does not yet exist, but it is what I have in mind for how a fail action would signal that it wanted the parse to be reattempted.
+
+
+
+countedArray exists today, it was released in 1.4.2, I think.  Here is my unit test for it:
+
+
+
+    from pyparsing import Word,nums,OneOrMore,countedArray
     
-    <span class="kw1">def</span> main<span class="br0">&#40;</span><span class="br0">&#41;</span>:
-        <span class="kw1">global</span> exprStack
-        exprStack <span class="sy0">=</span> <span class="br0">&#91;</span><span class="br0">&#93;</span>
-        <span class="kw1">global</span> varStack
-        varStack  <span class="sy0">=</span> <span class="br0">&#91;</span><span class="br0">&#93;</span>
-        <span class="kw1">global</span> variables
-        variables <span class="sy0">=</span> defaultdict<span class="br0">&#40;</span><span class="kw2">float</span><span class="br0">&#41;</span>
-        l <span class="sy0">=</span> <span class="br0">&#91;</span><span class="st0">'x=1'</span><span class="sy0">,</span><span class="st0">'y=abs(2)'</span><span class="sy0">,</span> <span class="st0">'x+=y'</span><span class="br0">&#93;</span>
-        <span class="kw1">for</span> item <span class="kw1">in</span> l:
-            source <span class="sy0">=</span> item
-            L <span class="sy0">=</span> BNF<span class="br0">&#40;</span><span class="br0">&#41;</span>.<span class="me1">parseString</span><span class="br0">&#40;</span> source <span class="br0">&#41;</span>
-            <span class="kw1">print</span><span class="br0">&#40;</span>L<span class="br0">&#41;</span>
-            result <span class="sy0">=</span> evaluateStack<span class="br0">&#40;</span> exprStack<span class="br0">&#91;</span>:<span class="br0">&#93;</span> <span class="br0">&#41;</span>
-            <span class="kw1">print</span><span class="br0">&#40;</span>varStack<span class="br0">&#41;</span>
-            <span class="kw1">print</span><span class="br0">&#40;</span>result<span class="br0">&#41;</span>
-            variables<span class="br0">&#91;</span>varStack.<span class="me1">pop</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="br0">&#93;</span><span class="sy0">=</span>result
-            <span class="kw1">print</span><span class="br0">&#40;</span>variables<span class="br0">&#41;</span>
+    testString = '2 5 7 6 0 1 2 3 4 5 0 3 5 4 3'
     
-    <span class="kw1">def</span> Scalar<span class="br0">&#40;</span>x<span class="br0">&#41;</span>:
-        <span class="kw1">return</span> x
+    integer = Word(nums).setParseAction(lambda t: int(t[0]))
+    countedField = countedArray(integer)
     
-    <span class="kw1">def</span> pushFirst<span class="br0">&#40;</span> strg<span class="sy0">,</span> loc<span class="sy0">,</span> toks <span class="br0">&#41;</span>:
-        exprStack.<span class="me1">append</span><span class="br0">&#40;</span> toks<span class="br0">&#91;</span><span class="nu0">0</span><span class="br0">&#93;</span> <span class="br0">&#41;</span>
-    
-    <span class="kw1">def</span> assignVar<span class="br0">&#40;</span> strg<span class="sy0">,</span> loc<span class="sy0">,</span> toks <span class="br0">&#41;</span>:
-        varStack.<span class="me1">append</span><span class="br0">&#40;</span> toks<span class="br0">&#91;</span><span class="nu0">0</span><span class="br0">&#93;</span> <span class="br0">&#41;</span>
-    
-    bnf <span class="sy0">=</span> <span class="kw2">None</span>
-    <span class="kw1">def</span> BNF<span class="br0">&#40;</span><span class="br0">&#41;</span>:
-        <span class="st0">'''
-        expop   :: '^'
-        multop  :: '*' | '/'
-        addop   :: '+' | '-'
-        integer :: ['+' | '-'] '0'..'9'+
-        atom    :: real | fn '(' expr ')' | '(' expr ')'
-        factor  :: atom [ expop factor ]*
-        term    :: factor [ multop factor ]*
-        expr    :: term [ addop term ]*
-        iaddop  :: '+='
-        assign  :: '='
-        '''</span>
-        <span class="kw1">global</span> bnf
-        <span class="kw1">if</span> <span class="kw1">not</span> bnf:
-            point <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">'.'</span> <span class="br0">&#41;</span>
-            fnumber <span class="sy0">=</span> Combine<span class="br0">&#40;</span> Word<span class="br0">&#40;</span> <span class="st0">'+-'</span>+nums<span class="sy0">,</span> nums <span class="br0">&#41;</span> + 
-                               Optional<span class="br0">&#40;</span> point + Optional<span class="br0">&#40;</span> Word<span class="br0">&#40;</span> nums <span class="br0">&#41;</span> <span class="br0">&#41;</span> <span class="br0">&#41;</span><span class="br0">&#41;</span>
-            ident <span class="sy0">=</span> Word<span class="br0">&#40;</span>alphas+<span class="st0">'_'</span><span class="sy0">,</span> alphas+nums+<span class="st0">'_'</span><span class="br0">&#41;</span>
-    
-            plus  <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">'+'</span> <span class="br0">&#41;</span>
-            minus <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">'-'</span> <span class="br0">&#41;</span>
-            mult  <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">'*'</span> <span class="br0">&#41;</span>
-            div   <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">'/'</span> <span class="br0">&#41;</span>
-            lpar  <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">'('</span> <span class="br0">&#41;</span>.<span class="me1">suppress</span><span class="br0">&#40;</span><span class="br0">&#41;</span>
-            rpar  <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">')'</span> <span class="br0">&#41;</span>.<span class="me1">suppress</span><span class="br0">&#40;</span><span class="br0">&#41;</span>
-            addop  <span class="sy0">=</span> plus | minus
-            multop <span class="sy0">=</span> mult | div
-            expop <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">'^'</span> <span class="br0">&#41;</span>
-            assign <span class="sy0">=</span> Literal<span class="br0">&#40;</span> <span class="st0">'='</span> <span class="br0">&#41;</span>
-            iaddop <span class="sy0">=</span> Literal<span class="br0">&#40;</span><span class="st0">'+='</span><span class="br0">&#41;</span>
-    
-            expr <span class="sy0">=</span> Forward<span class="br0">&#40;</span><span class="br0">&#41;</span>
-            atom <span class="sy0">=</span> <span class="br0">&#40;</span> fnumber | ident + lpar + expr + rpar | ident <span class="br0">&#41;</span>.<span class="me1">setParseAction</span><span class="br0">&#40;</span>pushFirst<span class="br0">&#41;</span> | <span class="br0">&#40;</span> lpar + expr.<span class="me1">suppress</span><span class="br0">&#40;</span><span class="br0">&#41;</span> + rpar <span class="br0">&#41;</span>
-    
-            <span class="co1"># by defining exponentiation as 'atom [ ^ factor ]...' instead of 'atom [ ^ atom ]...', we get right-to-left exponents, instead of left-to-righ</span>
-            <span class="co1"># that is, 2^3^2 = 2^(3^2), not (2^3)^2.</span>
-            factor <span class="sy0">=</span> Forward<span class="br0">&#40;</span><span class="br0">&#41;</span>
-            factor <span class="sy0">\<\<</span> atom + ZeroOrMore<span class="br0">&#40;</span> <span class="br0">&#40;</span> expop + factor <span class="br0">&#41;</span>.<span class="me1">setParseAction</span><span class="br0">&#40;</span> pushFirst <span class="br0">&#41;</span> <span class="br0">&#41;</span>
-    
-            term <span class="sy0">=</span> factor + ZeroOrMore<span class="br0">&#40;</span> <span class="br0">&#40;</span> multop + factor <span class="br0">&#41;</span>.<span class="me1">setParseAction</span><span class="br0">&#40;</span> pushFirst <span class="br0">&#41;</span> <span class="br0">&#41;</span>
-            expr <span class="sy0">\<\<</span> term + ZeroOrMore<span class="br0">&#40;</span> <span class="br0">&#40;</span> addop + term <span class="br0">&#41;</span>.<span class="me1">setParseAction</span><span class="br0">&#40;</span> pushFirst <span class="br0">&#41;</span> <span class="br0">&#41;</span>
-            bnf <span class="sy0">=</span>  ident.<span class="me1">setParseAction</span><span class="br0">&#40;</span>assignVar<span class="br0">&#41;</span> + <span class="br0">&#40;</span>assign | iaddop.<span class="me1">setParseAction</span><span class="br0">&#40;</span> pushFirst <span class="br0">&#41;</span><span class="br0">&#41;</span> + expr
-        <span class="kw1">return</span> bnf
-    
-    <span class="co1"># map operator symbols to corresponding arithmetic operations</span>
-    opn <span class="sy0">=</span> <span class="br0">&#123;</span> <span class="st0">'+'</span> : <span class="kw3">operator</span>.<span class="me1">add</span><span class="sy0">,</span>
-            <span class="st0">'-'</span> : <span class="kw3">operator</span>.<span class="me1">sub</span><span class="sy0">,</span>
-            <span class="st0">'*'</span> : <span class="kw3">operator</span>.<span class="me1">mul</span><span class="sy0">,</span>
-            <span class="st0">'/'</span> : <span class="kw3">operator</span>.<span class="me1">truediv</span><span class="sy0">,</span>
-            <span class="st0">'^'</span> : <span class="kw3">operator</span>.<span class="kw2">pow</span><span class="sy0">,</span>
-            <span class="st0">'+='</span> : <span class="kw3">operator</span>.<span class="me1">iadd</span><span class="br0">&#125;</span>
-    fn  <span class="sy0">=</span> <span class="br0">&#123;</span> <span class="st0">'Max'</span> : <span class="kw2">max</span><span class="sy0">,</span>
-            <span class="st0">'Min'</span> : <span class="kw2">min</span><span class="sy0">,</span>
-            <span class="st0">'abs'</span> : <span class="kw2">abs</span><span class="sy0">,</span>
-           <span class="st0">'Scalar'</span> : Scalar<span class="br0">&#125;</span>
-    
-    <span class="kw1">def</span> evaluateStack<span class="br0">&#40;</span> s <span class="br0">&#41;</span>:
-        op <span class="sy0">=</span> s.<span class="me1">pop</span><span class="br0">&#40;</span><span class="br0">&#41;</span> 
-        <span class="kw1">if</span> op <span class="kw1">in</span> <span class="st0">'+-*/^'</span> <span class="kw1">or</span> op <span class="kw1">in</span> <span class="st0">'+='</span>:
-            op2 <span class="sy0">=</span> evaluateStack<span class="br0">&#40;</span> s <span class="br0">&#41;</span>
-            op1 <span class="sy0">=</span> evaluateStack<span class="br0">&#40;</span> s <span class="br0">&#41;</span>
-            <span class="kw1">return</span> opn<span class="br0">&#91;</span>op<span class="br0">&#93;</span><span class="br0">&#40;</span> op1<span class="sy0">,</span> op2 <span class="br0">&#41;</span>
-        <span class="kw1">elif</span> op <span class="kw1">in</span> fn:
-            <span class="kw1">return</span> fn<span class="br0">&#91;</span>op<span class="br0">&#93;</span><span class="br0">&#40;</span> evaluateStack<span class="br0">&#40;</span> s <span class="br0">&#41;</span> <span class="br0">&#41;</span>
-        <span class="kw1">elif</span> op <span class="kw1">in</span> variables:
-            <span class="kw1">return</span> variables<span class="br0">&#91;</span>op<span class="br0">&#93;</span>        
-        <span class="kw1">else</span>:
-            <span class="kw1">return</span> <span class="kw2">float</span><span class="br0">&#40;</span> op <span class="br0">&#41;</span>
-    
-    <span class="kw1">if</span> __name__ <span class="sy0">==</span> <span class="st0">'__main__'</span>:
-        main<span class="br0">&#40;</span><span class="br0">&#41;</span>
+    r = OneOrMore(countedField).parseString( testString )
+    print r.asList()
+
+Which prints:
+
+[[5,7],[0,1,2,3,4,5],[],[5,4,3]]
+### # 2006-07-02 07:08:32 - peter21081944
+Ah, I see. <tt>retryFailedExpressionException</tt> sounds a good idea. I found the <tt>countedArray</tt> as well,
 
 
 
-But I have faced two issues.
-
-1. The += operator is not working as expected. With input string as ['x=1','y=2', 'x+=y'], I still get x= 1 in the end. \<-- defaultdict(\<class 'float'\>, {'x': 1.0, 'y': 2.0}) 
-
-2. My user defined funciton name will have the same name convention as the variable name convention. The only difference is that the function will have parentheses followed. I tried to modify the atom definition but it is not working as expected. With input string as ['x=1','y=abs(2)', 'x+=y'], I got a ValueError: could not convert string to float: 'y'.
+Thanks
 
 
 
-Would you help to shred some lights on how to fix the problem? Thanks.
-### # 2017-09-02 06:28:49 - vacaut
-For my work, there is no exponential operation, and this makes things easier. But on the other hand, the user defined function is exactly like a python function and can take argument such as list or keyword argument (name = value). i plan to directly write those functions in python, so i just need to call those functions with parsed argument list.
-
-I have read more examples such as arith.py and excelExpr.py and discussion in this forum. And it seems infixNotation helps to simplify the definition of operators. But i am puzzled whether i should treat the brackets as an operator and if so how to do that.
-
-I have tried a bit with new style of code like below by making list a kind of parseelement instead of an operator
-
-
-
-    <span class="kw1">from</span> pyparsing <span class="kw1">import</span> *
-    
-    compOp <span class="sy0">=</span> oneOf<span class="br0">&#40;</span><span class="st0">'\< \> \>= \<='</span><span class="br0">&#41;</span>
-    multOp <span class="sy0">=</span> oneOf<span class="br0">&#40;</span><span class="st0">'* /'</span><span class="br0">&#41;</span>
-    addOp <span class="sy0">=</span> oneOf<span class="br0">&#40;</span><span class="st0">'+ -'</span><span class="br0">&#41;</span>
-    augassignOp <span class="sy0">=</span> Literal<span class="br0">&#40;</span><span class="st0">'+='</span><span class="br0">&#41;</span>
-    
-    EQ<span class="sy0">,</span>LPAR<span class="sy0">,</span>RPAR<span class="sy0">,</span>LBRA<span class="sy0">,</span>RBRA <span class="sy0">=</span> <span class="kw2">map</span><span class="br0">&#40;</span>Suppress<span class="sy0">,</span> <span class="st0">'=()[]'</span><span class="br0">&#41;</span>
-    
-    varname <span class="sy0">=</span> Regex<span class="br0">&#40;</span>r<span class="st0">'[a-zA-Z_][a-zA-Z0-9_]*'</span><span class="br0">&#41;</span>
-    fname <span class="sy0">=</span> Regex<span class="br0">&#40;</span>r<span class="st0">'[a-zA-Z][a-zA-Z0-9_]*'</span><span class="br0">&#41;</span>
-    decimalnumber <span class="sy0">=</span> Regex<span class="br0">&#40;</span>r<span class="st0">'[+-]?<span class="es0">\d</span>+(<span class="es0">\.</span><span class="es0">\d</span>*)?'</span><span class="br0">&#41;</span>
-    
-    expr <span class="sy0">=</span> Forward<span class="br0">&#40;</span><span class="br0">&#41;</span>
-    listmaker <span class="sy0">=</span> Group<span class="br0">&#40;</span>LBRA + delimitedList<span class="br0">&#40;</span>expr<span class="br0">&#41;</span> + RBRA<span class="br0">&#41;</span><span class="br0">&#40;</span><span class="st0">'list'</span><span class="br0">&#41;</span>
-    funccall <span class="sy0">=</span> Group<span class="br0">&#40;</span>fname<span class="br0">&#40;</span><span class="st0">'fname'</span><span class="br0">&#41;</span> + LPAR + Group<span class="br0">&#40;</span>delimitedList<span class="br0">&#40;</span>expr<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="br0">&#40;</span><span class="st0">'arglist'</span><span class="br0">&#41;</span> + RPAR<span class="br0">&#41;</span>
-    operand <span class="sy0">=</span> decimalnumber | listmaker | funccall | varname
-    expr <span class="sy0">\<\<=</span> infixNotation<span class="br0">&#40;</span>operand<span class="sy0">,</span>
-        <span class="br0">&#91;</span>
-        <span class="br0">&#40;</span>multOp<span class="sy0">,</span> <span class="nu0">2</span><span class="sy0">,</span> opAssoc.<span class="me1">LEFT</span><span class="br0">&#41;</span><span class="sy0">,</span>
-        <span class="br0">&#40;</span>addOp<span class="sy0">,</span> <span class="nu0">2</span><span class="sy0">,</span> opAssoc.<span class="me1">LEFT</span><span class="br0">&#41;</span><span class="sy0">,</span>
-        <span class="br0">&#40;</span>compOp<span class="sy0">,</span> <span class="nu0">2</span><span class="sy0">,</span> opAssoc.<span class="me1">LEFT</span><span class="br0">&#41;</span><span class="sy0">,</span>
-    <span class="co1">#    (augassignOp, 2, opAssoc.LEFT),</span>
-        <span class="br0">&#93;</span><span class="br0">&#41;</span>
-    
-    l <span class="sy0">=</span> <span class="br0">&#91;</span><span class="st0">'cond(1,select(4,[2, 3]))'</span><span class="br0">&#93;</span>
-    
-    <span class="kw1">for</span> item <span class="kw1">in</span> l:
-        source <span class="sy0">=</span> item
-        expr.<span class="me1">runTests</span><span class="br0">&#40;</span>source<span class="br0">&#41;</span>
-
-
-
-The parsing seems to work as I got below result:
-
-
-
-    cond<span class="br0">&#40;</span><span class="nu0">1</span><span class="sy0">,</span><span class="kw3">select</span><span class="br0">&#40;</span><span class="nu0">4</span><span class="sy0">,</span><span class="br0">&#91;</span><span class="nu0">2</span><span class="sy0">,</span> <span class="nu0">3</span><span class="br0">&#93;</span><span class="br0">&#41;</span><span class="br0">&#41;</span>
-    <span class="br0">&#91;</span><span class="br0">&#91;</span><span class="st0">'cond'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'1'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'select'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'4'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'2'</span><span class="sy0">,</span> <span class="st0">'3'</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span>
-    <span class="br0">&#91;</span><span class="nu0">0</span><span class="br0">&#93;</span>:
-      <span class="br0">&#91;</span><span class="st0">'cond'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'1'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'select'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'4'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'2'</span><span class="sy0">,</span> <span class="st0">'3'</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span>
-      - arglist: <span class="br0">&#91;</span><span class="st0">'1'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'select'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'4'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'2'</span><span class="sy0">,</span> <span class="st0">'3'</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span>
-        <span class="br0">&#91;</span><span class="nu0">0</span><span class="br0">&#93;</span>:
-          <span class="nu0">1</span>
-        <span class="br0">&#91;</span><span class="nu0">1</span><span class="br0">&#93;</span>:
-          <span class="br0">&#91;</span><span class="st0">'select'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'4'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'2'</span><span class="sy0">,</span> <span class="st0">'3'</span><span class="br0">&#93;</span><span class="br0">&#93;</span><span class="br0">&#93;</span>
-          - arglist: <span class="br0">&#91;</span><span class="st0">'4'</span><span class="sy0">,</span> <span class="br0">&#91;</span><span class="st0">'2'</span><span class="sy0">,</span> <span class="st0">'3'</span><span class="br0">&#93;</span><span class="br0">&#93;</span>
-            - <span class="kw2">list</span>: <span class="br0">&#91;</span><span class="st0">'2'</span><span class="sy0">,</span> <span class="st0">'3'</span><span class="br0">&#93;</span>
-          - fname: <span class="st0">'select'</span>
-      - fname: <span class="st0">'cond'</span>
-
-
-
-But i am puzzled how to pass the argument back to the function as a list. Also i have not figured out how to handle the keyword argument.
-
-
-
-Also, i am still stuck at the augassignOp because i cannot use a lambda expression like l'ambda a, b: a = a + b' as shown in the airth.py example.
-
-
-
-Would appreciate any feedback. Thanks.
-### # 2017-09-02 08:47:24 - ptmcg
-The parsed data returned by pyparsing implements all the methods of a list so that it can be treated as a list (len, for i in result, result[0], etc.). If you *must* have a list (for JSON serialization, for example), you can use result.asList() and the parsed data will be converted to a nested list. Note that this will strip any defined results names, like' fname' or 'argslist'.
-
-
-
-augAssignOp won't really fit into into the infixNotation model because '+=' isn't really an operator. You can't write 'x * (a += 14)'. The '+=' can only occur as part of an enhanced assignment statement. So you should really implement '+=' as another form of assignment: 
-
-
-
-
-
-    EQ = Literal('=')
-    PLUS_EQ = Literal('+=')
-    assignmentExpr = varname('lhs') + EQ('operator') + arithExpr('rhs')
-    augmentedAssignmentExpr = varname('lhs') + PLUS_EQ('operator') + arithExpr('rhs')
-
-
-
-and then have your overall parser match for 'assignment | augmentedAssignment'.
-
-
-
-
-
-    statement_parser = assignmentExpr | augmentedAssignemtExpr
-
-
-
-You could attach a parse action to statement_parser that would look at the variable name in 'lhs', the value in 'rhs', and the assignment or augmented assignment based on whether 'operator' was '=' or '+='.
-### # 2017-09-03 04:59:49 - vacaut
-Thanks for the clarification. Would you mind to give a simple example on how to assign the token value on rhs to variable on lhs? I tried something like this:
-
-
-
-    assignmentExpr = Group(varname('lhs') + EQ('operator') + expr('rhs'))('assignment').addParseAction(lambda t: t[0] = t[-1])
-
-but i got an error
-
-
-
-    SyntaxError: lambda cannot contain assignment
-
-
-
-Also, what is the difference between addParseAction and setParseAction?
-### # 2017-09-03 06:12:07 - vacaut
-ah, i did not notice the tokens become a list if i use Group function. After removing the Group and use code like this, i got
-
-
-
-    def assignVar(t):
-        global vars_
-        vars_=defaultdict(float)
-        print('t0 is {}'.format(t[0]))
-        vars_[t[0]]=t[-1]
-
-The var on lhs is updated with rhs value. If there is any better way, please let me know.
-
-Another question is on the funccall. I would need to map many user function to python function. In the excelExpr.py example the funcCall is actually an aggregation using MatchFirst of various functions. This seems a bit tedious as we need to a new line each time we have a new function and then append the new function name in the funcCall line. Is there easier way such as just using a dictionary?
-
-Sorry for all these many questions but i am glad to be able to make some progress little by little.
+-- Peter
 
 ---
-## [[2009-04-10 07:10:57 - JaimeWyant - 1.5.2 pypi release?|ref-15]]
-Will you be putting 1.5.2 up on the pypi anytime soon?  I use easy_install and would really like to be able to fetch my versions from there.
+##2006-07-19 10:29:15 - lenx - bug report: wrong pos when strings contain '\t'
+sorry, I don't find a right place to report bug, so put it here...
 
 
 
-Thanks!
+pyparsing 1.4.2
 
-jw
-### # 2009-04-10 07:35:58 - ptmcg
-I was just packaging up 1.5.2 yesterday to upload, I should have it done sometime this weekend (including pyparsing_py3 module for Python 3 users, and support for IronPython2.0.1).
+
+
+<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>from pyparsing import *</li><li>pr = Word(alphas, alphanums)</li><li>str = '123 a1'</li><li>for r, start, end in pr.scanString(str):</li></ul></ul></ul>...     print str[start:end]
+
+...     
+
+a1
+
+\>\>\>
+
+<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>str= '\t123 a1 12345678'</li><li>for r, start, end in pr.scanString(str):</li></ul></ul></ul>...     print str[start:end]
+
+...     
+
+56
+
+<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>
+
+</li></ul></ul></ul>
+### # 2006-07-24 11:58:10 - ptmcg
+For the sake of column-sensitivity, pyparsing implicitly uses a copy of the input string, with expanded tabs. You can suppress this behavior by calling parseWithTabs, as in:
+
+
+
+pr.parseWithTabs().scanString(str)
+
+
+
+(Note, 'str' is not the greatest variable name, since it masks the built-in str type.)
+
+
+
+-- Paul
+### # 2006-07-24 18:08:06 - lenx
+Thanks :)
+### # 2011-03-17 22:18:22 - ahatchkins
+I've also run into this problem.
+
+This feature is not documented in the O'Reilly book. 
+
+It is also sort of counter-intuitive, because grammar 'a\tb' doesn't parse 'a\tb'.
+
+I would suggest either documenting it in the next version of 'Getting Started with Pyparsing' (near leaveWhitespace and Co) or disabling by default.
+
+Thanks )
+
+---
+##2006-07-23 14:12:47 - Qman - Help with parsing
+Hi I have this problem where I can't figure out how to get pass.
+
+
+
+\<outer part\>
+
+stuff
+
+\<inner part\>
+
+stuff
+
+\<end\>
+
+more stuff
+
+\<end\>
+
+
+
+Say I want to capture this entire outer part and the only things I have to identify it is \<outer part\> and \<end\>. The problem is that the \<inner part\> has the same ending. How can do this by somehow skipping over the inner \<end\>?
+### # 2007-06-29 14:05:44 - vineshp
+I'd say:
+
+
+
+inner = '\<inner part\>' + stuff + '\<end\>'
+
+outer = '\<outer part\>' + stuff + Optional(inner) + stuff + '\<end\>'
+
+
+
+where stuff is what's allowed there, say 
+
+stuff = CharsNotIn('\<')
+
+
+
+This way you combine the \<inner part\> ... \<end\> into a single block that must be evaluated together.
+
+
+
+-Shawn
+### # 2016-04-18 02:54:59 - yosra_ben_amor
+Hello, 
+
+I am beginner in the pyparsing, and i have a problem with parsing  my log file wich begin with a white ligne space and i tried to ignore the ligne but i couldn't with the method of setWhitespaceChars() 
+
+this is my log file : 
+
+
+
+Memory: svmem(total=4014465024, available=3359850496, percent=16.3, used=1995816960, free=2018648064, active=854323200, inactive=939483136, buffers=105562112, cached=1235640320)
+
+CPU: 35.40 %
+
+
+
+
+
+Elapsed execution time: 0.658702850342 seconds
+
+please it there someone who could help me to resolve this problem ?
+
+---
+##2006-07-23 14:13:41 - Qman - problem
+Hi I have this problem where I can't figure out how to get pass.
+
+
+
+\<outer part\>
+
+stuff
+
+\<inner part\>
+
+stuff
+
+\<end\>
+
+more stuff
+
+\<end\>
+
+
+
+Say I want to capture this entire outer part and the only things I have to identify it is \<outer part\> and \<end\>. The problem is that the \<inner part\> has the same ending. How can do this by somehow skipping over the inner \<end\>?
+### # 2006-07-24 12:04:32 - ptmcg
+Qman -
+
+
+
+How complicated is 'stuff'? Can you create expressions for them, so that you could define something like:
+
+
+
+stuff = ~Literal('\<end\>') + Word(printables)
+
+innerExpr = '\<inner part\>' + ZeroOrMore( stuff ) + '\<end\>'
+
+outerExpr = '\<outer part\>' + ZeroOrMore( stuff | innerExpr ) + '\<end\>'
+
+
+
+-- Paul
+### # 2006-07-24 14:41:20 - Qman
+Thanks. That was what I was looking for.
+
+
+
+For ZeroOrMore( stuff | innerExpr ), wouldn't the innerExpr have to come first?
+### # 2006-07-24 18:57:40 - Qman
+Also to follow up with another question, are there certain rules for Combine? When I try
+
+Combine (ZeroOrMore( stuff | innerExpr )), it doesn't work. Any way around this?
+### # 2006-07-24 19:43:47 - ptmcg
+The main purpose for Combine is to convert a series of tokens into a single string. For instance, if you defined a real number as Word(nums)+'.'+Word(nums), parsing '3.14159' would return ['3','.','14159'].  So instead, we wrap our definition in a Combine, as in Combine(Word(nums)+'.'+Word(nums)), then we get '3.14159'.  The default behavior for Combine is to join the tokens with an empty string, and to require the input tokens to be adjacent.
+
+
+
+I'm guessing that there is whitespace separating the stuff tokens in your input string.  Combine will work if you specify Combine (ZeroOrMore( stuff | innerExpr ), adjacent=False ).  You can also specify the joinString parameter, in case you want to join the tokens with something other than an empty string.
+
+
+
+-- Paul
+### # 2006-07-24 19:44:49 - ptmcg
+<ul class="quotelist"><li>wouldn't the innerExpr have to come first</li></ul>
+
+Yes, good catch!
+
+
+
+-- Paul
+### # 2006-07-24 20:23:12 - Qman
+Thanks for your help.
+
+
+
+I really appreciate everything you've done and all the hours you have spent on this parser.
+
+---
+##2006-08-11 07:31:58 - kndyer - Matching question
+I have a grammer like this:
+
+
+
+item = Combine( Word(alphas,max=1) + Word(nums, max=3) + Word( alphas, max=1) )
+
+
+
+list = Forward()
+
+list \<\< (item + Literal(',').suppress() + list) | item
+
+
+
+This fails as expected:
+
+list.parseString( 'a3333b' )
+
+
+
+However, I don't get parse exceptions for:
+
+list.parseString( 'a22b, ')
+
+list.parseString( 'a22B, a b' )
+
+
+
+How do I construct a grammar that will validate subsequent list elements?  
+
+
+
+IE: If there is a comma, the following tokens must also be valid
+### # 2006-08-13 08:05:37 - ptmcg
+There are two aspects to this question.  The first is in the literal implementation of the common BNF idiom:
+
+
+
+thing :: blah
+
+listOfThings:: thing listOfThings | thing
+
+
+
+BNF does this as an alternative to regex * and ? repetition operators.  Pyparsing has the classes ZeroOrMore and OneOrMore.  While your recursive implementation using Forward *will* work (successfully finds the single-element lists a22b and a22B), you will find the repetition classes to run faster.  In this case it would translate to (I've changed your expression list to listOfItems, so as to not mask Python's own builtin list type):
+
+
+
+listOfItems = item + ZeroOrMore(',' + item)
+
+
+
+In fact, this is such a common expression, that there is a helper method in pyparsing called delimitedList:
+
+
+
+listOfItems = delimitedList( item )
+
+
+
+A comma delimiter is the default, but an optional delim argument can be passed containing an expression for other delimiters.
+
+
+
+Note also that a list of items that are just separated by whitespace don't even need to be in a delimitedList.  A list such as this:
+
+
+
+aaa bba ccdd  efeeb
+
+
+
+Can be parsed with just OneOrMore(Word(alphas)), since pyparsing implicitly skips over whitespace.
+
+
+
+The second aspect to your question has to do with pyparsing not raising an exception if it runs out of matching input text before it gets to the end of the string.  If pyparsing is at a valid ending place in the grammar, and then finds nonmatching text, then it will simply return the results found so far.  To force pyparsing to *have* to read all the way to the end, terminate your grammar with stringEnd, as in:
+
+
+
+listOfItems = delimitedList( item )
+
+grammar = listOfItems + stringEnd
+
+
+
+Now grammar will succeed with:
+
+a22b
+
+b123c, e456d,b134
+
+
+
+but will fail with:
+
+a22b,
+
+b123c,e456d!
+
+
+
+Because the list of items is not immediately followed by the end of the string.  There are also stringStart, lineStart, and lineEnd expressions defined in pyparsing.
+
+
+
+Also, check out the FAQ's - this comes up pretty often, really.
+
+
+
+Good luck!
+
+-- Paul
+
+---
+##2006-08-26 14:00:10 - kwm - Plural possessives
+I've built (and have been using for some time) a SQL parser based on pyparsing.  To this point, however, I've only been handling a very high volume of small messages.  Thus, not a lot of edge cases at all.
+
+
+
+The one not-so-edge case that I can't seem to deal with is quoted-strings that contain plural possessives.  For example:
+
+
+
+INSERT INTO foo(uno) VALUES ('The farmers' intention was to pool their crop.') WHERE id = 1;
+
+
+
+Pyparsing raises an exceptions because it expects the WHERE clause to begin immediately following the single quote after 'farmers''.
+
+
+
+I'm using the single- and double-quoted string builtins.  I've defined a valid value as (quotedString | realNum | intNum).
+
+
+
+Any thoughts or suggestions would be greatly appreciated!
+
+
+
+Cheers
+
+
+
+Keith
+### # 2006-08-26 20:03:17 - ptmcg
+What version of pyparsing are you using?  Are you sure you're using the built-ins?  Here's my interactive Python session:
+
+
+
+<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>import pyparsing</li><li>print pyparsing.<u>version</u></li></ul></ul></ul>1.4.3
+
+<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>data = '''('The farmers' intention was to pool their crop.') '''</li><li>print pyparsing.quotedString.searchString(data)</li></ul></ul></ul>[[''The farmers\' intention was to pool their crop.'']]
+
+
+
+-- Paul
+### # 2006-08-31 04:38:25 - kwm
+Paul,
+
+
+
+Thanks for the reply.  As it turns out, the data that we're getting differs from the data that was submitted, in some cases.  For example, many SQL-backed web appliations will escape single quotes by adding another single quote.  This is what appears to be (rightfully) causing me problems.
+
+
+
+I've yet to try, but I believe that I should be able to handle this by defining escapedSingleQuote as two single quotes with nothing in between, correct?
+### # 2006-08-31 07:04:11 - ptmcg
+Keith -
+
+
+
+I'm still not able to reproduce your problem.  Here is another interactive Python session, with SQL-style quote escaping (both single and double quotes):
+
+
+
+    \>\>\> from pyparsing import *
+    \>\>\> print dblQuotedString.parseString(''''This string has an doubled ('') quote character'''')
+    [''This string has an doubled ('') quote character'']
+    \>\>\> print sglQuotedString.parseString(''''This string has an doubled ('') quote character'''')
+    [''This string has an doubled ('') quote character'']
+    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    [''This string has an doubled ('') quote character'']
+    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    [''This string has an doubled ('') quote character'']
+
+
+
+Perhaps the problem is that the resulting text is not 'unescaped', that is, the doubled-up quote characters are still there.  You can post-process the strings after parsing, or use a parse action to do the unescaping during parsing.  Here's a simple parse action to do the trick:
+
+
+
+    \>\>\> quotedString.setParseAction(lambda t:t[0].replace('''',''').replace('''','''))
+    quotedString using single or double quotes
+    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    [''This string has an doubled (') quote character'']
+    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    [''This string has an doubled (') quote character'']
+
+
+
+You can pass multiple parse actions to be executed as a chain, for example, unescaping embedded doubled quote characters, and removing the outer enclosing quote characters (using the pyparsing helper method removeQuotes):
+
+
+
+
+
+    \>\>\> quotedString.setParseAction(lambda t:t[0].replace('''',''').replace('''','''), removeQuotes)
+    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    ['This string has an doubled (') quote character']
+    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    ['This string has an doubled (') quote character']
+
+
+
+Is any of this helping?
 
 
 
 -- Paul
 
 ---
-## [[2015-10-19 05:12:31 - heronils - 2to3 required?|ref-16]]
-I see print statements in the code examples, why not add the info that one has to run \<code\>2to3 -w\</code\> before using Pyparsing on py 3.
-### # 2015-10-19 14:22:41 - ptmcg
-Well, strictly speaking, pyparsing itself is Py2.6 thru Py 3.x compatible, so 2to3 isn't necessary to use pyparsing. The examples are somewhat lagging, I agree, but I'm not sure that is enough of an issue that one would say they *have* to run 2to3 before they could use pyparsing.
-### # 2015-10-19 14:26:06 - ptmcg
-I'm open to posting a notice somewhere regarding the version dependency of the examples, is the wiki page itself sufficient? Many people install pyparsing using pip or easy_install and (sadly) never even see the examples or the docs, so I'm not sure there is anyplace in the install itself to make this point. But I can definitely add a header on the wiki page, and in the README file that co-resides with the examples.
-### # 2015-10-22 23:38:50 - heronils
-Hi again,
-
-
-
-Yes i see now that sourceforge has also py 3.x installers, thats great. I just installed it and it works :-)
-
-
-
-I suggest to append: ' (including Python 3)' to 'supports Python versions 2.6 and later' above. That is more explicit.
-### # 2015-10-24 12:20:48 - heronils
-The reason is, i have run into websites where 'supports 2.x' was said, but it was written before python 3 existed. Other website authors saying this did ignore python 3 because they didnt like it (seems there exist a few out there). These authors did not care that people will probably install their software on a python 3 box and then get errors.
-
-
-
-Therefore i like when a website says explicitely: 'yes, it is python 3'. It removes these ambiguities.
-### # 2015-11-04 01:24:15 - ptmcg
-I think the above description is clearer, thanks for the suggestion!
-
----
-## [[2009-04-02 13:41:59 - dbv - 64-bit Windows|ref-17]]
-Paul
-
-
-
-Will pyparsing work under 64-bit Windows Vista using 64-bit Python 2.5x?
-
-
-
-Dinesh
-### # 2009-04-02 16:29:03 - ptmcg
-Pyparsing is pure Python, and makes no assumptions on integer size (that I can think of).  So there should be no problem in running pyparsing on 64-bit platforms of any kind.
-
-
-
-I personally have run pyparsing on Windows, StrongARM embedded processor (running Linux), and Debian.  Pyparsing is bundled with a number of Linux distributions.  I've not gotten any reports that pyparsing *doesn't* run on 64-bit platforms.
-
-
-
--- Paul
-### # 2009-04-03 01:00:00 - dbv
-Thanks Paul.  So far, pyparsing is working under 64-bit Windows. Cheers.  Dinesh
-
----
-## [[2007-05-01 11:24:05 - shinewu - A bug in error msg|ref-18]]
-Try following:
-
-
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>from pyparsing import *</li><li>da = oneOf( 'aa' ).setName( 'Double A' )</li><li>da.parseString( 'a' )</li></ul></ul></ul>...
-
-pyparsing.ParseException: Expected Double A (at char 0), (line:1, col:1
-
-
-
-This is correct.
-
-
-
-Let's see another case:
-
-
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>from pyparsing import *</li><li>da = oneOf( 'aa', caseless=True ).setName( 'Double A' )</li><li>da.parseString( 'a' )</li></ul></ul></ul>...
-
-pyparsing.ParseException: Expected 'aa' (at char 0), (line:1, col:1)
-
-
-
-Now the error msg is rather useless. It should report with the symbol name 'Double A'.
-
-
-
-I think there could be many similar problems in error reporting. But this is the easiest way to reproduce it. In short, all error msg should be generated lazily.
-
-
-
-
-
-    def __init__( self ) :
-        self.msg = 'Expected ' + self.name # this is problem some
-    
-    # We should have used
-    def msg( self ) :
-       return 'Expected ' + self.name
-
-
-### # 2007-05-01 13:15:14 - ptmcg
-Shinewu -
-
-
-
-Thanks for reporting this.  This is an interesting little problem, actually.  This circumstance comes out of an effort at optimizing run-time (that is, parse time for pyparsing) behavior, by pre-calculating as much as possible during parser construction, and just reusing the pre-calculated results at parse time.  This is why pyparsing pre-constructs exception objects, and raises them again and again, rather than create new exceptions every time one is needed, just to have it GC'ed milliseconds later.  Since pyparsing uses exceptions and the call stack to keep track of where it is in the grammar, and which alternatives have matched or not, pyparsing can generate many thousands of exceptions in a given application.  By using a pre-constructed exception, we take advantage of the fact that, for any particular expression, the only part that changes all that often is the exception location - the error message of the exception doesn't really change at all at parse time, so it is a saving to pre-calculate this message before parsing begins.
-
-
-
-In this particular example, we aren't quite seeing the lazy/non-lazy behavior you describe.  Instead, it is the different implementation of oneOf, depending on whether it is caseless or not.  When caseless is False, oneOf constructs a Regex of the alternatives, after reordering to prevent a short alternative from masking a longer one.  When caseless is True, oneOf skips the Regex step, and creates a MatchFirst instead.  MatchFirst has different exception raising behavior, in that it reraises the exception of the subexpression that matched the furthest.  In your example, there is only one subexpcession, a CaselessLiteral('aa'), so that is the one that gets raised.  The error message for this is just 'Expected 'aa'', so that is what we get.
-
-
-
-I have a couple of ideas on how to address this, such as a lazy init of the error message, but I will also have to change the oneOf implementation in the caseless case, to generate a Regex instead of a MatchFirst.  Otherwise, I'll just be back where I started.
-
-
-
-Thanks for the feedback, I'll clean this up for the next release,
-
--- Paul
-### # 2007-05-02 15:12:56 - shinewu
-Thanks for the clarification. I assume you have some profiling data to support your design decision. The issue I discovered here has nothing to do lazy initialization of error msgs.
-
-The ParseException object rarely gets generated more than a few dozen times. Most parsing programs give up after a few errors. Are you internally using these exceptions to signal something? If so, probably a redesign will help much more than caching the objects.
-
-Just my two cents. Thanks a lot for the wonderful job.
-### # 2007-07-26 20:41:27 - Foxbuntu
-Was there a resolution to this? I am implementing this method as well and receiving the same error.
-### # 2007-07-27 00:16:09 - ptmcg
-This was fixed in 1.4.6.  Here is the actual code that shinewu tried to post:
-
-
-
-    from pyparsing import * 
-    da = oneOf( 'aa' ).setName( 'Double A' ) 
-    da.parseString( 'a' )
-    print da,type(da)
-
-With version 1.4.6 or higher, prints this exception:
-
-
-
-    pyparsing.ParseException: Expected Double A (at char 0), (line:1, col:1)
-
-
-
-As you can see, the exception message is giving the right name for the missing expression.
-
-
-
--- Paul
-### # 2007-07-27 06:46:19 - Foxbuntu
-So, as  newbie to Pyparsing, how do I handel this exception type so that the program will continue to parse is the output is infact grabbing what I am looking at?
-### # 2007-07-27 06:57:42 - Foxbuntu
-Sorry for the ambigious post. Got bothered while posting. I am using the following code:
-
-
-
-    from pyparsing import * 
-    import os
-    import sys
-    import string
-    
-    def subr()
-    
-    da = oneOf( ('aa bb cc'), caseless=True ).setResultsName( 'Double Leters' ) 
-    db = oneOf( ('11 22 33'), caseless=True ).setResultsName( 'Double Numbs' )
-    all = OneOrMore(da | db)
-    
-    return all 
-    
-    somefile = open('somefile.txt', 'r')
-    for line in somefile:
-        results = subr().parseString(line)
-        print results
-    
-
-
-
-And then I receive the above noted exception.
-### # 2007-07-27 12:17:27 - ptmcg
-What does somefile.txt contain?  Can you post it as well, or inline it in your sample code?  By using parseString, pyparsing assumes that somefile.txt contains nothing else but double letters and double numbers.  If you are trying to extract the doubles from a file containing other stuff, try using scanString or searchString (searchString is simpler to use, it is a simple wrapper around the generator function scanString).
-
-
-
-One other note, you are calling setResultsName in your example, when the previous examples were calling setName.  There is a big difference in these two methods.
-
-
-
--- Paul
-### # 2007-07-27 12:39:58 - Foxbuntu
-
-
-    #
-    # RC-6 config file
-    #
-    # source: http://home.hccnet.nl/m.majoor/projects__remote_control.htm
-    #         http://home.hccnet.nl/m.majoor/pronto.pdf
-    #
-    # used by: Philips
-    #
-    #########
-    #
-    # Philips Media Center Edition remote control
-    # For use with the USB MCE ir receiver
-    #
-    # Dan Conti  dconti|acm.wwu.edu
-    #
-    # Updated with codes for MCE 2005 Remote additional buttons
-    # *, #, Teletext, Red, Green, Yellow & Blue Buttons
-    # Note: TV power button transmits no code until programmed.
-    # Updated 12th September 2005
-    # Graham Auld - mce|graham.auld.me.uk
-    #
-    # Radio, Print, RecTV are only available on the HP Media Center remote control
-    #
-    
-    begin remote
-    
-      name mceusb
-      bits           16
-      flags RC6|CONST_LENGTH
-      eps            30
-      aeps          100
-    
-      header       2667   889
-      one           444   444
-      zero          444   444
-      pre_data_bits 21
-      pre_data      0x37FF0
-      gap          105000
-      toggle_bit     22
-      rc6_mask     0x100000000
-    
-    
-          begin codes
-    
-        Blue    0x00007ba1
-        Yellow    0x00007ba2
-        Green    0x00007ba3
-        Red    0x00007ba4
-        Teletext    0x00007ba5
-    
-    # starts at af
-            Radio    0x00007baf
-            Print    0x00007bb1
-            Videos   0x00007bb5
-            Pictures 0x00007bb6
-            RecTV    0x00007bb7
-            Music    0x00007bb8
-            TV       0x00007bb9
-    # no ba - d8
-    
-            Guide    0x00007bd9
-            LiveTV   0x00007bda
-            DVD      0x00007bdb
-            Back     0x00007bdc
-            OK       0x00007bdd
-            Right    0x00007bde
-            Left     0x00007bdf
-            Down     0x00007be0
-            Up       0x00007be1
-    
-            Star       0x00007be2
-            Hash       0x00007be3
-    
-            Replay   0x00007be4
-            Skip     0x00007be5
-            Stop     0x00007be6
-            Pause    0x00007be7
-            Record   0x00007be8
-            Play     0x00007be9
-            Rewind   0x00007bea
-            Forward  0x00007beb
-            ChanDown 0x00007bec
-            ChanUp   0x00007bed
-            VolDown  0x00007bee
-            VolUp    0x00007bef
-            More     0x00007bf0
-            Mute     0x00007bf1
-            Home     0x00007bf2
-            Power    0x00007bf3
-            Enter    0x00007bf4
-            Clear    0x00007bf5
-            Nine     0x00007bf6
-            Eight    0x00007bf7
-            Seven    0x00007bf8
-            Six      0x00007bf9
-            Five     0x00007bfa
-            Four     0x00007bfb
-            Three    0x00007bfc
-            Two      0x00007bfd
-            One      0x00007bfe
-            Zero     0x00007bff
-          end codes
-    
-    end remote
-
-
-
-That is the something.txt
-
-
-
-The goal is to find the key code names as you can probably tell and store them in a reportable manner to be handeled later in another app I am writing.
-
-
-
-Thanks!
-### # 2007-07-27 12:41:08 - Foxbuntu
-Also any code suggestions you make I will be glad to use/test/hear as I am just a humble newb to this.
-
-
-
-Thanks!
-### # 2007-07-27 13:11:38 - ptmcg
-Ooooh, this is a juicy-looking format for a full parser, but I am sorely time-constrained just now.  However, here is a short program to scan such a file and extract all entries of the form '\<word\> \<hex-constant\>' (actually, this much you could do with re's, but if you use pyparsing now, it can expand to parse the full file when you are ready).  Also, this little example will skip over any entries in comments, which is a bit tricky using just re's.
-
-
-
--- Paul
-
-
-
-
-
-    from pyparsing import *
-    
-    rc6config = file('somefile.txt').read()
-    
-    # define expression for '\<word\> \<hex-constant\>'
-    hexConstant = Combine('0x' + Word(hexnums))
-    keydef = Word(alphas)('keyname') + hexConstant('value')
-    
-    # define a comment, and set our keydef to ignore them
-    rc6comment = '#' + restOfLine
-    keydef.ignore( rc6comment )
-    
-    # use searchString to skim through the file and return a list
-    # of matches, each is a separate ParseResults, with corresponding
-    # labels
-    for key in keydef.searchString( rc6config ):
-        print key.keyname, '=', key.value
-
-
-
-Prints:
-
-
-
-    data = 0x37FF0
-    mask = 0x100000000
-    Blue = 0x00007ba1
-    Yellow = 0x00007ba2
-    Green = 0x00007ba3
-    Red = 0x00007ba4
-    Teletext = 0x00007ba5
-    Radio = 0x00007baf
-    Print = 0x00007bb1
-    Videos = 0x00007bb5
-    Pictures = 0x00007bb6
-    RecTV = 0x00007bb7
-    Music = 0x00007bb8
-    TV = 0x00007bb9
-    Guide = 0x00007bd9
-    LiveTV = 0x00007bda
-    DVD = 0x00007bdb
-    Back = 0x00007bdc
-    ...
-
-
-### # 2007-07-27 13:14:07 - ptmcg
-Oh, by the way, this example uses the new 1.4.7 syntax for defining results names.  If you are using 1.4.6, change the keydef to:
-
-
-
-
-
-    keydef = Word(alphas).setResultsName('keyname') + 
-        hexConstant.setResultsName('value')
-
-
-
--- Paul
-### # 2007-07-27 17:23:57 - Foxbuntu
-Great, Thanks for the great Example. Got me where I needed to go!
-
-
-
-Thanks!
-
----
-## [[2006-08-28 12:17:57 - cie - a bug? combine and recursion|ref-19]]
+##2006-08-28 12:17:57 - cie - a bug? combine and recursion
 hi, I think this is not as expected:
 
 
@@ -1058,7 +1154,6 @@ ETA on this release is probably mid-October or so.
 
 
 -- Paul
-
 
 
 
