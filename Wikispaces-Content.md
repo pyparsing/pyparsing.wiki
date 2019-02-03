@@ -1,15 +1,15 @@
 The previous website for pyparsing was hosted on the Wikispaces free wiki. This page replicates content archived from that site.
 
-[2011-07-23 08:21:11 - joslin01 - 'str' object is not callable](2011-07-23-082111---joslin01---str-object-is-not-callable)  
-[2010-05-03 04:22:51 - rgammans - (Easy_)Installing on windows....](2010-05-03-042251---rgammans---(easy_)installing-on-windows....)  
-[2009-08-27 07:12:31 - akonsu - (newbie) setResultsName question](2009-08-27-071231---akonsu---(newbie)-setresultsname-question)  
-[2009-08-31 23:05:00 - marjoj - (newbie) What is needed to run pyparsing?](2009-08-31-230500---marjoj---(newbie)-what-is-needed-to-run-pyparsing?)  
-[2017-08-27 19:25:52 - vacaut - += operator and user function for math equation](2017-08-27-192552---vacaut---+=-operator-and-user-function-for-math-equation)  
-[2009-04-10 07:10:57 - JaimeWyant - 1.5.2 pypi release?](2009-04-10-071057---jaimewyant---1.5.2-pypi-release?)  
-[2015-10-19 05:12:31 - heronils - 2to3 required?](2015-10-19-051231---heronils---2to3-required?)  
-[2009-04-02 13:41:59 - dbv - 64-bit Windows](2009-04-02-134159---dbv---64-bit-windows)  
-[2007-05-01 11:24:05 - shinewu - A bug in error msg](2007-05-01-112405---shinewu---a-bug-in-error-msg)  
-[2006-08-28 12:17:57 - cie - a bug? combine and recursion](2006-08-28-121757---cie---a-bug?-combine-and-recursion)  
+[2011-07-23 08:21:11 - joslin01 - 'str' object is not callable](Wikispaces-Content2011-07-23-082111---joslin01---str-object-is-not-callable)  
+[2010-05-03 04:22:51 - rgammans - (Easy_)Installing on windows....](Wikispaces-Content2010-05-03-042251---rgammans---(easy_)installing-on-windows....)  
+[2009-08-27 07:12:31 - akonsu - (newbie) setResultsName question](Wikispaces-Content2009-08-27-071231---akonsu---(newbie)-setresultsname-question)  
+[2009-08-31 23:05:00 - marjoj - (newbie) What is needed to run pyparsing?](Wikispaces-Content2009-08-31-230500---marjoj---(newbie)-what-is-needed-to-run-pyparsing?)  
+[2017-08-27 19:25:52 - vacaut - += operator and user function for math equation](Wikispaces-Content2017-08-27-192552---vacaut---+=-operator-and-user-function-for-math-equation)  
+[2009-04-10 07:10:57 - JaimeWyant - 1.5.2 pypi release?](Wikispaces-Content2009-04-10-071057---jaimewyant---1.5.2-pypi-release?)  
+[2015-10-19 05:12:31 - heronils - 2to3 required?](Wikispaces-Content2015-10-19-051231---heronils---2to3-required?)  
+[2009-04-02 13:41:59 - dbv - 64-bit Windows](Wikispaces-Content2009-04-02-134159---dbv---64-bit-windows)  
+[2007-05-01 11:24:05 - shinewu - A bug in error msg](Wikispaces-Content2007-05-01-112405---shinewu---a-bug-in-error-msg)  
+[2006-08-28 12:17:57 - cie - a bug? combine and recursion](Wikispaces-Content2006-08-28-121757---cie---a-bug?-combine-and-recursion)  
 
 ---
 ## 2011-07-23 08:21:11 - joslin01 - 'str' object is not callable
