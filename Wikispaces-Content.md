@@ -13,7 +13,7 @@ The previous website for pyparsing was hosted on the Wikispaces free wiki. This 
 
 
 ---
-##2006-05-17 08:01:32 - knguyen - Grammar Suggestion
+## 2006-05-17 08:01:32 - knguyen - Grammar Suggestion
 I am trying to come up with a grammar that describes the following:
 
 
@@ -67,7 +67,7 @@ Use setResultsName to help keep track of which items have been included in the i
 -- Paul
 
 ---
-##2006-05-31 00:26:48 - ideefixe - Parse actions return values
+## 2006-05-31 00:26:48 - ideefixe - Parse actions return values
 Hi!
 
 
@@ -361,7 +361,7 @@ Yes, this is very good, I've got a placeholder fix in my code, so this fix will 
 -- Paul
 
 ---
-##2006-06-04 02:51:18 - prologic - Wiki Parser
+## 2006-06-04 02:51:18 - prologic - Wiki Parser
 Hi all,
 
 
@@ -541,7 +541,7 @@ Note slides 21-26 on how to parse nested ()'s or []'s.
 -- Paul
 
 ---
-##2006-06-16 05:22:10 - peter21081944 - Exceptions
+## 2006-06-16 05:22:10 - peter21081944 - Exceptions
 In the  example below pyParsing fails to parse the input string with the error ' Expected 'value' (at char 12), (line:1, col:13)': 
 
 
@@ -637,7 +637,7 @@ Thanks
 -- Peter
 
 ---
-##2006-07-19 10:29:15 - lenx - bug report: wrong pos when strings contain '\t'
+## 2006-07-19 10:29:15 - lenx - bug report: wrong pos when strings contain '\t'
 sorry, I don't find a right place to report bug, so put it here...
 
 
@@ -691,7 +691,7 @@ I would suggest either documenting it in the next version of 'Getting Started wi
 Thanks )
 
 ---
-##2006-07-23 14:12:47 - Qman - Help with parsing
+## 2006-07-23 14:12:47 - Qman - Help with parsing
 Hi I have this problem where I can't figure out how to get pass.
 
 
@@ -757,7 +757,7 @@ Elapsed execution time: 0.658702850342 seconds
 please it there someone who could help me to resolve this problem ?
 
 ---
-##2006-07-23 14:13:41 - Qman - problem
+## 2006-07-23 14:13:41 - Qman - problem
 Hi I have this problem where I can't figure out how to get pass.
 
 
@@ -833,7 +833,7 @@ Thanks for your help.
 I really appreciate everything you've done and all the hours you have spent on this parser.
 
 ---
-##2006-08-11 07:31:58 - kndyer - Matching question
+## 2006-08-11 07:31:58 - kndyer - Matching question
 I have a grammer like this:
 
 
@@ -949,7 +949,7 @@ Good luck!
 -- Paul
 
 ---
-##2006-08-26 14:00:10 - kwm - Plural possessives
+## 2006-08-26 14:00:10 - kwm - Plural possessives
 I've built (and have been using for some time) a SQL parser based on pyparsing.  To this point, however, I've only been handling a very high volume of small messages.  Thus, not a lot of edge cases at all.
 
 
@@ -1056,7 +1056,7 @@ Is any of this helping?
 -- Paul
 
 ---
-##2006-08-28 12:17:57 - cie - a bug? combine and recursion
+## 2006-08-28 12:17:57 - cie - a bug? combine and recursion
 hi, I think this is not as expected:
 
 
@@ -1154,6 +1154,7 @@ ETA on this release is probably mid-October or so.
 
 
 -- Paul
+
 
 
 
