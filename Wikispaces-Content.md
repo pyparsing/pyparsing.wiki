@@ -5,11 +5,6 @@ The previous website for pyparsing was hosted on the Wikispaces free wiki. This 
 [2006-06-04 02:51:18 - prologic - Wiki Parser](Wikispaces-Content#2006-06-04-025118---prologic---wiki-parser)  
 [2006-06-16 05:22:10 - peter21081944 - Exceptions](Wikispaces-Content#2006-06-16-052210---peter21081944---exceptions)  
 [2006-07-19 10:29:15 - lenx - bug report: wrong pos when strings contain '\t'](Wikispaces-Content#2006-07-19-102915---lenx---bug-report-wrong-pos-when-strings-contain-\t)  
-[2006-07-23 14:12:47 - Qman - Help with parsing](Wikispaces-Content#2006-07-23-141247---qman---help-with-parsing)  
-[2006-07-23 14:13:41 - Qman - problem](Wikispaces-Content#2006-07-23-141341---qman---problem)  
-[2006-08-11 07:31:58 - kndyer - Matching question](Wikispaces-Content#2006-08-11-073158---kndyer---matching-question)  
-[2006-08-26 14:00:10 - kwm - Plural possessives](Wikispaces-Content#2006-08-26-140010---kwm---plural-possessives)  
-[2006-08-28 12:17:57 - cie - a bug? combine and recursion](Wikispaces-Content#2006-08-28-121757---cie---a-bug-combine-and-recursion)  
 
 
 ---
@@ -39,6 +34,7 @@ Any suggestions?
 Thanks,
 
 Khoa
+
 #### 2006-05-18 21:45:28 - ptmcg
 In the discussion on c.l.py, you indicated that not all fi's are created equal, that each has a different matching expression.  You might try building up a list of expressions and then construct an And with the list.  Something like:
 
@@ -133,6 +129,7 @@ Thank you in advance.
 Regards,
 
 Carlos
+
 #### 2006-05-31 01:23:53 - ideefixe
 It's me again.
 
@@ -377,6 +374,7 @@ Was wondering if someone would be so kind as to provide a simple example ?
 cheers
 
 James
+
 #### 2006-06-04 17:26:07 - ptmcg
 Pyparsing can quickly crank out a *simple* Wiki parser, such as bold, or italic, or http URL link.  Things get trickier and more ambiguous when you have something that is both bold *and* italic, unless you define your own wiki emphasis syntax for this.
 
@@ -548,7 +546,7 @@ In the  example below pyParsing fails to parse the input string with the error '
 
 
 
-<tt>from pyparsing import *
+```from pyparsing import *
 
 
 
@@ -558,7 +556,7 @@ B = Word(alphas) + Literal('thing') + Literal('value')
 
 S = A | B
 
-print S.parseString('Quote thing here?')</tt>
+print S.parseString('Quote thing here?')```
 
 
 
@@ -569,6 +567,7 @@ QuotedString fails. What is the best way to do this? I was sort of looking for a
 
 
 Thanks for any help
+
 #### 2006-06-16 06:21:58 - ptmcg
 Hmm, SetFailAction sounds interesting.  Two things you can try:
 
@@ -626,7 +625,7 @@ Which prints:
 
 [[5,7],[0,1,2,3,4,5],[],[5,4,3]]
 #### 2006-07-02 07:08:32 - peter21081944
-Ah, I see. <tt>retryFailedExpressionException</tt> sounds a good idea. I found the <tt>countedArray</tt> as well,
+Ah, I see. ```retryFailedExpressionException``` sounds a good idea. I found the ```countedArray``` as well,
 
 
 
@@ -663,6 +662,7 @@ a1
 <ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>
 
 </li></ul></ul></ul>
+
 #### 2006-07-24 11:58:10 - ptmcg
 For the sake of column-sensitivity, pyparsing implicitly uses a copy of the input string, with expanded tabs. You can suppress this behavior by calling parseWithTabs, as in:
 
@@ -689,472 +689,6 @@ It is also sort of counter-intuitive, because grammar 'a\tb' doesn't parse 'a\tb
 I would suggest either documenting it in the next version of 'Getting Started with Pyparsing' (near leaveWhitespace and Co) or disabling by default.
 
 Thanks )
-
----
-## 2006-07-23 14:12:47 - Qman - Help with parsing
-Hi I have this problem where I can't figure out how to get pass.
-
-
-
-\<outer part\>
-
-stuff
-
-\<inner part\>
-
-stuff
-
-\<end\>
-
-more stuff
-
-\<end\>
-
-
-
-Say I want to capture this entire outer part and the only things I have to identify it is \<outer part\> and \<end\>. The problem is that the \<inner part\> has the same ending. How can do this by somehow skipping over the inner \<end\>?
-#### 2007-06-29 14:05:44 - vineshp
-I'd say:
-
-
-
-inner = '\<inner part\>' + stuff + '\<end\>'
-
-outer = '\<outer part\>' + stuff + Optional(inner) + stuff + '\<end\>'
-
-
-
-where stuff is what's allowed there, say 
-
-stuff = CharsNotIn('\<')
-
-
-
-This way you combine the \<inner part\> ... \<end\> into a single block that must be evaluated together.
-
-
-
--Shawn
-#### 2016-04-18 02:54:59 - yosra_ben_amor
-Hello, 
-
-I am beginner in the pyparsing, and i have a problem with parsing  my log file wich begin with a white ligne space and i tried to ignore the ligne but i couldn't with the method of setWhitespaceChars() 
-
-this is my log file : 
-
-
-
-Memory: svmem(total=4014465024, available=3359850496, percent=16.3, used=1995816960, free=2018648064, active=854323200, inactive=939483136, buffers=105562112, cached=1235640320)
-
-CPU: 35.40 %
-
-
-
-
-
-Elapsed execution time: 0.658702850342 seconds
-
-please it there someone who could help me to resolve this problem ?
-
----
-## 2006-07-23 14:13:41 - Qman - problem
-Hi I have this problem where I can't figure out how to get pass.
-
-
-
-\<outer part\>
-
-stuff
-
-\<inner part\>
-
-stuff
-
-\<end\>
-
-more stuff
-
-\<end\>
-
-
-
-Say I want to capture this entire outer part and the only things I have to identify it is \<outer part\> and \<end\>. The problem is that the \<inner part\> has the same ending. How can do this by somehow skipping over the inner \<end\>?
-#### 2006-07-24 12:04:32 - ptmcg
-Qman -
-
-
-
-How complicated is 'stuff'? Can you create expressions for them, so that you could define something like:
-
-
-
-stuff = ~Literal('\<end\>') + Word(printables)
-
-innerExpr = '\<inner part\>' + ZeroOrMore( stuff ) + '\<end\>'
-
-outerExpr = '\<outer part\>' + ZeroOrMore( stuff | innerExpr ) + '\<end\>'
-
-
-
--- Paul
-#### 2006-07-24 14:41:20 - Qman
-Thanks. That was what I was looking for.
-
-
-
-For ZeroOrMore( stuff | innerExpr ), wouldn't the innerExpr have to come first?
-#### 2006-07-24 18:57:40 - Qman
-Also to follow up with another question, are there certain rules for Combine? When I try
-
-Combine (ZeroOrMore( stuff | innerExpr )), it doesn't work. Any way around this?
-#### 2006-07-24 19:43:47 - ptmcg
-The main purpose for Combine is to convert a series of tokens into a single string. For instance, if you defined a real number as Word(nums)+'.'+Word(nums), parsing '3.14159' would return ['3','.','14159'].  So instead, we wrap our definition in a Combine, as in Combine(Word(nums)+'.'+Word(nums)), then we get '3.14159'.  The default behavior for Combine is to join the tokens with an empty string, and to require the input tokens to be adjacent.
-
-
-
-I'm guessing that there is whitespace separating the stuff tokens in your input string.  Combine will work if you specify Combine (ZeroOrMore( stuff | innerExpr ), adjacent=False ).  You can also specify the joinString parameter, in case you want to join the tokens with something other than an empty string.
-
-
-
--- Paul
-#### 2006-07-24 19:44:49 - ptmcg
-<ul class="quotelist"><li>wouldn't the innerExpr have to come first</li></ul>
-
-Yes, good catch!
-
-
-
--- Paul
-#### 2006-07-24 20:23:12 - Qman
-Thanks for your help.
-
-
-
-I really appreciate everything you've done and all the hours you have spent on this parser.
-
----
-## 2006-08-11 07:31:58 - kndyer - Matching question
-I have a grammer like this:
-
-
-
-item = Combine( Word(alphas,max=1) + Word(nums, max=3) + Word( alphas, max=1) )
-
-
-
-list = Forward()
-
-list \<\< (item + Literal(',').suppress() + list) | item
-
-
-
-This fails as expected:
-
-list.parseString( 'a3333b' )
-
-
-
-However, I don't get parse exceptions for:
-
-list.parseString( 'a22b, ')
-
-list.parseString( 'a22B, a b' )
-
-
-
-How do I construct a grammar that will validate subsequent list elements?  
-
-
-
-IE: If there is a comma, the following tokens must also be valid
-#### 2006-08-13 08:05:37 - ptmcg
-There are two aspects to this question.  The first is in the literal implementation of the common BNF idiom:
-
-
-
-thing :: blah
-
-listOfThings:: thing listOfThings | thing
-
-
-
-BNF does this as an alternative to regex * and ? repetition operators.  Pyparsing has the classes ZeroOrMore and OneOrMore.  While your recursive implementation using Forward *will* work (successfully finds the single-element lists a22b and a22B), you will find the repetition classes to run faster.  In this case it would translate to (I've changed your expression list to listOfItems, so as to not mask Python's own builtin list type):
-
-
-
-listOfItems = item + ZeroOrMore(',' + item)
-
-
-
-In fact, this is such a common expression, that there is a helper method in pyparsing called delimitedList:
-
-
-
-listOfItems = delimitedList( item )
-
-
-
-A comma delimiter is the default, but an optional delim argument can be passed containing an expression for other delimiters.
-
-
-
-Note also that a list of items that are just separated by whitespace don't even need to be in a delimitedList.  A list such as this:
-
-
-
-aaa bba ccdd  efeeb
-
-
-
-Can be parsed with just OneOrMore(Word(alphas)), since pyparsing implicitly skips over whitespace.
-
-
-
-The second aspect to your question has to do with pyparsing not raising an exception if it runs out of matching input text before it gets to the end of the string.  If pyparsing is at a valid ending place in the grammar, and then finds nonmatching text, then it will simply return the results found so far.  To force pyparsing to *have* to read all the way to the end, terminate your grammar with stringEnd, as in:
-
-
-
-listOfItems = delimitedList( item )
-
-grammar = listOfItems + stringEnd
-
-
-
-Now grammar will succeed with:
-
-a22b
-
-b123c, e456d,b134
-
-
-
-but will fail with:
-
-a22b,
-
-b123c,e456d!
-
-
-
-Because the list of items is not immediately followed by the end of the string.  There are also stringStart, lineStart, and lineEnd expressions defined in pyparsing.
-
-
-
-Also, check out the FAQ's - this comes up pretty often, really.
-
-
-
-Good luck!
-
--- Paul
-
----
-## 2006-08-26 14:00:10 - kwm - Plural possessives
-I've built (and have been using for some time) a SQL parser based on pyparsing.  To this point, however, I've only been handling a very high volume of small messages.  Thus, not a lot of edge cases at all.
-
-
-
-The one not-so-edge case that I can't seem to deal with is quoted-strings that contain plural possessives.  For example:
-
-
-
-INSERT INTO foo(uno) VALUES ('The farmers' intention was to pool their crop.') WHERE id = 1;
-
-
-
-Pyparsing raises an exceptions because it expects the WHERE clause to begin immediately following the single quote after 'farmers''.
-
-
-
-I'm using the single- and double-quoted string builtins.  I've defined a valid value as (quotedString | realNum | intNum).
-
-
-
-Any thoughts or suggestions would be greatly appreciated!
-
-
-
-Cheers
-
-
-
-Keith
-#### 2006-08-26 20:03:17 - ptmcg
-What version of pyparsing are you using?  Are you sure you're using the built-ins?  Here's my interactive Python session:
-
-
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>import pyparsing</li><li>print pyparsing.<u>version</u></li></ul></ul></ul>1.4.3
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>data = '''('The farmers' intention was to pool their crop.') '''</li><li>print pyparsing.quotedString.searchString(data)</li></ul></ul></ul>[[''The farmers\' intention was to pool their crop.'']]
-
-
-
--- Paul
-#### 2006-08-31 04:38:25 - kwm
-Paul,
-
-
-
-Thanks for the reply.  As it turns out, the data that we're getting differs from the data that was submitted, in some cases.  For example, many SQL-backed web appliations will escape single quotes by adding another single quote.  This is what appears to be (rightfully) causing me problems.
-
-
-
-I've yet to try, but I believe that I should be able to handle this by defining escapedSingleQuote as two single quotes with nothing in between, correct?
-#### 2006-08-31 07:04:11 - ptmcg
-Keith -
-
-
-
-I'm still not able to reproduce your problem.  Here is another interactive Python session, with SQL-style quote escaping (both single and double quotes):
-
-
-
-    \>\>\> from pyparsing import *
-    \>\>\> print dblQuotedString.parseString(''''This string has an doubled ('') quote character'''')
-    [''This string has an doubled ('') quote character'']
-    \>\>\> print sglQuotedString.parseString(''''This string has an doubled ('') quote character'''')
-    [''This string has an doubled ('') quote character'']
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
-    [''This string has an doubled ('') quote character'']
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
-    [''This string has an doubled ('') quote character'']
-
-
-
-Perhaps the problem is that the resulting text is not 'unescaped', that is, the doubled-up quote characters are still there.  You can post-process the strings after parsing, or use a parse action to do the unescaping during parsing.  Here's a simple parse action to do the trick:
-
-
-
-    \>\>\> quotedString.setParseAction(lambda t:t[0].replace('''',''').replace('''','''))
-    quotedString using single or double quotes
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
-    [''This string has an doubled (') quote character'']
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
-    [''This string has an doubled (') quote character'']
-
-
-
-You can pass multiple parse actions to be executed as a chain, for example, unescaping embedded doubled quote characters, and removing the outer enclosing quote characters (using the pyparsing helper method removeQuotes):
-
-
-
-
-
-    \>\>\> quotedString.setParseAction(lambda t:t[0].replace('''',''').replace('''','''), removeQuotes)
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
-    ['This string has an doubled (') quote character']
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
-    ['This string has an doubled (') quote character']
-
-
-
-Is any of this helping?
-
-
-
--- Paul
-
----
-## 2006-08-28 12:17:57 - cie - a bug? combine and recursion
-hi, I think this is not as expected:
-
-
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>from lib.pyparsing import *</li><li>Stream=Forward()</li><li>Stream\<\<Optional(Word(alphas))+Optional('('+Word(nums)+')'+Stream)</li></ul></ul></ul>Forward: {[W:(abcd...)] [{{{'(' W:(0123...)} ')'} ...}]}
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>Stream.parseString('myc(114)r(11)dd')</li></ul></ul></ul>(['myc', '(', '114', ')', 'r', '(', '11', ')', 'dd'], {})
-
-
-
-that's ok, but:
-
-
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>from lib.pyparsing import *</li><li>Stream=Forward()</li><li>Stream\<\<Combine(Optional(Word(alphas))+Optional('('+Word(nums)+')'+Stream))</li></ul></ul></ul>Forward: Combine:({[W:(abcd...)] [{{{'(' W:(0123...)} ')'} Forward: None}]})
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>Stream.parseString('myc(114)r(11)dd')</li></ul></ul></ul>(['myc'], {})
-
-
-
-now what's the matter?
-
-
-
-thx
-#### 2006-08-28 12:35:23 - ptmcg
-Good catch - looks like Combine doesn't like recursion!  Would you mind reporting this as a bug on SourceForge?  Then I'll be sure to take care of it properly.
-
-
-
-BTW, is there any reason you are using recursion instead of just using one of the iterative forms, such as OneOrMore?  I notice that many folks porting BNF and EBNF grammars to pyparsing tend to use recursion, as in:
-
-
-
-
-
-    item :: blah blah
-    listOfItems :: item | item listOfItems
-
-
-
-The pyparsing form of this is just:
-
-
-
-    listOfItems = OneOrMore(item)
-
-(If items are separated by commas or some other non-whitespace delimiter, use delimitedList.)
-
-
-
-For your code, these perform as expected:
-
-
-
-    print OneOrMore( Word(alphas) | '('+Word(nums)+')').parseString('myc(114)r(11)dd')
-    
-    print Combine(OneOrMore( Word(alphas) | '('+Word(nums)+')')).parseString('myc(114)r(11)dd')
-
-Giving:
-
-
-
-    ['myc', '(', '114', ')', 'r', '(', '11', ')', 'dd']
-    ['myc(114)r(11)dd']
-
-
-
-I'll still look into that Combine problem, though!
-
-
-
--- Paul
-#### 2006-09-03 11:57:34 - cie
-Thanks.
-#### 2006-09-03 12:23:49 - ptmcg
-I've looked into this a little further, and this turns out to be fairly tricky.  The problem stems from pyparsing's whitespace-skipping behavior.  Combine turns off whitespace skipping in embedded expressions, but first makes a copy of them so as not to change the subexpressions' default behavior.  Unfortunately, at the time this is done, the embedded Forward has not yet had its contents assigned, so the copy contains no expression to be matched - Forwards with no content always fail, therefore, the Combine fails.
-
-
-
-I'll see if I can make Forwards a little smarter when they get copied.
-
-
-
--- Paul
-#### 2006-09-04 03:56:10 - cie
-Yes, I think you could also enable using Forward with setResultsName().
-#### 2006-09-27 15:30:44 - ptmcg
-I have this problem fixed, and it will be in the next pyparsing release (1.4.4).  And it does address the setResultsName problem with Forwards also.
-
-
-
-ETA on this release is probably mid-October or so.
-
-
-
--- Paul
-
 
 
 
