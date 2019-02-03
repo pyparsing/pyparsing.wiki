@@ -1,17 +1,15 @@
 The previous website for pyparsing was hosted on the Wikispaces free wiki. This page replicates content archived from that site.
 
-[2011-07-23 08:21:11 - joslin01 - 'str' object is not callable](#2010-05-03-042251---rgammans---easy_installing-on-windows
-)  
-[2010-05-03 04:22:51 - rgammans - (Easy_)Installing on windows....](ref-1)  
-[2009-08-27 07:12:31 - akonsu - (newbie) setResultsName question](ref-2)  
-[2009-08-31 23:05:00 - marjoj - (newbie) What is needed to run pyparsing?](ref-3)  
-[2017-08-27 19:25:52 - vacaut - += operator and user function for math equation](ref-4)  
-[2009-04-10 07:10:57 - JaimeWyant - 1.5.2 pypi release?](ref-5)  
-[2015-10-19 05:12:31 - heronils - 2to3 required?](ref-6)  
-[2009-04-02 13:41:59 - dbv - 64-bit Windows](ref-7)  
-[2007-05-01 11:24:05 - shinewu - A bug in error msg](ref-8)  
-[2006-08-28 12:17:57 - cie - a bug? combine and recursion](ref-9)  
-
+[2011-07-23 08:21:11 - joslin01 - 'str' object is not callable](#2011-07-23-08:21:11---joslin01---'str'-object-is-not-callable)  
+[2010-05-03 04:22:51 - rgammans - (Easy_)Installing on windows....](#2010-05-03-04:22:51---rgammans---(easy_)installing-on-windows....)  
+[2009-08-27 07:12:31 - akonsu - (newbie) setResultsName question](#2009-08-27-07:12:31---akonsu---(newbie)-setresultsname-question)  
+[2009-08-31 23:05:00 - marjoj - (newbie) What is needed to run pyparsing?](#2009-08-31-23:05:00---marjoj---(newbie)-what-is-needed-to-run-pyparsing?)  
+[2017-08-27 19:25:52 - vacaut - += operator and user function for math equation](#2017-08-27-19:25:52---vacaut---+=-operator-and-user-function-for-math-equation)  
+[2009-04-10 07:10:57 - JaimeWyant - 1.5.2 pypi release?](#2009-04-10-07:10:57---jaimewyant---1.5.2-pypi-release?)  
+[2015-10-19 05:12:31 - heronils - 2to3 required?](#2015-10-19-05:12:31---heronils---2to3-required?)  
+[2009-04-02 13:41:59 - dbv - 64-bit Windows](#2009-04-02-13:41:59---dbv---64-bit-windows)  
+[2007-05-01 11:24:05 - shinewu - A bug in error msg](#2007-05-01-11:24:05---shinewu---a-bug-in-error-msg)  
+[2006-08-28 12:17:57 - cie - a bug? combine and recursion](#2006-08-28-12:17:57---cie---a-bug?-combine-and-recursion)  
 
 ---
 ## 2011-07-23 08:21:11 - joslin01 - 'str' object is not callable
