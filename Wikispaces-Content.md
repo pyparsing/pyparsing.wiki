@@ -1,6 +1,7 @@
 The previous website for pyparsing was hosted on the Wikispaces free wiki. This page replicates content archived from that site.
 
-[2011-07-23 08:21:11 - joslin01 - 'str' object is not callable](ref-0)  
+[2011-07-23 08:21:11 - joslin01 - 'str' object is not callable](#2010-05-03-042251---rgammans---easy_installing-on-windows
+)  
 [2010-05-03 04:22:51 - rgammans - (Easy_)Installing on windows....](ref-1)  
 [2009-08-27 07:12:31 - akonsu - (newbie) setResultsName question](ref-2)  
 [2009-08-31 23:05:00 - marjoj - (newbie) What is needed to run pyparsing?](ref-3)  
@@ -13,7 +14,7 @@ The previous website for pyparsing was hosted on the Wikispaces free wiki. This 
 
 
 ---
-## 2011-07-23 08:21:11 - joslin01 - 'str' object is not callable (#ref-10)
+## 2011-07-23 08:21:11 - joslin01 - 'str' object is not callable
 Hi, does anyone have any idea as to where to look for this kind of error message: 
 
 
