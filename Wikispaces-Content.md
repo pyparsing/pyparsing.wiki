@@ -39,7 +39,7 @@ Any suggestions?
 Thanks,
 
 Khoa
-### # 2006-05-18 21:45:28 - ptmcg
+#### 2006-05-18 21:45:28 - ptmcg
 In the discussion on c.l.py, you indicated that not all fi's are created equal, that each has a different matching expression.  You might try building up a list of expressions and then construct an And with the list.  Something like:
 
 
@@ -133,7 +133,7 @@ Thank you in advance.
 Regards,
 
 Carlos
-### # 2006-05-31 01:23:53 - ideefixe
+#### 2006-05-31 01:23:53 - ideefixe
 It's me again.
 
 
@@ -169,7 +169,7 @@ Nevertheless I'd like to get this right just for now, even if by means of an eye
 Thank you again.
 
 Best regards.
-### # 2006-05-31 04:36:19 - ideefixe
+#### 2006-05-31 04:36:19 - ideefixe
 I've written a patch to allow the creation of ParseResults from common python objects (as tuples or dicts) avoiding the problems described above.
 
 
@@ -240,7 +240,7 @@ If you're interested in the patch, I could send you the diffs.
 Best regards,
 
 Carlos.
-### # 2006-06-01 20:28:44 - ptmcg
+#### 2006-06-01 20:28:44 - ptmcg
 Carlos -
 
 
@@ -312,7 +312,7 @@ I hope to get the next release out sometime in June, if work will just let up fo
 
 
 -- Paul
-### # 2006-06-01 23:06:18 - ideefixe
+#### 2006-06-01 23:06:18 - ideefixe
 Oh, thank you for your support. No doubt that I'll put that dictOf() goody to proper use.
 
 
@@ -349,7 +349,7 @@ Nice to hear that you would get a new release out about June.
 Best regards,
 
 Carlos
-### # 2006-06-04 17:33:53 - ptmcg
+#### 2006-06-04 17:33:53 - ptmcg
 Yes, this is very good, I've got a placeholder fix in my code, so this fix will be included in 1.4.3.
 
 
@@ -377,7 +377,7 @@ Was wondering if someone would be so kind as to provide a simple example ?
 cheers
 
 James
-### # 2006-06-04 17:26:07 - ptmcg
+#### 2006-06-04 17:26:07 - ptmcg
 Pyparsing can quickly crank out a *simple* Wiki parser, such as bold, or italic, or http URL link.  Things get trickier and more ambiguous when you have something that is both bold *and* italic, unless you define your own wiki emphasis syntax for this.
 
 
@@ -443,7 +443,7 @@ Here is a *very* crude wiki marker-upper.
       Here's a URL to \<A href='http://pyparsing.wikispaces.com'\>Pyparsing's Wiki Page\</A\>
 
 
-### # 2006-06-04 17:35:17 - prologic
+#### 2006-06-04 17:35:17 - prologic
 Thank you for your response Paul.
 
 I knew using PyParsing would be a good choice :) Ihmo, parsers that use traditional regex or custom built are too tedious to extend or modify for some other syntax.
@@ -463,7 +463,7 @@ Thanks again, I'll keep hacking away till I understand PyParsing back-to-front :
 cheers
 
 James
-### # 2006-06-05 06:40:14 - ptmcg
+#### 2006-06-05 06:40:14 - ptmcg
 Overall, I think transformString is the best way to do a Wiki, since it modifies only the matched text, and passes everything else through unharmed.
 
 
@@ -477,13 +477,13 @@ Since you are doing your own wiki marker upper, you have the luxury/burden of de
 
 
 -- Paul
-### # 2006-06-05 06:44:57 - ptmcg
+#### 2006-06-05 06:44:57 - ptmcg
 But as I mentioned earlier, things can get trickier the more elaborate your wiki becomes.  For instance, the next thing you will want to do is have bold text embedded in the headings of your table.  If you are going to get this from the markup, then the parser will have to handle nested constructs within the table - this is not impossible, just a bit more complex.  An alternative would be for your parser to implicitly bold table headings, without requiring **'s around the heading text.  This makes your wiki less flexible, but simple wiki users might very well appreciate it.
 
 
 
 -- Paul
-### # 2006-06-05 06:49:45 - prologic
+#### 2006-06-05 06:49:45 - prologic
 Thanks Paul for your comments.
 
 
@@ -497,7 +497,7 @@ an example of handling a nexted construct ? (By hand I'd write a recursive parse
 cheers
 
 James
-### # 2006-06-07 08:33:08 - ptmcg
+#### 2006-06-07 08:33:08 - ptmcg
 James -
 
 
@@ -513,7 +513,7 @@ This goes through the steps for parsing a stringified Python list back into a li
 Hope this helps,
 
 -- Paul
-### # 2008-07-31 13:28:38 - abalter
+#### 2008-07-31 13:28:38 - abalter
 This link is dead:
 
 
@@ -525,7 +525,7 @@ James -
 
 
 I'm a little short on time today, but look at the list parsing examples on slides 21-26 of my PyCon presentation, at .
-### # 2008-07-31 15:30:53 - ptmcg
+#### 2008-07-31 15:30:53 - ptmcg
 Sorry, try this one:
 
 
@@ -569,7 +569,7 @@ QuotedString fails. What is the best way to do this? I was sort of looking for a
 
 
 Thanks for any help
-### # 2006-06-16 06:21:58 - ptmcg
+#### 2006-06-16 06:21:58 - ptmcg
 Hmm, SetFailAction sounds interesting.  Two things you can try:
 
 - add a parse action to QuotedString, no wait, that wont work..., parse actions only fire when the expression matches (which it doesn't here)
@@ -585,7 +585,7 @@ But it feels kind of hacky to use a debugging mechanism for handling of a functi
 Thanks for using pyparsing!
 
 -- Paul
-### # 2006-06-16 07:47:07 - peter21081944
+#### 2006-06-16 07:47:07 - peter21081944
 OK - I submitted a request. What I did for my use-case (which was to kill the parse if a quoted string with the wrong delimniters was enterd) was to subclass QuotedString and then call QuotedString.parseImpl(..) and catch the ParseException and then terminate with sys.exit(). 
 
 
@@ -595,7 +595,7 @@ BTW For my purposes it is <em>much</em> better than the other 'compiler' options
 
 
 --Peter
-### # 2006-07-01 11:19:56 - peter21081944
+#### 2006-07-01 11:19:56 - peter21081944
 I got the new release with setFailAction call which works fine. Many thanks. A couple of questions: what is the 'RetryFailedExpressionException' and where is the 'countedArray helper'? You mention these in your post on sourceforge  ()
 
 
@@ -603,7 +603,7 @@ I got the new release with setFailAction call which works fine. Many thanks. A c
 Cheers
 
 -- Peter
-### # 2006-07-01 15:57:00 - ptmcg
+#### 2006-07-01 15:57:00 - ptmcg
 'RetryFailedExpressionException' does not yet exist, but it is what I have in mind for how a fail action would signal that it wanted the parse to be reattempted.
 
 
@@ -625,7 +625,7 @@ countedArray exists today, it was released in 1.4.2, I think.  Here is my unit t
 Which prints:
 
 [[5,7],[0,1,2,3,4,5],[],[5,4,3]]
-### # 2006-07-02 07:08:32 - peter21081944
+#### 2006-07-02 07:08:32 - peter21081944
 Ah, I see. <tt>retryFailedExpressionException</tt> sounds a good idea. I found the <tt>countedArray</tt> as well,
 
 
@@ -663,7 +663,7 @@ a1
 <ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>
 
 </li></ul></ul></ul>
-### # 2006-07-24 11:58:10 - ptmcg
+#### 2006-07-24 11:58:10 - ptmcg
 For the sake of column-sensitivity, pyparsing implicitly uses a copy of the input string, with expanded tabs. You can suppress this behavior by calling parseWithTabs, as in:
 
 
@@ -677,9 +677,9 @@ pr.parseWithTabs().scanString(str)
 
 
 -- Paul
-### # 2006-07-24 18:08:06 - lenx
+#### 2006-07-24 18:08:06 - lenx
 Thanks :)
-### # 2011-03-17 22:18:22 - ahatchkins
+#### 2011-03-17 22:18:22 - ahatchkins
 I've also run into this problem.
 
 This feature is not documented in the O'Reilly book. 
@@ -713,7 +713,7 @@ more stuff
 
 
 Say I want to capture this entire outer part and the only things I have to identify it is \<outer part\> and \<end\>. The problem is that the \<inner part\> has the same ending. How can do this by somehow skipping over the inner \<end\>?
-### # 2007-06-29 14:05:44 - vineshp
+#### 2007-06-29 14:05:44 - vineshp
 I'd say:
 
 
@@ -735,7 +735,7 @@ This way you combine the \<inner part\> ... \<end\> into a single block that mus
 
 
 -Shawn
-### # 2016-04-18 02:54:59 - yosra_ben_amor
+#### 2016-04-18 02:54:59 - yosra_ben_amor
 Hello, 
 
 I am beginner in the pyparsing, and i have a problem with parsing  my log file wich begin with a white ligne space and i tried to ignore the ligne but i couldn't with the method of setWhitespaceChars() 
@@ -779,7 +779,7 @@ more stuff
 
 
 Say I want to capture this entire outer part and the only things I have to identify it is \<outer part\> and \<end\>. The problem is that the \<inner part\> has the same ending. How can do this by somehow skipping over the inner \<end\>?
-### # 2006-07-24 12:04:32 - ptmcg
+#### 2006-07-24 12:04:32 - ptmcg
 Qman -
 
 
@@ -797,17 +797,17 @@ outerExpr = '\<outer part\>' + ZeroOrMore( stuff | innerExpr ) + '\<end\>'
 
 
 -- Paul
-### # 2006-07-24 14:41:20 - Qman
+#### 2006-07-24 14:41:20 - Qman
 Thanks. That was what I was looking for.
 
 
 
 For ZeroOrMore( stuff | innerExpr ), wouldn't the innerExpr have to come first?
-### # 2006-07-24 18:57:40 - Qman
+#### 2006-07-24 18:57:40 - Qman
 Also to follow up with another question, are there certain rules for Combine? When I try
 
 Combine (ZeroOrMore( stuff | innerExpr )), it doesn't work. Any way around this?
-### # 2006-07-24 19:43:47 - ptmcg
+#### 2006-07-24 19:43:47 - ptmcg
 The main purpose for Combine is to convert a series of tokens into a single string. For instance, if you defined a real number as Word(nums)+'.'+Word(nums), parsing '3.14159' would return ['3','.','14159'].  So instead, we wrap our definition in a Combine, as in Combine(Word(nums)+'.'+Word(nums)), then we get '3.14159'.  The default behavior for Combine is to join the tokens with an empty string, and to require the input tokens to be adjacent.
 
 
@@ -817,7 +817,7 @@ I'm guessing that there is whitespace separating the stuff tokens in your input 
 
 
 -- Paul
-### # 2006-07-24 19:44:49 - ptmcg
+#### 2006-07-24 19:44:49 - ptmcg
 <ul class="quotelist"><li>wouldn't the innerExpr have to come first</li></ul>
 
 Yes, good catch!
@@ -825,7 +825,7 @@ Yes, good catch!
 
 
 -- Paul
-### # 2006-07-24 20:23:12 - Qman
+#### 2006-07-24 20:23:12 - Qman
 Thanks for your help.
 
 
@@ -867,7 +867,7 @@ How do I construct a grammar that will validate subsequent list elements?
 
 
 IE: If there is a comma, the following tokens must also be valid
-### # 2006-08-13 08:05:37 - ptmcg
+#### 2006-08-13 08:05:37 - ptmcg
 There are two aspects to this question.  The first is in the literal implementation of the common BNF idiom:
 
 
@@ -979,7 +979,7 @@ Cheers
 
 
 Keith
-### # 2006-08-26 20:03:17 - ptmcg
+#### 2006-08-26 20:03:17 - ptmcg
 What version of pyparsing are you using?  Are you sure you're using the built-ins?  Here's my interactive Python session:
 
 
@@ -991,7 +991,7 @@ What version of pyparsing are you using?  Are you sure you're using the built-in
 
 
 -- Paul
-### # 2006-08-31 04:38:25 - kwm
+#### 2006-08-31 04:38:25 - kwm
 Paul,
 
 
@@ -1001,7 +1001,7 @@ Thanks for the reply.  As it turns out, the data that we're getting differs from
 
 
 I've yet to try, but I believe that I should be able to handle this by defining escapedSingleQuote as two single quotes with nothing in between, correct?
-### # 2006-08-31 07:04:11 - ptmcg
+#### 2006-08-31 07:04:11 - ptmcg
 Keith -
 
 
@@ -1082,7 +1082,7 @@ now what's the matter?
 
 
 thx
-### # 2006-08-28 12:35:23 - ptmcg
+#### 2006-08-28 12:35:23 - ptmcg
 Good catch - looks like Combine doesn't like recursion!  Would you mind reporting this as a bug on SourceForge?  Then I'll be sure to take care of it properly.
 
 
@@ -1130,9 +1130,9 @@ I'll still look into that Combine problem, though!
 
 
 -- Paul
-### # 2006-09-03 11:57:34 - cie
+#### 2006-09-03 11:57:34 - cie
 Thanks.
-### # 2006-09-03 12:23:49 - ptmcg
+#### 2006-09-03 12:23:49 - ptmcg
 I've looked into this a little further, and this turns out to be fairly tricky.  The problem stems from pyparsing's whitespace-skipping behavior.  Combine turns off whitespace skipping in embedded expressions, but first makes a copy of them so as not to change the subexpressions' default behavior.  Unfortunately, at the time this is done, the embedded Forward has not yet had its contents assigned, so the copy contains no expression to be matched - Forwards with no content always fail, therefore, the Combine fails.
 
 
@@ -1142,9 +1142,9 @@ I'll see if I can make Forwards a little smarter when they get copied.
 
 
 -- Paul
-### # 2006-09-04 03:56:10 - cie
+#### 2006-09-04 03:56:10 - cie
 Yes, I think you could also enable using Forward with setResultsName().
-### # 2006-09-27 15:30:44 - ptmcg
+#### 2006-09-27 15:30:44 - ptmcg
 I have this problem fixed, and it will be in the next pyparsing release (1.4.4).  And it does address the setResultsName problem with Forwards also.
 
 
@@ -1154,6 +1154,9 @@ ETA on this release is probably mid-October or so.
 
 
 -- Paul
+
+
+
 
 
 
