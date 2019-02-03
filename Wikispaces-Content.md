@@ -13,7 +13,7 @@ The previous website for pyparsing was hosted on the Wikispaces free wiki. This 
 
 
 ---
-## [[2011-07-23 08:21:11 - joslin01 - 'str' object is not callable|ref-10]]
+## 2011-07-23 08:21:11 - joslin01 - 'str' object is not callable (#ref-10)
 Hi, does anyone have any idea as to where to look for this kind of error message: 
 
 
