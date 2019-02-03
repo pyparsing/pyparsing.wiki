@@ -1,4 +1,4 @@
-* Home
+* [Home](Home)
 * Docs Articles Blog posts
 * Documentation
 * Examples
