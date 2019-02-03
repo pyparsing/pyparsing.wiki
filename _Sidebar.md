@@ -7,7 +7,7 @@
 * [Python 3 planning](Python-3-planning)
 * [Roadmap](Roadmap)
 * [Wikispaces Content](Wikispaces-Content)
-  * [2006](/Wikispaces-Content---2006)
+  * [2006](Wikispaces-Content---2006)
   * [2007](Wikispaces-Content---2007)
   * [2008](Wikispaces-Content---2008)
   * [2009](Wikispaces-Content---2009)
