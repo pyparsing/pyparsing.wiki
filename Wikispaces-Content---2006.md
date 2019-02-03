@@ -1,42 +1,40 @@
-[2006-05-17 08:01:32 - knguyen - Grammar Suggestion](Wikispaces-Content---2006#2006-05-17-080132---knguyen---grammar-suggestion)  
-[2006-05-31 00:26:48 - ideefixe - Parse actions return values](Wikispaces-Content---2006#2006-05-31-002648---ideefixe---parse-actions-return-values)  
-[2006-06-04 02:51:18 - prologic - Wiki Parser](Wikispaces-Content---2006#2006-06-04-025118---prologic---wiki-parser)  
-[2006-06-16 05:22:10 - peter21081944 - Exceptions](Wikispaces-Content---2006#2006-06-16-052210---peter21081944---exceptions)  
-[2006-07-19 10:29:15 - lenx - bug report: wrong pos when strings contain '\t'](Wikispaces-Content---2006#2006-07-19-102915---lenx---bug-report-wrong-pos-when-strings-contain-\t)  
-[2006-07-23 14:12:47 - Qman - Help with parsing](Wikispaces-Content---2006#2006-07-23-141247---qman---help-with-parsing)  
-[2006-07-23 14:13:41 - Qman - problem](Wikispaces-Content---2006#2006-07-23-141341---qman---problem)  
-[2006-08-11 07:31:58 - kndyer - Matching question](Wikispaces-Content---2006#2006-08-11-073158---kndyer---matching-question)  
-[2006-08-26 14:00:10 - kwm - Plural possessives](Wikispaces-Content---2006#2006-08-26-140010---kwm---plural-possessives)  
-[2006-08-28 12:17:57 - cie - a bug? combine and recursion](Wikispaces-Content---2006#2006-08-28-121757---cie---a-bug-combine-and-recursion)  
-[2006-09-04 10:21:40 - cie - Opposite of CharsNotIn](Wikispaces-Content---2006#2006-09-04-102140---cie---opposite-of-charsnotin)  
-[2006-09-14 07:30:36 - nycterent - parser fails when http auth username is email](Wikispaces-Content---2006#2006-09-14-073036---nycterent---parser-fails-when-http-auth-username-is-email)  
-[2006-09-15 23:52:29 - CosmicStars - Idea how to skip masked linefeeds?](Wikispaces-Content---2006#2006-09-15-235229---cosmicstars---idea-how-to-skip-masked-linefeeds)  
-[2006-09-16 12:28:17 - metaperl - whitespace field discrim, adding ParseResults attributes](Wikispaces-Content---2006#2006-09-16-122817---metaperl---whitespace-field-discrim-adding-parseresults-attributes)  
-[2006-09-16 18:57:17 - metaperl - Debug output goes to stdout?](Wikispaces-Content---2006#2006-09-16-185717---metaperl---debug-output-goes-to-stdout)  
-[2006-09-27 14:22:29 - metaperl - a line of quoted and unquoted terms](Wikispaces-Content---2006#2006-09-27-142229---metaperl---a-line-of-quoted-and-unquoted-terms)  
-[2006-09-27 17:45:53 - metaperl - why is parseString returning a tuple consisting of a list and dictionary?](Wikispaces-Content---2006#2006-09-27-174553---metaperl---why-is-parsestring-returning-a-tuple-consisting-of-a-list-and-dictionary)  
-[2006-09-28 12:09:43 - chuckbiscuito - parsing config files with incomplete grammar](Wikispaces-Content---2006#2006-09-28-120943---chuckbiscuito---parsing-config-files-with-incomplete-grammar)  
-[2006-10-23 08:34:58 - korvus - setParseAction problems](Wikispaces-Content---2006#2006-10-23-083458---korvus---setparseaction-problems)  
-[2006-10-28 15:43:58 - akkartik - backtracking?](Wikispaces-Content---2006#2006-10-28-154358---akkartik---backtracking)  
-[2006-11-04 07:15:46 - ptmcg - re: coding style](Wikispaces-Content---2006#2006-11-04-071546---ptmcg---re-coding-style)  
-[2006-11-09 03:03:40 - akkartik - Chomping lines without removing leading whitespace](Wikispaces-Content---2006#2006-11-09-030340---akkartik---chomping-lines-without-removing-leading-whitespace)  
-[2006-11-11 15:15:40 - CosmicStars - How raise exception by ](Wikispaces-Content---2006#2006-11-11-151540---cosmicstars---how-raise-exception-by-)  
-[2006-11-14 18:53:24 - korvus - max recursion depth exceeded](Wikispaces-Content---2006#2006-11-14-185324---korvus---max-recursion-depth-exceeded)  
-[2006-11-14 23:45:21 - hyry - how to do some replacement with HTML](Wikispaces-Content---2006#2006-11-14-234521---hyry---how-to-do-some-replacement-with-html)  
-[2006-12-06 14:36:59 - aJanuary - Repeating within a range of repetitions](Wikispaces-Content---2006#2006-12-06-143659---ajanuary---repeating-within-a-range-of-repetitions)  
-[2006-12-06 16:00:31 - aJanuary - Avoiding greedy behaviour.](Wikispaces-Content---2006#2006-12-06-160031---ajanuary---avoiding-greedy-behaviour)  
-[2006-12-14 11:29:54 - metaperl - multi-line key-value pair parsing help needed](Wikispaces-Content---2006#2006-12-14-112954---metaperl---multi-line-key-value-pair-parsing-help-needed)  
-[2006-12-15 06:39:05 - metaperl - verbose parsing](Wikispaces-Content---2006#2006-12-15-063905---metaperl---verbose-parsing)  
-[2006-12-25 18:35:56 - akkartik - Whitespace at the very start of a parse](Wikispaces-Content---2006#2006-12-25-183556---akkartik---whitespace-at-the-very-start-of-a-parse)  
+[2006-05-17 08:01:32 - knguyen - Grammar Suggestion](.#2006-05-17-080132---knguyen---grammar-suggestion)  
+[2006-05-31 00:26:48 - ideefixe - Parse actions return values](.#2006-05-31-002648---ideefixe---parse-actions-return-values)  
+[2006-06-04 02:51:18 - prologic - Wiki Parser](.#2006-06-04-025118---prologic---wiki-parser)  
+[2006-06-16 05:22:10 - peter21081944 - Exceptions](.#2006-06-16-052210---peter21081944---exceptions)  
+[2006-07-19 10:29:15 - lenx - bug report: wrong pos when strings contain '\t'](.#2006-07-19-102915---lenx---bug-report-wrong-pos-when-strings-contain-\t)  
+[2006-07-23 14:12:47 - Qman - Help with parsing](.#2006-07-23-141247---qman---help-with-parsing)  
+[2006-07-23 14:13:41 - Qman - problem](.#2006-07-23-141341---qman---problem)  
+[2006-08-11 07:31:58 - kndyer - Matching question](.#2006-08-11-073158---kndyer---matching-question)  
+[2006-08-26 14:00:10 - kwm - Plural possessives](.#2006-08-26-140010---kwm---plural-possessives)  
+[2006-08-28 12:17:57 - cie - a bug? combine and recursion](.#2006-08-28-121757---cie---a-bug-combine-and-recursion)  
+[2006-09-04 10:21:40 - cie - Opposite of CharsNotIn](.#2006-09-04-102140---cie---opposite-of-charsnotin)  
+[2006-09-14 07:30:36 - nycterent - parser fails when http auth username is email](.#2006-09-14-073036---nycterent---parser-fails-when-http-auth-username-is-email)  
+[2006-09-15 23:52:29 - CosmicStars - Idea how to skip masked linefeeds?](.#2006-09-15-235229---cosmicstars---idea-how-to-skip-masked-linefeeds)  
+[2006-09-16 12:28:17 - metaperl - whitespace field discrim, adding ParseResults attributes](.#2006-09-16-122817---metaperl---whitespace-field-discrim-adding-parseresults-attributes)  
+[2006-09-16 18:57:17 - metaperl - Debug output goes to stdout?](.#2006-09-16-185717---metaperl---debug-output-goes-to-stdout)  
+[2006-09-27 14:22:29 - metaperl - a line of quoted and unquoted terms](.#2006-09-27-142229---metaperl---a-line-of-quoted-and-unquoted-terms)  
+[2006-09-27 17:45:53 - metaperl - why is parseString returning a tuple consisting of a list and dictionary?](.#2006-09-27-174553---metaperl---why-is-parsestring-returning-a-tuple-consisting-of-a-list-and-dictionary)  
+[2006-09-28 12:09:43 - chuckbiscuito - parsing config files with incomplete grammar](.#2006-09-28-120943---chuckbiscuito---parsing-config-files-with-incomplete-grammar)  
+[2006-10-23 08:34:58 - korvus - setParseAction problems](.#2006-10-23-083458---korvus---setparseaction-problems)  
+[2006-10-28 15:43:58 - akkartik - backtracking?](.#2006-10-28-154358---akkartik---backtracking)  
+[2006-11-04 07:15:46 - ptmcg - re: coding style](.#2006-11-04-071546---ptmcg---re-coding-style)  
+[2006-11-09 03:03:40 - akkartik - Chomping lines without removing leading whitespace](.#2006-11-09-030340---akkartik---chomping-lines-without-removing-leading-whitespace)  
+[2006-11-11 15:15:40 - CosmicStars - How raise exception by ](.#2006-11-11-151540---cosmicstars---how-raise-exception-by-)  
+[2006-11-14 18:53:24 - korvus - max recursion depth exceeded](.#2006-11-14-185324---korvus---max-recursion-depth-exceeded)  
+[2006-11-14 23:45:21 - hyry - how to do some replacement with HTML](.#2006-11-14-234521---hyry---how-to-do-some-replacement-with-html)  
+[2006-12-06 14:36:59 - aJanuary - Repeating within a range of repetitions](.#2006-12-06-143659---ajanuary---repeating-within-a-range-of-repetitions)  
+[2006-12-06 16:00:31 - aJanuary - Avoiding greedy behaviour.](.#2006-12-06-160031---ajanuary---avoiding-greedy-behaviour)  
+[2006-12-14 11:29:54 - metaperl - multi-line key-value pair parsing help needed](.#2006-12-14-112954---metaperl---multi-line-key-value-pair-parsing-help-needed)  
+[2006-12-15 06:39:05 - metaperl - verbose parsing](.#2006-12-15-063905---metaperl---verbose-parsing)  
+[2006-12-25 18:35:56 - akkartik - Whitespace at the very start of a parse](.#2006-12-25-183556---akkartik---whitespace-at-the-very-start-of-a-parse)  
 
 
 ---
 ## 2006-05-17 08:01:32 - knguyen - Grammar Suggestion
 I am trying to come up with a grammar that describes the following:
 
-
-
-record = f1,f2,...,fn END_RECORD
+    record = f1,f2,...,fn END_RECORD
 
 All the fi has to be in that order.
 
@@ -44,10 +42,8 @@ Any fi can be absent (e.g. f1,,f3,f4,,f6 END_RECORD)
 
 Number of fi's can vary. For example, the following are allowed:
 
-f1,f2 END_RECORD
-
-f1,f2,,f4,,f6 END_RECORD
-
+    f1,f2 END_RECORD
+    f1,f2,,f4,,f6 END_RECORD
 
 
 Any suggestions?
@@ -62,20 +58,13 @@ Khoa
 In the discussion on c.l.py, you indicated that not all fi's are created equal, that each has a different matching expression.  You might try building up a list of expressions and then construct an And with the list.  Something like:
 
 
+    f1 = (whatever this matches, for instance, if f1 is an integer:
+    f1 = Word(nums).setResultsName('F1')
+    f2 = ...
+    f3 = ...
+    ...
 
-f1 = (whatever this matches, for instance, if f1 is an integer:
-
-f1 = Word(nums).setResultsName('F1')
-
-f2 = ...
-
-f3 = ...
-
-...
-
-
-
-expr = And( [ Optional(',') + Optional(f) for f in (f1,f2,f3,f4,f5,f6) ] ) + 'END_RECORD'
+    expr = And( [ Optional(',') + Optional(f) for f in (f1,f2,f3,f4,f5,f6) ] ) + 'END_RECORD'
 
 
 
@@ -99,32 +88,22 @@ During parsing I have to turn lists of paired tokens (eg 'name1 val1 name2 val2 
 
 
 
-prop = name + val
-
-props = ZeroOrMore(prop)
-
-props.setParseAction(lambda s,l,t: dict(t.asList()))
-
-props.setResultsName('properties')
-
-
+    prop = name + val
+    props = ZeroOrMore(prop)
+    props.setParseAction(lambda s,l,t: dict(t.asList()))
+    props.setResultsName('properties')
 
 (here I'm using dict(iter_of_pairs) to build the dict)
-
 
 
 When trying to parse properties using these rules an exception is thrown. That's because of pyparsing trying to index a dict (line 215 in version 1.4.2):
 
 
 
-try:
-
-self[name] = toklist[0]
-
-except TypeError:
-
-self[name] = toklist
-
+    try:
+        self[name] = toklist[0]
+    except TypeError:
+        self[name] = toklist
 
 
 The raised exception is KeyError instead of TypeError, so it's not catched by the except clause.
@@ -133,11 +112,7 @@ The raised exception is KeyError instead of TypeError, so it's not catched by th
 
 Anyway, I'm not sure about what a parse action is expected to return. Since I'm implementing the action as a lambda, I'm not able to modify the received ParseResults; so I must return something. I guess a returned list would be handled by pyparsing just as if it were a ParseResults. From the examples, it's crystal clear that simple scalars (as floats or ints) would be taken as 'atomic' results. But what about returning tuples, dicts or other indexable objects? Should these be avoided? Should I rewrite the action as:
 
-
-
-props.setParseAction(lambda s,l,t: [dict(t.asList())])
-
-
+    props.setParseAction(lambda s,l,t: [dict(t.asList())])
 
 ?
 
@@ -569,17 +544,16 @@ In the  example below pyParsing fails to parse the input string with the error '
 
 
 
-```from pyparsing import *
 
+```
+from pyparsing import *<br />
+<br />
+A = Keyword('Quote') + QuotedString('&quot;')<br />
+B = Word(alphas) + Literal('thing') + Literal('value')<br />
+S = A | B<br />
+print S.parseString('Quote thing here?')
+```
 
-
-A = Keyword('Quote') + QuotedString(''')
-
-B = Word(alphas) + Literal('thing') + Literal('value')
-
-S = A | B
-
-print S.parseString('Quote thing here?')```
 
 
 
@@ -648,7 +622,7 @@ Which prints:
 
 [[5,7],[0,1,2,3,4,5],[],[5,4,3]]
 #### 2006-07-02 07:08:32 - peter21081944
-Ah, I see. ```retryFailedExpressionException``` sounds a good idea. I found the ```countedArray``` as well,
+Ah, I see. `retryFailedExpressionException` sounds a good idea. I found the `countedArray` as well,
 
 
 
@@ -674,7 +648,7 @@ pyparsing 1.4.2
 
 a1
 
-\>\>\>
+>>>
 
 <ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>str= '\t123 a1 12345678'</li><li>for r, start, end in pr.scanString(str):</li></ul></ul></ul>...     print str[start:end]
 
@@ -1009,12 +983,13 @@ Keith
 #### 2006-08-26 20:03:17 - ptmcg
 What version of pyparsing are you using?  Are you sure you're using the built-ins?  Here's my interactive Python session:
 
+    import pyparsing
+    print pyparsing.__version__
+    1.4.3
 
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>import pyparsing</li><li>print pyparsing.<u>version</u></li></ul></ul></ul>1.4.3
-
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>data = '''('The farmers' intention was to pool their crop.') '''</li><li>print pyparsing.quotedString.searchString(data)</li></ul></ul></ul>[[''The farmers\' intention was to pool their crop.'']]
-
+    data = '''('The farmers' intention was to pool their crop.') '''
+    print pyparsing.quotedString.searchString(data)
+    [[''The farmers\' intention was to pool their crop.'']]
 
 
 -- Paul
@@ -1035,16 +1010,14 @@ Keith -
 
 I'm still not able to reproduce your problem.  Here is another interactive Python session, with SQL-style quote escaping (both single and double quotes):
 
-
-
-    \>\>\> from pyparsing import *
-    \>\>\> print dblQuotedString.parseString(''''This string has an doubled ('') quote character'''')
+    >>> from pyparsing import *
+    >>> print dblQuotedString.parseString(''''This string has an doubled ('') quote character'''')
     [''This string has an doubled ('') quote character'']
-    \>\>\> print sglQuotedString.parseString(''''This string has an doubled ('') quote character'''')
+    >>> print sglQuotedString.parseString(''''This string has an doubled ('') quote character'''')
     [''This string has an doubled ('') quote character'']
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    >>> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
     [''This string has an doubled ('') quote character'']
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    >>> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
     [''This string has an doubled ('') quote character'']
 
 
@@ -1052,26 +1025,21 @@ I'm still not able to reproduce your problem.  Here is another interactive Pytho
 Perhaps the problem is that the resulting text is not 'unescaped', that is, the doubled-up quote characters are still there.  You can post-process the strings after parsing, or use a parse action to do the unescaping during parsing.  Here's a simple parse action to do the trick:
 
 
-
-    \>\>\> quotedString.setParseAction(lambda t:t[0].replace('''',''').replace('''','''))
+    >>> quotedString.setParseAction(lambda t:t[0].replace('''',''').replace('''','''))
     quotedString using single or double quotes
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    >>> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
     [''This string has an doubled (') quote character'']
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    >>> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
     [''This string has an doubled (') quote character'']
 
 
 
 You can pass multiple parse actions to be executed as a chain, for example, unescaping embedded doubled quote characters, and removing the outer enclosing quote characters (using the pyparsing helper method removeQuotes):
 
-
-
-
-
-    \>\>\> quotedString.setParseAction(lambda t:t[0].replace('''',''').replace('''','''), removeQuotes)
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    >>> quotedString.setParseAction(lambda t:t[0].replace('''',''').replace('''','''), removeQuotes)
+    >>> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
     ['This string has an doubled (') quote character']
-    \>\>\> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
+    >>> print quotedString.parseString(''''This string has an doubled ('') quote character'''')
     ['This string has an doubled (') quote character']
 
 
@@ -1088,9 +1056,14 @@ hi, I think this is not as expected:
 
 
 
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>from lib.pyparsing import *</li><li>Stream=Forward()</li><li>Stream\<\<Optional(Word(alphas))+Optional('('+Word(nums)+')'+Stream)</li></ul></ul></ul>Forward: {[W:(abcd...)] [{{{'(' W:(0123...)} ')'} ...}]}
+    from lib.pyparsing import *
+    Stream = Forward()
+    Stream << Optional(Word(alphas))+Optional('('+Word(nums)+')'+Stream)
+    Forward: {[W:(abcd...)] [{{{'(' W:(0123...)} ')'} ...}]}
 
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>Stream.parseString('myc(114)r(11)dd')</li></ul></ul></ul>(['myc', '(', '114', ')', 'r', '(', '11', ')', 'dd'], {})
+
+    Stream.parseString('myc(114)r(11)dd')
+    (['myc', '(', '114', ')', 'r', '(', '11', ')', 'dd'], {})
 
 
 
@@ -1098,10 +1071,13 @@ that's ok, but:
 
 
 
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>from lib.pyparsing import *</li><li>Stream=Forward()</li><li>Stream\<\<Combine(Optional(Word(alphas))+Optional('('+Word(nums)+')'+Stream))</li></ul></ul></ul>Forward: Combine:({[W:(abcd...)] [{{{'(' W:(0123...)} ')'} Forward: None}]})
+    from lib.pyparsing import *
+    Stream = Forward()
+    Stream << Combine(Optional(Word(alphas))+Optional('('+Word(nums)+')'+Stream))
+    Forward: Combine:({[W:(abcd...)] [{{{'(' W:(0123...)} ')'} Forward: None}]})
 
-<ul class="quotelist"><ul class="quotelist"><ul class="quotelist"><li>Stream.parseString('myc(114)r(11)dd')</li></ul></ul></ul>(['myc'], {})
-
+    Stream.parseString('myc(114)r(11)dd')
+    (['myc'], {})
 
 
 now what's the matter?
@@ -1774,35 +1750,25 @@ Hi, my pyparsing function is not tokenizing the unquoted terms into discrete tok
 
 
 
-```
-
-def tokenize(s):
-
-    '''Take a single line of terms and return as a list of terms
-
-    For example:
-
-      \>\>\> sqlgen.tokenize('Phase I' cerv* cerc* 'ovarian cyst')
-
-      \>\>\> [''Phase I'', 'cerc*', 'cerv*', ''ovarian cancer'']
-
-    '''
-
-    quote_term = Regex(''[^']+'') # not needed
-
-    other_term = Regex('[^']+')
-
-
-
-    search_term = quotedString | other_term
-
-
-
-    line = OneOrMore(search_term)
-
-    return line.parseString(s)
 
 ```
+<br />
+def tokenize(s):<br />
+    &quot;&quot;&quot;Take a single line of terms and return as a list of terms<br />
+    For example:<br />
+      &gt;&gt;&gt; sqlgen.tokenize(&quot;Phase I&quot; cerv* cerc* &quot;ovarian cyst&quot;)<br />
+      &gt;&gt;&gt; ['&quot;Phase I&quot;', 'cerc*', 'cerv*', '&quot;ovarian cancer&quot;']<br />
+    &quot;&quot;&quot;<br />
+    quote_term = Regex('&quot;[^&quot;]+&quot;') # not needed<br />
+    other_term = Regex('[^&quot;]+')<br />
+<br />
+    search_term = quotedString | other_term<br />
+<br />
+    line = OneOrMore(search_term)<br />
+    return line.parseString(s)<br />
+
+```
+
 
 #### 2006-09-27 14:25:56 - metaperl
 Too bad you cant edit posts. But I'm going to get this right :)
@@ -1815,8 +1781,8 @@ Too bad you cant edit posts. But I'm going to get this right :)
     <span class="kw1">def</span> <span class="kw3">tokenize</span><span class="br0">&#40;</span>s<span class="br0">&#41;</span>:
         <span class="st0">'''Take a single line of terms and return as a list of terms
         For example:
-          \>\>\> sqlgen.tokenize('Phase I' cerv* cerc* 'ovarian cyst')
-          \>\>\> [''Phase I'', 'cerc*', 'cerv*', ''ovarian cancer'']
+          >>> sqlgen.tokenize('Phase I' cerv* cerc* 'ovarian cyst')
+          >>> [''Phase I'', 'cerc*', 'cerv*', ''ovarian cancer'']
         '''</span>
         quote_term <span class="sy0">=</span> Regex<span class="br0">&#40;</span><span class="st0">''[^']+''</span><span class="br0">&#41;</span> <span class="co1"># not needed</span>
         other_term <span class="sy0">=</span> Regex<span class="br0">&#40;</span><span class="st0">'[^']+'</span><span class="br0">&#41;</span>
@@ -1918,8 +1884,8 @@ I am wondering why I am not just getting back a list of tokens.
     <span class="kw1">def</span> <span class="kw3">tokenize</span><span class="br0">&#40;</span>s<span class="br0">&#41;</span>:
         <span class="st0">'''Take a single line of terms and return as a list of terms
         For example:
-          \>\>\> sqlgen.tokenize(''Phase I' cerv* cerc* 'ovarian cyst'')
-          \>\>\> [''Phase I'', 'cerc*', 'cerv*', ''ovarian cancer'']
+          >>> sqlgen.tokenize(''Phase I' cerv* cerc* 'ovarian cyst'')
+          >>> [''Phase I'', 'cerc*', 'cerv*', ''ovarian cancer'']
         '''</span>
         quote_term <span class="sy0">=</span> Regex<span class="br0">&#40;</span><span class="st0">''[^']+''</span><span class="br0">&#41;</span>  <span class="co1"># not needed</span>
         other_term <span class="sy0">=</span> Word<span class="br0">&#40;</span>printables<span class="br0">&#41;</span> <span class="co1">#Regex('[^'\s]+')</span>
@@ -2250,7 +2216,7 @@ def buildUseList(s,l,t):
 
 global useList
 
-print '\>\>\> ',
+print '>>> ',
 
 print t.asList()
 
@@ -2393,7 +2359,7 @@ If I turn on debugging for useDef and vhdlCode (and whatever else is in my list 
 
 File vhd/work/system_pkg.vhd changed.  Reparsing.
 
-Match ```{libraryDef | useDef | architectureDef | entityDef | packageBodyDef | packageDef | configurationDeclarationDef```... StringEnd} at loc 0 (1,1)
+Match `{libraryDef | useDef | architectureDef | entityDef | packageBodyDef | packageDef | configurationDeclarationDef`... StringEnd} at loc 0 (1,1)
 
 Match useDef at loc 14 (2,1)
 
@@ -2631,14 +2597,14 @@ Pyparsing already does this - the 'try' behavior is implied in both the Or and M
 
 
 
-    \>\>\> from pyparsing import *
-    \>\>\>
-    \>\>\> testOr = Literal('(a)') | Literal('(b)')
-    \>\>\> print testOr.parseString('(a)')
+    >>> from pyparsing import *
+    >>>
+    >>> testOr = Literal('(a)') | Literal('(b)')
+    >>> print testOr.parseString('(a)')
     ['(a)']
-    \>\>\> print testOr.parseString('(b)')
+    >>> print testOr.parseString('(b)')
     ['(b)']
-    \>\>\>
+    >>>
     
 
 
@@ -2699,13 +2665,13 @@ When I run that, I get:
 
 
 
-    \>\>\> url.parseString('http://www.blah.com/some/directories/filename.png')
+    >>> url.parseString('http://www.blah.com/some/directories/filename.png')
     Match url at loc 0 (1,1)
     Match knownUrl at loc 0 (1,1)
     Matched knownUrl -\> ['http', ':/', 'www.blah.com', 'some', 'directories', 'filename', '.png']
     Matched url -\> ['http', ':/', 'www.blah.com', 'some', 'directories', 'filename', '.png']
     (['http', ':/', 'www.blah.com', 'some', 'directories', 'filename', '.png'], {})
-    \>\>\> url.parseString('http://www.blah.com/some/directories/filename.aaa')
+    >>> url.parseString('http://www.blah.com/some/directories/filename.aaa')
     Match url at loc 0 (1,1)
     Match knownUrl at loc 0 (1,1)
     Exception raised: Expected '.' (at char 49), (line:1, col:50)
@@ -3078,41 +3044,28 @@ Here is the other post's comments/complaints about the difficulty of writing a U
 
 
 
-```
-
-from pyparsing import *
-
-protocol =  (Literal('http') | 'ftp') + Suppress(':<em>')
-
-domain = OneOrMore(CharsNotIn('/'))
-
-path = Combine(Literal('/') + OneOrMore(CharsNotIn('')))
-
-url = protocol + domain + path
-
-
-
-print url.parseString('')
-
-
-
-Everything ok, until here.
-
-
-
-image_url = url + Or('.png', '.gif')
-
-print image_url.parseString('')
-
-
-
-This will throw an exception, because url will parse until the end of the string and nothing is left for the Or('.png', '.gif').
-
-
-
-PyParsing is probably nice for a little screenscraping, but it isn't a full parser.
 
 ```
+<br />
+from pyparsing import *<br />
+protocol =  (Literal(&quot;http&quot;) | &quot;ftp&quot;) + Suppress(&quot;:<em>&quot;)<br />
+domain = OneOrMore(CharsNotIn(&quot;/&quot;))<br />
+path = Combine(Literal(&quot;/&quot;) + OneOrMore(CharsNotIn(&quot;&quot;)))<br />
+url = protocol + domain + path<br />
+<br />
+print url.parseString(&quot;<!-- ws:start:WikiTextUrlRule:50:http://web.de/index --><a class="wiki_link_ext" href="http://web.de/index" rel="nofollow">http://web.de/index</a><!-- ws:end:WikiTextUrlRule:50 -->&quot;)<br />
+<br />
+Everything ok, until here.<br />
+<br />
+image_url = url + Or(&quot;.png&quot;, &quot;.gif&quot;)<br />
+print image_url.parseString(&quot;<!-- ws:start:WikiTextUrlRule:51:http://web.de/index.png --><a class="wiki_link_ext" href="http://web.de/index.png" rel="nofollow">http://web.de/index.png</a><!-- ws:end:WikiTextUrlRule:51 -->&quot;)<br />
+<br />
+This will throw an exception, because url will parse until the end of the string and nothing is left for the Or(&quot;.png&quot;, &quot;.gif&quot;).<br />
+<br />
+PyParsing is probably nice for a little screenscraping, but it isn't a full parser.<br />
+
+```
+
 
 
 
@@ -4613,63 +4566,39 @@ Hi, I am trying to parse some data where the key is syntactically distinct (I ha
 
 
 
-```{
 
+```
+{<br />
+<br />
+from pyparsing import *<br />
+<br />
+record_sep = &quot;<strong>* BRS DOCUMENT BOUNDARY </strong>*&quot;<br />
+<br />
+key   =  Regex (r'\.\.[A-Z]+:')<br />
+value = NotAny (key)<br />
+<br />
+key_value_pair = Group (key + value)<br />
+<br />
+record = record_sep + OneOrMore (key_value_pair)<br />
+recordset = OneOrMore(record)<br />
+<br />
+s = &quot;&quot;&quot;<strong>* BRS DOCUMENT BOUNDARY </strong>*<br />
+..PGP:<br />
+     PN_WO2006089317 PN_A1 PN_WO PN_firstpub<br />
+..DA1:<br />
+     20060831<br />
+..DS:<br />
+     AE AG AL AM AT AU AZ BA BB BG BR BW BY BZ CA CH CN CO CR CU CZ DE DK DM DZ<br />
+     EC EE EG ES FI GB GD GE GH GM HR HU ID IL IN IS JP KE KG KM KN KP KR KZ LC<br />
+&quot;&quot;&quot;<br />
+<br />
+<br />
+print recordset.parseString(s)<br />
+<br />
+<br />
+}
+```
 
-
-from pyparsing import *
-
-
-
-record_sep = '<strong>* BRS DOCUMENT BOUNDARY </strong>*'
-
-
-
-key   =  Regex (r'\.\.[A-Z]+:')
-
-value = NotAny (key)
-
-
-
-key_value_pair = Group (key + value)
-
-
-
-record = record_sep + OneOrMore (key_value_pair)
-
-recordset = OneOrMore(record)
-
-
-
-s = '''<strong>* BRS DOCUMENT BOUNDARY </strong>*
-
-..PGP:
-
-     PN_WO2006089317 PN_A1 PN_WO PN_firstpub
-
-..DA1:
-
-     20060831
-
-..DS:
-
-     AE AG AL AM AT AU AZ BA BB BG BR BW BY BZ CA CH CN CO CR CU CZ DE DK DM DZ
-
-     EC EE EG ES FI GB GD GE GH GM HR HU ID IL IN IS JP KE KG KM KN KP KR KZ LC
-
-'''
-
-
-
-
-
-print recordset.parseString(s)
-
-
-
-
-
-}```
 
 #### 2006-12-14 14:23:15 - metaperl
 Ok, SkipTo works a little better, but even though include defaults to false, it gobbled up the next key:
@@ -4791,7 +4720,7 @@ dictOf rocks! and the
 
 
 
-```value = SkipTo (record_sep | key | StringEnd() ) ```
+`value = SkipTo (record_sep | key | StringEnd() ) `
 
 
 
