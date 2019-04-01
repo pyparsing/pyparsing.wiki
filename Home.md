@@ -8,6 +8,11 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 
 ## Who's Using Pyparsing
 
+* setuptools - parser for cracking various version dependency strings
+* matplotlib - TeX parser in mathtext
+* zhpy - interpreter pre-processor to convert Chinese keywords into Python English
+* whoosh - search library using pyparsing as a search query parser
+
 See [this list](https://libraries.io/pypi/pyparsing/dependents) at libraries.io.
 
 Also, there is [this fascinating SlideShare presentation](https://www.slideshare.net/TYR/tracking-international-arms-dealers-with-python-and-bits-of-string) on how pyparsing was used to decipher obfuscated flight plans in tracking down international arms dealer Viktor Bout!
