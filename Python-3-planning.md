@@ -42,3 +42,4 @@ Py2 compatibility code to be deleted:
 - import compatibility try-excepts
 - unicode string literals (`u"lskdjjf"`)
 - `__nonzero__`
+- `super(type, self)` -> just plain `super()`
