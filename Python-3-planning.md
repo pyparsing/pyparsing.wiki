@@ -3,6 +3,7 @@ Which Python 3 version will be targeted? For instance, if f-strings are used, th
 Desired Python 3 features:
 - use of nonlocal (3.0)
 - except exceptiontype as var: (3.0)
+- use of `super()` without arguments (3.0)
 - OrderedDict (3.1)
 - autonumbered `str.format` `{}` placeholders (3.1)
 - `str.format_map` (3.2)
@@ -43,3 +44,4 @@ Py2 compatibility code to be deleted:
 - unicode string literals (`u"lskdjjf"`)
 - `__nonzero__`
 - `super(type, self)` -> just plain `super()`
+- numbered str.format `{}` placeholders
