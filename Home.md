@@ -13,6 +13,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * matplotlib - TeX parser in mathtext
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English
 * whoosh - search library using pyparsing as a search query parser
+* ViperMonkey - a VBA parser and emulation engine to analyze malicious macros
 
 See [this list](https://libraries.io/pypi/pyparsing/dependents) at libraries.io.
 
