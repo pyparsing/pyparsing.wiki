@@ -15,6 +15,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * whoosh - search library using pyparsing as a search query parser
 * ViperMonkey - a VBA parser and emulation engine to analyze malicious macros
 * ddlparse - parser for SQL DDL CREATE TABLE statements
+* undebt - code refactoring and cleanup utility, developed by [Yelp Engineering](https://engineeringblog.yelp.com/2016/08/undebt-how-we-refactored-3-million-lines-of-code.html)
 
 See [this list](https://libraries.io/pypi/pyparsing/dependents) at libraries.io.
 
