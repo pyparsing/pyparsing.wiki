@@ -1,12 +1,28 @@
 This page will serve as a notice for planned release of features and bug-fixes in upcoming releases. I may not list every little change planned, just the main release drivers. Dates are omitted on purpose.
 
 Pyparsing 3.0.0
-- drop support for Python 2.x
 - PEP8 the API (will break lots of stuff)
 
-Pyparsing 2.3.next
+Pyparsing 2.5.0
+- drop support for Python 2.x
+- drop deprecated features:
+  . ParseResults.asXML()
+  . operatorPrecedence synonym for infixNotation
+  . upcaseTokens and downcaseTokens - moved to pyparsing_common
+  . compatibility handling for `__compat__.collect_all_And`_tokens
+
+Pyparsing 2.4.1
+- `'...'` as placeholder for SkipTo
+- `'[]'` notation to denote repetition
+- fix memory error
+- add `__diag__` for diagnostic and debugging switches
 - conditionAsParseAction
 - drop support for Python 2.6
+
+Pyparsing 2.4.0
+- split out new minor release to reflect unintentional API change caused by results naming bug fix in 2.3.1
+- add `__compat__` for compatibility flags (similar to Pythons `__future__`)
+  . `__compat__.collect_all_And_tokens` to False to disable API-breaking bugfix
 
 Pyparsing 2.3.1
 - add ParseException.explain() method to aid in debugging parser errors
