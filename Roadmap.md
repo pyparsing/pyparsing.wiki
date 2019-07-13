@@ -6,10 +6,17 @@ Pyparsing 3.0.0
 Pyparsing 2.5.0
 - drop support for Python 2.x
 - drop deprecated features:
-  . ParseResults.asXML()
-  . operatorPrecedence synonym for infixNotation
-  . upcaseTokens and downcaseTokens - moved to pyparsing_common
-  . compatibility handling for `__compat__.collect_all_And`_tokens
+  - ParseResults.asXML()
+  - operatorPrecedence synonym for infixNotation
+  - upcaseTokens and downcaseTokens - moved to pyparsing_common
+  - compatibility handling for `__compat__.collect_all_And`_tokens
+
+- Convert the following examples into pip-installable projects:
+  - delta_time
+  - ebnf
+  - lucene_parser
+  - select_parser
+  - arithmetic infix notation parser
 
 Pyparsing 2.4.1
 - `'...'` as placeholder for SkipTo
