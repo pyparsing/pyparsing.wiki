@@ -1,0 +1,10 @@
+(under construction)
+
+* Word("start") should be Literal("start")
+* OneOrMore(Word(alphas)) + "end" should be OneOrMore(Word(alphas), stopOn="end") + "end"
+* identifier = Word(alphanums + "._") should be delimitedList(Word(alphas, alphanums+'_'), '.', combine-True)
+* number = Word(nums + ".")
+* Literal("if") should be Keyword("if") if "if" must be distinguished from "ifactor"
+* Literal("if not") should be Literal("if") + Literal("not")
+
+
