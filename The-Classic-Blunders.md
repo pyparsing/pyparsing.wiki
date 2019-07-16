@@ -1,4 +1,4 @@
-Here are some of the more common parser development mistakes that creep into even advanced pyparsing parsers:
+Here are some of the more common parser development mistakes that creep into even advanced pyparsing parsers (under construction - more details to come):
 
 * `Word("start")` should be `Literal("start")`
 * `OneOrMore(Word(alphas)) + "end"` should be `OneOrMore(Word(alphas), stopOn="end") + "end"`
