@@ -1,5 +1,8 @@
 This page will carry links to other online articles and blog posts that talk about or have tutorial info on pyparsing.
 
+- Julius Seporaitis - Step-by-step creation of a simple PGN (chess notation) parser
+   - https://seporaitis.github.io/pyparsing-slides/presentation.html
+
 - Redouane Zait - Flexible date arguments using argparse and pyparsing
    - https://www.pythonup.com/flexible-date-arguments-using-argparse-and-pyparsing/
 
