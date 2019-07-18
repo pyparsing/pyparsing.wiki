@@ -10,6 +10,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 
 * setuptools - parser for cracking various version dependency strings
 * matplotlib - TeX parser in mathtext
+* pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
 * graphql - experimental parser of the GraphQL language
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English
