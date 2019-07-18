@@ -21,5 +21,8 @@ This page will carry links to other online articles and blog posts that talk abo
    - https://www.prodefence.org/vipermonkey-v0-07-released-a-vba-parser-and-emulation-engine-to-analyze-malicious-macros/
    - package by Phillip Lagadec - http://www.decalage.info
 
+- Vladimir Iakovlev - Parse Shell One-liners with Pyparsing
+   - https://nvbn.github.io/2016/07/05/shell-ast/
+
 - Paul McGuire's _Things Python_ blog
    - Parsing superscript exponents - https://thingspython.wordpress.com/2018/12/22/adventures-in-unicode-parsing-superscript-exponent
