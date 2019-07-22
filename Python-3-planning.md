@@ -1,4 +1,5 @@
 Which Python 3 version will be targeted? For instance, if f-strings are used, then this will preclude use by Py3 prior to 3.6.
+At this time, my plan is to target 3.5 for core pyparsing implementation. This will require those on Py3.0-3.4 to use the legacy 2.4.1 release. I don't believe any of the 3.6 and later features pose a real advantage in core pyparsing code. We *do* need to ensure that pyparsing will work on these later versions (accessing parse results by name in f-strings, for example). So we may need to have some unit tests that run under 3.6 and later versions.
 
 Desired Python 3 features:
 - use of nonlocal (3.0)
@@ -41,6 +42,7 @@ Py2 compatibility code to be deleted:
 - setup.py versions
 - review docstrings for Py2 compatibilities
 - iterkeys, itervalues, iteritems in ParseResults
+- embedded implementation of OrderedDict
 - _ustr()
 - _MAX_INT
 - import compatibility try-excepts
