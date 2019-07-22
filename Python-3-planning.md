@@ -34,9 +34,12 @@ Desired Python 3 features:
 Conversion of examples?
 - can be done any time, backward compatibility of examples is not a requirement
 - if examples use a later Python feature, should use future import or do upfront Py version validation
+- any examples that have Py2/Py3 compatibility code will drop Py2 code
 
 
 Py2 compatibility code to be deleted:
+- setup.py versions
+- review docstrings for Py2 compatibilities
 - iterkeys, itervalues, iteritems in ParseResults
 - _ustr()
 - _MAX_INT
@@ -45,3 +48,5 @@ Py2 compatibility code to be deleted:
 - `__nonzero__`
 - `super(type, self)` -> just plain `super()`
 - numbered str.format `{}` placeholders
+- nonlocal-less version of `_trim_arity`
+- Py2/Py3 compatibility in unitTests.py, other examples
