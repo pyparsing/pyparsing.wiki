@@ -40,6 +40,7 @@ Conversion of examples?
 
 Py2 compatibility code to be deleted:
 - setup.py versions
+- TravisCI test versions
 - review docstrings for Py2 compatibilities
 - iterkeys, itervalues, iteritems in ParseResults
 - embedded implementation of OrderedDict
