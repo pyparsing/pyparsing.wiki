@@ -27,7 +27,7 @@ To enable a switch, add code similar to the following to your parser code:
     pp.__diag__.warn_ungrouped_named_tokens_in_collection = True
 
 #### `__diag__.warn_multiple_tokens_in_named_alternation`
-Enables warnings when a results name is defined on a MatchFirst or Or expression with one or more And subexpressions (only warns if __compat__.collect_all_And_tokens is False).
+Enables warnings when a results name is defined on a MatchFirst or Or expression with one or more And subexpressions (only warns if `__compat__.collect_all_And_tokens` is False).
 
 TBD
 
