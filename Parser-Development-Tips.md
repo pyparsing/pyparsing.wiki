@@ -1,3 +1,5 @@
+[TOC goes here]
+
 ## Diagnostic switches
 
 Pyparsing contains the following `__diag__` switches:
