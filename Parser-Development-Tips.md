@@ -1,5 +1,13 @@
-[TOC goes here]
-[Diagnostic switches](#diagnostic-switches)
+* [Diagnostic switches](#diagnostic-switches)
+  * [`__diag__.warn_multiple_tokens_in_named_alternation`](#__diag__warn_multiple_tokens_in_named_alternation)
+  * [`__diag__.warn_ungrouped_named_tokens_in_collection`](#__diag__warn_ungrouped_named_tokens_in_collection)
+  * [`__diag__.warn_name_set_on_empty_forward`](#__diag__warn_name_set_on_empty_forward)
+  * [`__diag__.warn_on_multiple_string_args_to_oneof`](#__diag__warn_on_multiple_string_args_to_oneof)
+  * [`__diag__.enable_debug_on_named_expressions`](#__diag__enable_debug_on_named_expressions)
+* [Write a BNF](#write-a-bnf)
+* [Use setName(), setDebug(), and traceParseAction to monitor parsing behavior](#use-setname-setdebug-and-traceparseaction-to-monitor-parsing-behavior)
+* [Use ParseException.explain() to get more details](#use-parseexceptionexplain-to-get-more-details)
+* [Use runTests() to run multiple test and see where parsers fail to parse](#use-runtests-to-run-multiple-test-and-see-where-parsers-fail-to-parse)
 
 ## Diagnostic switches
 
