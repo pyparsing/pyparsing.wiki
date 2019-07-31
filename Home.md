@@ -1,6 +1,6 @@
 # Welcome to the pyparsing wiki!
 
-I started writing pyparsing in 2002, about a year after starting to learn Python. This followed on the heels of many years of programming in many different programming languages, and a long interest in text processing and parsing. Combined with a fear/dismay at using regular expressions, I wanted an object-assembly model for building up parsers. Since then, tools of this style have come to be called PEG's, or [Parsing Expression Grammars](https://en.wikipedia.org/wiki/Parsing_expression_grammar). I also related to Python's operator overloading features, and so pyparsing has become an embedded DSL within Python, making heavy use of operators for grammar construction and call syntax for grammar element naming.
+I started writing pyparsing in 2003, about a year after starting to learn Python. This followed on the heels of many years of programming in many different programming languages, and a long interest in text processing and parsing. Combined with a fear/dismay at using regular expressions, I wanted an object-assembly model for building up parsers. Since then, tools of this style have come to be called PEG's, or [Parsing Expression Grammars](https://en.wikipedia.org/wiki/Parsing_expression_grammar). I also related to Python's operator overloading features, and so pyparsing has become an embedded DSL within Python, making heavy use of operators for grammar construction and call syntax for grammar element naming.
 
 ## Discussion
 
