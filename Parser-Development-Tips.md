@@ -27,6 +27,8 @@ To enable a switch, add code similar to the following to your parser code:
     pp.__diag__.warn_ungrouped_named_tokens_in_collection = True
 
 #### `__diag__.warn_multiple_tokens_in_named_alternation`
+Enables warnings when a results name is defined on a MatchFirst or Or expression with one or more And subexpressions (only warns if __compat__.collect_all_And_tokens is False).
+
 TBD
 
 #### `__diag__.warn_ungrouped_named_tokens_in_collection`
@@ -70,10 +72,22 @@ Now 'lhs' and 'rhs' are grouped under 'eqn', and would not be overwritten by oth
 
 
 #### `__diag__.warn_name_set_on_empty_Forward`
+Enables warnings when a Forward is defined with a results name, but has no contents defined.
+
 TBD
 
 #### `__diag__.warn_on_multiple_string_args_to_oneof`
-TBD
+Enables warnings whan `oneOf` is incorrectly called with multiple str arguments. A common mistake is to call `one of` with multiple str arguments:
+
+    direction = oneOf("left", "right")
+
+`oneOf` takes additional keyword arguments, so Python will accept this call, but it generates the wrong expression. The correct form is:
+
+    direction = oneOf("left right")
+
+or 
+
+    direction = oneOf(["left", "right"])
 
 #### `__diag__.enable_debug_on_named_expressions`
 After enabling this switch, all expressions that are defined with names using `setName()` are automatically enabled for parse-time debugging.
