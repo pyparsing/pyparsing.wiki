@@ -1,4 +1,5 @@
 [TOC goes here]
+[Diagnostic switches](#diagnostic-switches)
 
 ## Diagnostic switches
 
