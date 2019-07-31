@@ -19,7 +19,44 @@ To enable a switch, add code similar to the following to your parser code:
 TBD
 
 #### `__diag__.warn_ungrouped_named_tokens_in_collection`
-TBD
+Here is an example of an ungrouped named tokens in collection:
+
+    term = ppc.identifier | ppc.number
+    # this expression has a results name, and the expressions it
+    # contains also have results names
+    eqn = (term("lhs") + '=' + term("rhs"))("eqn")
+
+    eqn.runTests("""\
+        a = 1000
+        """)
+
+The resulting output is:
+
+    diag_examples.py:11: UserWarning: warn_ungrouped_named_tokens_in_collection: setting results name 'eqn' on And expression collides with 'rhs' on contained expression
+      eqn = (term("lhs") + '=' + term("rhs"))("eqn")
+
+    a = 1000
+    ['a', '=', 1000]
+    - eqn: ['a', '=', 1000]
+    - lhs: 'a'
+    - rhs: 1000
+
+Note that all the results names are at the same level, no hierarchy. If other expressions in this parser had 'lhs' or 'rhs' names, in similar ungrouped hierarchy, the 'lhs' and 'rhs' names would clash, and the default would be for only the last name to be reported.
+
+The resolution for this warning is to Group `eqn`:
+
+    eqn = Group(term("lhs") + '=' + term("rhs"))("eqn")
+
+Which gives this output:
+
+    a = 1000
+    [['a', '=', 1000]]
+    - eqn: ['a', '=', 1000]
+      - lhs: 'a'
+      - rhs: 1000
+
+Now 'lhs' and 'rhs' are grouped under 'eqn', and would not be overwritten by other 'lhs' or 'rhs' names in other expressions.
+
 
 #### `__diag__.warn_name_set_on_empty_Forward`
 TBD
