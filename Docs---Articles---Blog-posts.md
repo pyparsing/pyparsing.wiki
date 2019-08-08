@@ -1,5 +1,11 @@
 This page will carry links to other online articles and blog posts that talk about or have tutorial info on pyparsing.
 
+- Harish Thyagarajan - Build Slack Bot CLI using Context Free Grammar and Pyparsing
+   - https://hashedin.com/blog/build-slack-bot-cli-using-context-free-grammar-and-pyparsing/
+
+- Davis Yoshida - AsyncBots - AsyncBots provides an asyncio based interface for writing Slack Real Time Messaging () chat bots
+   - https://github.com/davisyoshida/asyncbots
+
 - Julius Seporaitis - Step-by-step creation of a simple PGN (chess notation) parser
    - https://seporaitis.github.io/pyparsing-slides/presentation.html
 
