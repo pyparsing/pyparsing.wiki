@@ -87,5 +87,6 @@ migration path for existing pyparsing users. These include:
     - blank lines
        - no special effort to add blank lines before classes or methods
     - line length
-       - no effort to adhere to 78-character line limit
+       - instead of PEP-8's 78-character line limit, pyparsing will use a 120-character
+         limit
    
