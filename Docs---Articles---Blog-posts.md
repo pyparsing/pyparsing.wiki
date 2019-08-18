@@ -30,5 +30,8 @@ This page will carry links to other online articles and blog posts that talk abo
 - Vladimir Iakovlev - Parse Shell One-liners with Pyparsing
    - https://nvbn.github.io/2016/07/05/shell-ast/
 
+- SciPy Cookbook example - Reading Custom Text Files with Pyparsing
+   - https://scipy-cookbook.readthedocs.io/items/Reading_Custom_Text_Files_with_Pyparsing.html
+
 - Paul McGuire's _Things Python_ blog
    - Parsing superscript exponents - https://thingspython.wordpress.com/2018/12/22/adventures-in-unicode-parsing-superscript-exponent
