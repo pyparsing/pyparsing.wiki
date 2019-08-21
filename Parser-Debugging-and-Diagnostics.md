@@ -7,6 +7,7 @@
 * [Use setName(), setDebug(), and traceParseAction to monitor parsing behavior](#use-setname-setdebug-and-traceparseaction-to-monitor-parsing-behavior)
 * [Use ParseException.explain() to get more details](#use-parseexceptionexplain-to-get-more-details)
 * [Use runTests() to run multiple test and see where parsers fail to parse](#use-runtests-to-run-multiple-test-and-see-where-parsers-fail-to-parse)
+* [Use `-` operator instead of `+` in selected places in your parser to improve parse error locations](#use---operator-instead-of-+-in-selected-places-in-your-parser-to-improve-parse-error-locations)
 
 ## Diagnostic switches
 
@@ -98,4 +99,7 @@ TBD
 TBD
 
 ## Use `runTests()` to run multiple test and see where parsers fail to parse
+TBD
+
+## Use `-` operator instead of `+` in selected places in your parser to improve parse error locations
 TBD
