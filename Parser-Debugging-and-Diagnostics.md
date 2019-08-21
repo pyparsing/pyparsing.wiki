@@ -19,12 +19,11 @@ Pyparsing contains the following `__diag__` switches:
 * `__diag__.warn_on_multiple_string_args_to_oneof`
 *` __diag__.enable_debug_on_named_expressions`
 
-[
-They can be enabled and disabled using:
+[](They can be enabled and disabled using:
 * `__diag__.enable()`
 * `__diag__.enable_all_warnings()`
 * `__diag__.disable()`
-] #
+)
 
 All are disabled by default, but you can selectively enable them to get some warnings if your parser uses techniques that may not give you desired results.
 
