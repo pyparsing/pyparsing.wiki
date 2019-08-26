@@ -1,15 +1,9 @@
 This page will serve as a notice for planned release of features and bug-fixes in upcoming releases. I may not list every little change planned, just the main release drivers. Dates are omitted on purpose.
 
-Pyparsing 3.0.0
+Pyparsing x.x.x (TBD)
 - PEP8 the API (will break lots of stuff)
 
-Pyparsing 2.5.0
-- drop support for Python 2.x
-- drop deprecated features:
-  - ParseResults.asXML()
-  - operatorPrecedence synonym for infixNotation
-  - upcaseTokens and downcaseTokens - moved to pyparsing_common
-  - compatibility handling for `__compat__.collect_all_And`_tokens
+Pyparsing 3.1.0
 
 - Convert the following examples into pip-installable projects:
   - delta_time
@@ -17,6 +11,15 @@ Pyparsing 2.5.0
   - lucene_parser
   - select_parser
   - arithmetic infix notation parser
+
+Pyparsing 3.0.0
+
+- drop support for Python 2.x
+- drop deprecated features:
+  - ParseResults.asXML()
+  - operatorPrecedence synonym for infixNotation
+  - upcaseTokens and downcaseTokens - moved to pyparsing_common
+  - compatibility handling for `__compat__.collect_all_And`_tokens
 
 Pyparsing 2.4.1
 - `'...'` as placeholder for SkipTo
