@@ -20,7 +20,8 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * undebt - code refactoring and cleanup utility, developed by [Yelp Engineering](https://engineeringblog.yelp.com/2016/08/undebt-how-we-refactored-3-million-lines-of-code.html)
 * recurser - interactive web demo to illustrate principles of recursion; implements a simple language for user-input recursive code [GitHub repo](https://github.com/zchtodd/recurser)
 * pyparsing-highlighting - alternative to Pygments using pyparsing parsers [GitHub repo](https://github.com/crowsonkb/pyparsing-highlighting)
-
+* ezdxf - DXF document parser (https://ezdxf.mozman.at/)
+* bob - BobBuildTool - parser of build commands [GitHub repo](https://github.com/BobBuildTool/bob)
 See [this list](https://libraries.io/pypi/pyparsing/dependents) at libraries.io.
 
 Also, there is [this fascinating SlideShare presentation](https://www.slideshare.net/TYR/tracking-international-arms-dealers-with-python-and-bits-of-string) on how pyparsing was used to decipher obfuscated flight plans in tracking down international arms dealer Viktor Bout!
