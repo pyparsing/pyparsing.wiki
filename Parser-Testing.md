@@ -1,0 +1,1 @@
+Pyparsing 3.0 will introduce some new methods in a `pyparsing_testing` namespace, to add assertions for easy validation of ParseResults and ParseExceptions. The API is still undergoing some revisions, but hopefully these methods will make it easier to write pyparsing parser unit tests using a consistent style and test API.
