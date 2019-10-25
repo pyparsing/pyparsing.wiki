@@ -1,6 +1,6 @@
 This page will carry links to other online articles and blog posts that talk about or have tutorial info on pyparsing.
 
-- zchtodd - [Building Parsers for fun and profit with Pyparsing](https://dev.to/zchtodd/building-parsers-for-fun-and-profit-with-pyparsing-4l9e)
+- Zach Todd [@zchtodd](https://twitter.com/zchtodd) - [Building Parsers for fun and profit with Pyparsing](https://dev.to/zchtodd/building-parsers-for-fun-and-profit-with-pyparsing-4l9e)
 
 - Harish Thyagarajan - [Build Slack Bot CLI using Context Free Grammar and Pyparsing]( https://hashedin.com/blog/build-slack-bot-cli-using-context-free-grammar-and-pyparsing/)
 
