@@ -1,40 +1,35 @@
 This page will carry links to other online articles and blog posts that talk about or have tutorial info on pyparsing.
 
-- Harish Thyagarajan - Build Slack Bot CLI using Context Free Grammar and Pyparsing
-   - https://hashedin.com/blog/build-slack-bot-cli-using-context-free-grammar-and-pyparsing/
+- zchtodd - [Building Parsers for fun and profit with Pyparsing](https://dev.to/zchtodd/building-parsers-for-fun-and-profit-with-pyparsing-4l9e)
+
+- Harish Thyagarajan - [Build Slack Bot CLI using Context Free Grammar and Pyparsing]( https://hashedin.com/blog/build-slack-bot-cli-using-context-free-grammar-and-pyparsing/)
 
 - Davis Yoshida - AsyncBots - AsyncBots provides an asyncio based interface for writing Slack Real Time Messaging () chat bots
-   - https://github.com/davisyoshida/asyncbots
+   - [GitHub repo](https://github.com/davisyoshida/asyncbots)
 
-- Roberto Alsina - Creating Languages for Dummies (blog post)
-   - https://ralsina.me/weblog/posts/creating-languages-for-dummies.html
+- Roberto Alsina - [Creating Languages for Dummies (blog post)](https://ralsina.me/weblog/posts/creating-languages-for-dummies.html)
 
-- Julius Seporaitis - Step-by-step creation of a simple PGN (chess notation) parser
-   - https://seporaitis.github.io/pyparsing-slides/presentation.html
+- Julius Seporaitis - [Step-by-step creation of a simple PGN (chess notation) parser](https://seporaitis.github.io/pyparsing-slides/presentation.html)
 
-- Redouane Zait - Flexible date arguments using argparse and pyparsing
-   - https://www.pythonup.com/flexible-date-arguments-using-argparse-and-pyparsing/
+- Redouane Zait - [Flexible date arguments using argparse and pyparsing](https://www.pythonup.com/flexible-date-arguments-using-argparse-and-pyparsing/)
 
 - Close.io - Creating a Search Query parser, step-by-step
-   - https://blog.close.io/sales-data-search-writing-a-query-parser-ast-using-part-1
-   - https://blog.close.io/sales-data-search-writing-a-query-parser-ast-using-part-2
+   - [Part 1](https://blog.close.io/sales-data-search-writing-a-query-parser-ast-using-part-1)
+   - [Part 2](https://blog.close.io/sales-data-search-writing-a-query-parser-ast-using-part-2)
 
-- Yelp Engineering - Undebt automated refactoring utility
-   - https://engineeringblog.yelp.com/2016/08/undebt-how-we-refactored-3-million-lines-of-code.html
-   - https://github.com/Yelp/undebt
+- Yelp Engineering - [Undebt automated refactoring utility](https://engineeringblog.yelp.com/2016/08/undebt-how-we-refactored-3-million-lines-of-code.html)
+   - [GitHub repo](https://github.com/Yelp/undebt)
  
 - Andrew J Lawrence - Pyparsing workshop materials from PyCon UK September, 2018
-   - https://github.com/andrewjlawrence/pyparsingworkshop
+   - [GitHub repo](https://github.com/andrewjlawrence/pyparsingworkshop)
 
-- ViperMonkey v0.07 released: A VBA parser and emulation engine to analyze malicious macros
-   - https://www.prodefence.org/vipermonkey-v0-07-released-a-vba-parser-and-emulation-engine-to-analyze-malicious-macros/
-   - package by Phillip Lagadec - http://www.decalage.info
+- ViperMonkey v0.07 released: [A VBA parser and emulation engine to analyze malicious macros](https://www.prodefence.org/vipermonkey-v0-07-released-a-vba-parser-and-emulation-engine-to-analyze-malicious-macros/)
+   - [package by Phillip Lagadec - http://www.decalage.info](http://www.decalage.info)
 
 - Vladimir Iakovlev - Parse Shell One-liners with Pyparsing
-   - https://nvbn.github.io/2016/07/05/shell-ast/
+   - [GitHub repo](https://nvbn.github.io/2016/07/05/shell-ast/)
 
-- SciPy Cookbook example - Reading Custom Text Files with Pyparsing
-   - https://scipy-cookbook.readthedocs.io/items/Reading_Custom_Text_Files_with_Pyparsing.html
+- SciPy Cookbook example - [Reading Custom Text Files with Pyparsing](https://scipy-cookbook.readthedocs.io/items/Reading_Custom_Text_Files_with_Pyparsing.html)
 
 - Paul McGuire's _Things Python_ blog
-   - Parsing superscript exponents - https://thingspython.wordpress.com/2018/12/22/adventures-in-unicode-parsing-superscript-exponent
+   - [Parsing superscript exponents](https://thingspython.wordpress.com/2018/12/22/adventures-in-unicode-parsing-superscript-exponent)
