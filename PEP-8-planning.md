@@ -80,7 +80,8 @@ migration path for existing pyparsing users. These include:
     - `upcaseTokens` -> `pyparsing_common.upcase_tokens`
     - `downcaseTokens` -> `pyparsing_common.downcase_tokens`
 
- - other PEP-8 considerations:
+ - other PEP-8 considerations (may be moot now that we are using Black for automated
+   code formatting):
     - whitespace
        - spaces after opening '('s and before closing ')'s will be deleted
        - commas in argument and name lists will changed from `a,b,c` to `a, b, c`
