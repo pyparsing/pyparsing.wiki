@@ -1,5 +1,3 @@
-# Try Pyparsing Online
-
 The following online Python sites offer pyparsing as a pre-installed module (though several are still using older versions):
 
 * [Repl.it](https://repl.it/)
