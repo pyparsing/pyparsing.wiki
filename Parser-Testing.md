@@ -5,7 +5,7 @@ _(These classes were backported to pyparsing 2.4.6 so that you can write automat
   - Assert methods defined as part of the `pyparsing_test.TestParseResultsAsserts` mixin class. Add these methods to your
     own unittest.TestCase classes using:
 
-        from pyparsing pyparsing_test as ppt
+        from pyparsing import pyparsing_test as ppt
         class MyTestCase(ppt.TestParseResultsAsserts, unittest.TestCase):
             ... test case class body ...
 
