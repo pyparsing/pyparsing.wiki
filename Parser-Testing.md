@@ -1,6 +1,6 @@
 Pyparsing 3.0 will introduce some new methods in a `pyparsing_testing` namespace, to add assertions for easy validation of ParseResults and ParseExceptions. The API is still undergoing some revisions, but hopefully these methods will make it easier to write pyparsing parser unit tests using a consistent style and test API.
 
-(These classes were backported to pyparsing 2.4.6 so that you can write automated unit tests of your parsing apps before upgrading to pyparsing 3.0.)
+_(These classes were backported to pyparsing 2.4.6 so that you can write automated unit tests of your parsing apps before upgrading to pyparsing 3.0.)_
 
   - Assert methods defined as part of the `pyparsing_test.TestParseResultsAsserts` mixin class. Add these methods to your
     own unittest.TestCase classes using:
@@ -30,8 +30,15 @@ Pyparsing 3.0 will introduce some new methods in a `pyparsing_testing` namespace
 
     - `assertRunTestResults(self, run_tests_report, expected_parse_results=None, msg=None)`
 
+      Unit test assertion to evaluate output of `ParserElement.runTests()`. If a list of
+      list-dict tuples is given as the `expected_parse_results` argument, then these are zipped
+      with the report tuples returned by runTests and evaluated using `assertParseResultsEquals`.
+      Finally, asserts that the overall `runTests()` success value is True.
+
     - `assertRaisesParseException(self, exc_type=ParseException, msg=None)`
 
+      Contexgt manager to be used for negative test cases that should raise a `ParseException`, 
+      similar to `unittest.TestCase.assertRaises`.
 
   - `reset_pyparsing_context` context manager, to restore pyparsing
     config settings
