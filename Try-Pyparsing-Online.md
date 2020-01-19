@@ -4,7 +4,7 @@ The following online Python sites offer pyparsing as a pre-installed module (tho
 * [trinket.io](https://trinket.io/)
 * [pythonanywhere.com](https://www.pythonanywhere.com)
 * [onlinegdb.com](https://www.onlinegdb.com/)
-* [tutorialspoint.com](https://www.tutorialspoint.com/execute_python_online.php)tutorialspoint.com 
+* [tutorialspoint.com](https://www.tutorialspoint.com/execute_python_online.php)
 
 The easiest way to check the version is to run this snippet:
 
