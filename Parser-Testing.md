@@ -2,15 +2,36 @@ Pyparsing 3.0 will introduce some new methods in a `pyparsing_testing` namespace
 
 (These classes were backported to pyparsing 2.4.6 so that you can write automated unit tests of your parsing apps before upgrading to pyparsing 3.0.)
 
-  - `assertParseResultsEquals()`
+  - Assert methods defined as part of the `pyparsing_test.TestParseResultsAsserts` mixin class. Add these methods to your
+    own unittest.TestCase classes using:
 
-  - `assertParseAndCheckList()`
+        from pyparsing pyparsing_test as ppt
+        class MyTestCase(ppt.TestParseResultsAsserts, unittest.TestCase):
+            ... test case class body ...
 
-  - `assertParseAndCheckDict()`
+    Assert methods:
 
-  - `assertRunTestResults()`
+    - `assertParseResultsEquals(self, result, expected_list=None, expected_dict=None, msg=None)`
 
-  - `assertRaisesParseException()`
+      General purpose assert that can compare the `ParseResults` object returned from calling `parseString`, 
+      `searchString` or `scanString` to an expected list and/or expected dict.
+
+    - `assertParseAndCheckList(self, expr, test_string, expected_list, msg=None, verbose=True)`
+
+      Convenience method to take a pyparsing expression and test string, run `expr.parseString(test_string)`,
+      and compare the parsed tokens to an expected list. If `verbose` is True, the parsed results are shown
+      using `dump()`.
+
+    - `assertParseAndCheckDict(self, expr, test_string, expected_dict, msg=None, verbose=True)`
+
+      Convenience method to take a pyparsing expression and test string, run `expr.parseString(test_string)`,
+      and compare the named results to an expected dict. If `verbose` is True, the parsed results are shown
+      using `dump()`.
+
+    - `assertRunTestResults(self, run_tests_report, expected_parse_results=None, msg=None)`
+
+    - `assertRaisesParseException(self, exc_type=ParseException, msg=None)`
+
 
   - `reset_pyparsing_context` context manager, to restore pyparsing
     config settings
