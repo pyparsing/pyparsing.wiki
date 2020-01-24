@@ -30,8 +30,7 @@ Also, there is [this fascinating SlideShare presentation](https://www.slideshare
 
 ## Enterprise Support
 
-Pyparsing is freely available under the MIT License. For Enterprise-Level support of pyparsing and many other
-open-source packages, contact TideLift.
+Pyparsing is freely available under the MIT License. pyparsing is now included as part of the Tidelift Subscription. Get commercial maintenance and assurances, while supporting my work. More info at [Tidelift.com](https://tidelift.com/subscription/pkg/pypi-pyparsing?utm_source=pypi-pyparsing&utm_medium=social&utm_campaign=enterprise)
 
 
 ## Acknowledgments
