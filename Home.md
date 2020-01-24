@@ -28,6 +28,12 @@ See [this list](https://libraries.io/pypi/pyparsing/dependents) at libraries.io.
 
 Also, there is [this fascinating SlideShare presentation](https://www.slideshare.net/TYR/tracking-international-arms-dealers-with-python-and-bits-of-string) on how pyparsing was used to decipher obfuscated flight plans in tracking down international arms dealer Viktor Bout!
 
+## Enterprise Support
+
+Pyparsing is freely available under the MIT License. For Enterprise-Level support of pyparsing and many other
+open-source packages, contact TideLift.
+
+
 ## Acknowledgments
 
 Special thanks to [JetBrains](https://www.jetbrains.com/) for providing a full professional development license for their suite of products, in support of this open source project!
