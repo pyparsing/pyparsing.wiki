@@ -3,7 +3,7 @@
 Tidelift is working with the maintainers of pyparsing and thousands of other
 open source projects to deliver commercial support and maintenance for the open source dependencies you use to build your applications. Save time, reduce risk, and improve code health, while paying the maintainers of the exact dependencies you use.
 
-[Learn More](https://tidelift.com/subscription/pkg/pypi-pyparsing?utm_source=pypi-pyparsing&utm_medium=referral&utm_campaign=enterprise)  |  [Request a Demo](https://tidelift.com/subscription/request-a-demo?utm_source=pypi-pyparsing&utm_medium=referral&utm_campaign=enterprise)
+[_Learn More_](https://tidelift.com/subscription/pkg/pypi-pyparsing?utm_source=pypi-pyparsing&utm_medium=referral&utm_campaign=enterprise)  |  [_Request a Demo_](https://tidelift.com/subscription/request-a-demo?utm_source=pypi-pyparsing&utm_medium=referral&utm_campaign=enterprise)
 ------------|-----------
 
 ## Enterprise-ready open source software—managed for you
@@ -37,5 +37,5 @@ Your subscription includes:
 
 The end result? All of the capabilities you expect from commercial-grade software, for the full breadth of open source you use. That means less time grappling with esoteric open source trivia, and more time building your own applications—and your business.
 
-[Learn More](https://tidelift.com/subscription/pkg/pypi-pyparsing?utm_source=pypi-pyparsing&utm_medium=referral&utm_campaign=enterprise)  |  [Request a Demo](https://tidelift.com/subscription/request-a-demo?utm_source=pypi-pyparsing&utm_medium=referral&utm_campaign=enterprise)
+[_Learn More_](https://tidelift.com/subscription/pkg/pypi-pyparsing?utm_source=pypi-pyparsing&utm_medium=referral&utm_campaign=enterprise)  |  [_Request a Demo_](https://tidelift.com/subscription/request-a-demo?utm_source=pypi-pyparsing&utm_medium=referral&utm_campaign=enterprise)
 ------------|-----------
