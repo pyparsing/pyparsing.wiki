@@ -9,6 +9,8 @@
   * `&` for Each (like And, but accepting out of order)
   * `-` for And with no backtracking
   * `<<` and `<<=` for Forward
+  * `...` for SkipTo
+  * `[...]` for ZeroOrMore
 * Simple grammars can return lists; complex grammars need named results
 * Parsers can do more than just tokenize
 
