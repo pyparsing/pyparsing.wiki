@@ -23,6 +23,8 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * pyparsing-highlighting - alternative to Pygments using pyparsing parsers [GitHub repo](https://github.com/crowsonkb/pyparsing-highlighting)
 * ezdxf - DXF document parser (https://ezdxf.mozman.at/)
 * bob - BobBuildTool - parser of build commands [GitHub repo](https://github.com/BobBuildTool/bob)
+* Crumble - automation scripting language - [Redfern Electronics](https://redfernelectronics.co.uk/crumble-getting-started/)
+* RoboComp - open source robotics framework [GitHub repo](https://github.com/robocomp/robocomp)
 
 See [this list](https://libraries.io/pypi/pyparsing/dependents) at libraries.io.
 
