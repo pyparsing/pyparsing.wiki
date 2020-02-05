@@ -33,3 +33,6 @@ This page will carry links to other online articles and blog posts that talk abo
 
 - Paul McGuire's _Things Python_ blog
    - [Parsing superscript exponents](https://thingspython.wordpress.com/2018/12/22/adventures-in-unicode-parsing-superscript-exponent)
+
+- Paul McGuire presentations
+  - ["Writing Parsers in Python Using Pyparsing", presented at the Austin Python Users' Group, May, 2016](https://www.slideshare.net/ptmcg/writing-parsers-in-python-using-pyparsing)
