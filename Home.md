@@ -15,6 +15,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * graphql - experimental parser of the GraphQL language
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English
 * whoosh - search library using pyparsing as a search query parser
+* pingparsing - parser for `ping` command on various OS [GitHub repo](https://github.com/thombashi/pingparsing)
 * PyContracts - parser of parameter preconditions (`a='int,>0'`) [GitHub repo](https://github.com/AndreaCensi/contracts)
 * ViperMonkey - a VBA parser and emulation engine to analyze malicious macros
 * ddlparse - parser for SQL DDL CREATE TABLE statements
