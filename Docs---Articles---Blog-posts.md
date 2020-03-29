@@ -7,7 +7,9 @@ This page will carry links to other online articles and blog posts that talk abo
 - Davis Yoshida - AsyncBots - AsyncBots provides an asyncio based interface for writing Slack Real Time Messaging () chat bots
    - [GitHub repo](https://github.com/davisyoshida/asyncbots)
 
-- Roberto Alsina - [Creating Languages for Dummies (blog post)](https://ralsina.me/weblog/posts/creating-languages-for-dummies.html)
+- Roberto Alsina - Creating Languages for Dummies
+  - [blog post](https://ralsina.me/weblog/posts/creating-languages-for-dummies.html)
+  - [video (Spanish)](https://www.youtube.com/watch?v=pob1GpyIywU)
 
 - Julius Seporaitis - [Step-by-step creation of a simple PGN (chess notation) parser](https://seporaitis.github.io/pyparsing-slides/presentation.html)
 
