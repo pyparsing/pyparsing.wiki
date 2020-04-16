@@ -31,6 +31,10 @@ This page will carry links to other online articles and blog posts that talk abo
 - Vladimir Iakovlev - Parse Shell One-liners with Pyparsing
    - [GitHub repo](https://nvbn.github.io/2016/07/05/shell-ast/)
 
+- Siddharta Govindaraj - Creating Domain Specific Languages in Python, presented at PyConIndia 2011
+  - [online slides](https://www.slideshare.net/Siddhi/creating-domain-specific-languages-in-python) | [PDF](https://in.pycon.org/2011/static/files/talks/24/dsl_with_python.pdf)
+  - [code gist](https://gist.github.com/siddhi/1221363)
+
 - SciPy Cookbook example - [Reading Custom Text Files with Pyparsing](https://scipy-cookbook.readthedocs.io/items/Reading_Custom_Text_Files_with_Pyparsing.html)
 
 - Paul McGuire's _Things Python_ blog
