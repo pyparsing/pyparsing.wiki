@@ -2,6 +2,9 @@ This page will carry links to other online articles and blog posts that talk abo
 
 - Zach Todd [@zchtodd](https://twitter.com/zchtodd) - [Building Parsers for fun and profit with Pyparsing](https://dev.to/zchtodd/building-parsers-for-fun-and-profit-with-pyparsing-4l9e)
 
+- Riccardo Pucella http://rpucella.net/ - Coursework for ENGR3599A Programming Languages at [Olin College of Engineering](http://www.olin.edu/)
+  - [Course website](http://rpucella.net/courses/pl-fa16/index.html) with links to lecture slides and course code handouts
+
 - Harish Thyagarajan - [Build Slack Bot CLI using Context Free Grammar and Pyparsing]( https://hashedin.com/blog/build-slack-bot-cli-using-context-free-grammar-and-pyparsing/)
 
 - Davis Yoshida - AsyncBots - AsyncBots provides an asyncio based interface for writing Slack Real Time Messaging () chat bots
