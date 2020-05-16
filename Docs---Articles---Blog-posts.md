@@ -14,6 +14,8 @@ This page will carry links to other online articles and blog posts that talk abo
   - [blog post](https://ralsina.me/weblog/posts/creating-languages-for-dummies.html)
   - [video (Spanish)](https://www.youtube.com/watch?v=pob1GpyIywU)
 
+- Noah Gilmore - [Syntax Trees with Pyparsing](https://noahgilmore.com/blog/pyparsing-trees/)
+
 - Julius Seporaitis - [Step-by-step creation of a simple PGN (chess notation) parser](https://seporaitis.github.io/pyparsing-slides/presentation.html)
 
 - Redouane Zait - [Flexible date arguments using argparse and pyparsing](https://www.pythonup.com/flexible-date-arguments-using-argparse-and-pyparsing/)
