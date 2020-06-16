@@ -12,6 +12,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * matplotlib - TeX parser in mathtext
 * pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
+* classad - parser of ClassAd syntax for HTCondor [GitHub repo](https://github.com/MaineKuehn/classad)
 * graphql - experimental parser of the GraphQL language
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English
 * whoosh - search library using pyparsing as a search query parser
