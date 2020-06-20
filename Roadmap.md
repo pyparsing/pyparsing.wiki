@@ -4,7 +4,8 @@ Pyparsing x.x.x (TBD)
 - PEP8 the API (will break lots of stuff)
 
 Pyparsing 3.1.0
-
+- drop support for Python 3.5
+- adding type annotations
 - Convert the following examples into pip-installable projects:
   - delta_time
   - ebnf
@@ -13,6 +14,11 @@ Pyparsing 3.1.0
   - arithmetic infix notation parser
 
 Pyparsing 3.0.0
+- a1 release April, 2020
+- a2 release June, 2020
+- b1 release July, 2020
+- rc release September, 2020
+- release October, 2020
 
 - drop support for Python 2.x
 - drop deprecated features:
@@ -20,6 +26,11 @@ Pyparsing 3.0.0
   - operatorPrecedence synonym for infixNotation
   - upcaseTokens and downcaseTokens - moved to pyparsing_common
   - compatibility handling for `__compat__.collect_all_And`_tokens
+
+Pyparsing 2.4.8 - late 2020
+- last 2.4.x release, with backports from 3.0.0 work
+- better Word default string
+- additional `__diag__` flags to aid in 3.0.0 upgrades
 
 Pyparsing 2.4.1
 - `'...'` as placeholder for SkipTo
