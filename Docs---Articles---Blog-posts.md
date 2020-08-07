@@ -47,4 +47,4 @@ This page will carry links to other online articles and blog posts that talk abo
 
 - Paul McGuire presentations
   - ["Writing Parsers in Python Using Pyparsing", presented at the Austin Python Users' Group, May, 2016](https://www.slideshare.net/ptmcg/writing-parsers-in-python-using-pyparsing)
-  - ["An Interactive Adventure Game Engine Built Using Pyparsing", presented at PyCon 2006 in Dallas, Texas](https://svn.python.org/www/trunk/pydotorg/pycon/2006/papers/4/index.html)
+  - ["An Interactive Adventure Game Engine Built Using Pyparsing", presented at PyCon 2006 in Dallas, Texas](https://svn.python.org/www/trunk/pydotorg/pycon/2006/papers/4/index.html) (and some nice comments in a [post-conference writeup](http://freesoftwaremagazine.com/articles/1492/))
