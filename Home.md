@@ -30,6 +30,10 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 
 See [this list](https://libraries.io/pypi/pyparsing/dependents) at libraries.io.
 
+## Notable Projects
+
+See this [article on discriminatory insurance pricing](https://themarkup.org/allstates-algorithm/2020/02/25/show-your-work-car-insurance-suckers-list), supported by [this data analysis of submitted documents](https://github.com/the-markup/investigation-allstates-algorithm) using pyparsing to extract several megabytes of data from the PDFs submitted by Allstate Insurance.
+
 Also, there is [this fascinating SlideShare presentation](https://www.slideshare.net/TYR/tracking-international-arms-dealers-with-python-and-bits-of-string) on how pyparsing was used to decipher obfuscated flight plans in tracking down international arms dealer Viktor Bout!
 
 ## Enterprise Support
