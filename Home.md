@@ -19,7 +19,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * pingparsing - parser for `ping` command on various OS [GitHub repo](https://github.com/thombashi/pingparsing)
 * PyContracts - parser of parameter preconditions (`a='int,>0'`) [GitHub repo](https://github.com/AndreaCensi/contracts)
 * ViperMonkey - a VBA parser and emulation engine to analyze malicious macros
-* ddlparse - parser for SQL DDL CREATE TABLE statements
+* ddlparse - parser for SQL DDL CREATE TABLE statements [GitHub repo](https://github.com/shinichi-takii/ddlparse)
 * undebt - code refactoring and cleanup utility, developed by [Yelp Engineering](https://engineeringblog.yelp.com/2016/08/undebt-how-we-refactored-3-million-lines-of-code.html)
 * recurser - interactive web demo to illustrate principles of recursion; implements a simple language for user-input recursive code [GitHub repo](https://github.com/zchtodd/recurser)
 * pyparsing-highlighting - alternative to Pygments using pyparsing parsers [GitHub repo](https://github.com/crowsonkb/pyparsing-highlighting)
