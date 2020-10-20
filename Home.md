@@ -9,6 +9,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 ## Who's Using Pyparsing
 
 * setuptools - parser for cracking various version dependency strings
+* copybook - parser for VSAM copybooks [GitHub repo](https://github.com/zalmane/copybook)
 * handcalcs - library to render Python calculation code automatically in Latex, especially useful in Jupyter Notebooks [GitHub repo](https://github.com/connorferster/handcalcs)
 * matplotlib - TeX parser in mathtext
 * pydot - parser of Graphviz DOT language
