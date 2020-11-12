@@ -20,10 +20,6 @@ This page will carry links to other online articles and blog posts that talk abo
 
 - Redouane Zait - [Flexible date arguments using argparse and pyparsing](https://www.pythonup.com/flexible-date-arguments-using-argparse-and-pyparsing/)
 
-- Close.io - Creating a Search Query parser, step-by-step
-   - [Part 1](https://blog.close.io/sales-data-search-writing-a-query-parser-ast-using-part-1)
-   - [Part 2](https://blog.close.io/sales-data-search-writing-a-query-parser-ast-using-part-2)
-
 - Yelp Engineering - [Undebt automated refactoring utility](https://engineeringblog.yelp.com/2016/08/undebt-how-we-refactored-3-million-lines-of-code.html)
    - [GitHub repo](https://github.com/Yelp/undebt)
  
