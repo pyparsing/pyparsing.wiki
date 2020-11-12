@@ -42,6 +42,10 @@ This page will carry links to other online articles and blog posts that talk abo
 
 - SciPy Cookbook example - [Reading Custom Text Files with Pyparsing](https://scipy-cookbook.readthedocs.io/items/Reading_Custom_Text_Files_with_Pyparsing.html)
 
+- Close.io blog - Sales data search: Writing a query parser/AST using pyparsing + Elasticsearch
+   - [Part I](https://blog.close.com/sales-data-search-writing-a-query-parser-ast-using-part-1/)
+   - [Part II](https://blog.close.com/sales-data-search-writing-a-query-parser-ast-using/)
+
 - Paul McGuire's _Things Python_ blog
    - [Parsing superscript exponents](https://thingspython.wordpress.com/2018/12/22/adventures-in-unicode-parsing-superscript-exponent)
 
