@@ -9,7 +9,7 @@ Here are some of the more common parser development mistakes that creep into eve
 - [Defining a real number expression as `real_number = Word(nums) + "." + Word(nums)`](#defining-a-real-number-expression-as--real-number---word-nums---------word-nums--)
 - [`Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"](#-literal--if----should-be--keyword--if----if--if--must-be-distinguished-from--ifactor-)
 - [`Literal("if not")` should be `Literal("if") + Literal("not")`](#-literal--if-not----should-be--literal--if-----literal--not---)
-- [Using `forward_expr << term1 | term2`](#using--forward-expr----term1---term2-)
+- [Using `forward_expr << term1 | term2`](#using--forward-expr----term1---term2--does-not-parse--term2-)
 
 
 
@@ -160,7 +160,11 @@ By using `Literal("if") + Literal("not")` instead, whitespace and comments will 
 Note that using the `Literal` class will also accept "ifnot" as input. If these must be parsed as two separate words, then define using `Keyword("if") + Keyword("not")`.)
 
     
-### Using `forward_expr << term1 | term2`
+### Using `forward_expr << term1 | term2` does not parse `term2`
 
-`forward_expr << term1 | term2` will *not* define `forward_expr` as a `MatchFirst` of `term1` and `term2` (due to `<<` having higher operator precedence than `|`); use `forward_expr <<= term1 | term2` or `forward_expr << (term1 | term2)`
+`forward_expr << term1 | term2` will *not* define `forward_expr` as a `MatchFirst` of `term1` and `term2` (due to `<<` having higher operator precedence than `|`), and only matches `term1`.
+
+Instead, use:
+
+    `forward_expr <<= term1 | term2` or `forward_expr << (term1 | term2)`
 
