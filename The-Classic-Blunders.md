@@ -166,5 +166,8 @@ Note that using the `Literal` class will also accept "ifnot" as input. If these 
 
 Instead, use:
 
-    `forward_expr <<= term1 | term2` or `forward_expr << (term1 | term2)`
+    forward_expr <<= term1 | term2
+
+or:
+    forward_expr << (term1 | term2)
 
