@@ -169,5 +169,6 @@ Instead, use:
     forward_expr <<= term1 | term2
 
 or:
+
     forward_expr << (term1 | term2)
 
