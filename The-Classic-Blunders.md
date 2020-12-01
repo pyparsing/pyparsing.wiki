@@ -2,7 +2,7 @@ Here are some of the more common parser development mistakes that creep into eve
 
 - [`Word("start")` should be `Literal("start")`](#-word--start----should-be--literal--start---)
 - [`Word(printables + " \n")` will match *everything*](#-word-printables-----------will-match--everything-)
-- [`OneOrMore(Word(alphas)) + "end"` should be `OneOrMore(Word(alphas), stopOn="end") + "end"`](#-oneormore-word-alphas------end---should-be--oneormore-word-alphas---stopon--end------end--)
+- [`OneOrMore(Word(alphas)) + "end"` fails to match the terminating "end"](#-oneormore-word-alphas------end---fails-to-match-the-terminating--end-)
 - [`identifier = Word(alphanums + "_")` should be `Word(alphas + '_', alphanums + '_')`](#-identifier---word-alphanums---------should-be--word-alphas--------alphanums--------)
 - [`identifier = Word(alphanums + "._")` should be `delimitedList(Word(alphas, alphanums + '_'), '.', combine=True)`](#-identifier---word-alphanums---------should-be--delimitedlist-word-alphas--alphanums-------------combine-true--)
 - [Defining a real number expression as `real_number = Word(nums + ".")` or `real_number = Word(nums + "." + nums)`](#defining-a-real-number-expression-as--real-number---word-nums--------or--real-number---word-nums--------nums--)
@@ -40,7 +40,7 @@ If the "1000" value in the last example is actually intended to be a separate pa
 of the catch-all `Word(printables + " ")` expression. To resolve this particular expression, it should be replaced with `OneOrMore(Word(alphas))`.
 
 
-### `OneOrMore(Word(alphas)) + "end"` should be `OneOrMore(Word(alphas), stopOn="end") + "end"`
+### `OneOrMore(Word(alphas)) + "end"` fails to match the terminating "end"
 
 This is a common problem:
 
