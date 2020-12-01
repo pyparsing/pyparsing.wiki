@@ -9,7 +9,7 @@ Here are some of the more common parser development mistakes that creep into eve
 - [Defining a real number expression as `real_number = Word(nums) + "." + Word(nums)`](#defining-a-real-number-expression-as--real-number---word-nums---------word-nums--)
 - [`Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"](#-literal--if----should-be--keyword--if----if--if--must-be-distinguished-from--ifactor-)
 - [`Literal("if not")` should be `Literal("if") + Literal("not")`](#-literal--if-not----should-be--literal--if-----literal--not---)
-- [Using `forward_expr << term1 | term2`](#using--forward-expr----term1---term2--does-not-parse--term2-)
+- [Using `forward_expr << term1 | term2`](#using-forward_expr--term1--term2-does-not-parse-term2)
 
 
 
