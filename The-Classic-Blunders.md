@@ -66,6 +66,7 @@ which *works*, but also matches any of the following:
 
     57
     321_
+    7_8_999
     456abc
 
 Instead, use the two-argument form of the `Word` class, in which the first argument gives the allowable leading characters, and the second argument gives the 
