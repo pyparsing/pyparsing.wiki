@@ -1,15 +1,15 @@
 Here are some of the more common parser development mistakes that creep into even advanced pyparsing parsers (under construction - more details to come):
 
-- [`Word("start")` should be `Literal("start")`](#-word--start----should-be--literal--start---)
-- [`Word(printables + " \n")` will match *everything*](#-word-printables------n----will-match--everything-)
-- [`OneOrMore(Word(alphas)) + "end"` fails to match the terminating "end"](#-oneormore-word-alphas------end---fails-to-match-the-terminating--end-)
-- [`identifier = Word(alphanums + "_")` should be `Word(alphas + '_', alphanums + '_')`](#-identifier---word-alphanums---------should-be--word-alphas--------alphanums--------)
-- [`identifier = Word(alphanums + "._")` should be `delimitedList(Word(alphas, alphanums + '_'), '.', combine=True)`](#-identifier---word-alphanums---------should-be--delimitedlist-word-alphas--alphanums-------------combine-true--)
-- [Defining a real number expression as `real_number = Word(nums + ".")` or `real_number = Word(nums + "." + nums)`](#defining-a-real-number-expression-as--real-number---word-nums--------or--real-number---word-nums--------nums--)
-- [Defining a real number expression as `real_number = Word(nums) + "." + Word(nums)`](#defining-a-real-number-expression-as--real-number---word-nums---------word-nums--)
-- [`Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"](#-literal--if----should-be--keyword--if----if--if--must-be-distinguished-from--ifactor-)
-- [`Literal("if not")` should be `Literal("if") + Literal("not")`](#-literal--if-not----should-be--literal--if-----literal--not---)
-- [Using `forward_expr << term1 | term2` does not parse `term2`](#using--forward-expr----term1---term2--does-not-parse--term2-)
+- [`Word("start")` should be `Literal("start")`](#wordstart-should-be-literalstart)
+- [`Word(printables + " \n")` will match *everything*](#wordprintables---n-will-match-everything)
+- [`OneOrMore(Word(alphas)) + "end"` fails to match the terminating "end"](#oneormorewordalphas--end-fails-to-match-the-terminating-end)
+- [`identifier = Word(alphanums + "_")` should be `Word(alphas + '_', alphanums + '_')`](#identifier--wordalphanums--_-should-be-wordalphas--_-alphanums--_)
+- [`identifier = Word(alphanums + "._")` should be `delimitedList(Word(alphas, alphanums + '_'), '.', combine=True)`](#identifier--wordalphanums--_-should-be-delimitedlistwordalphas-alphanums--_--combinetrue)
+- [Defining a real number expression as `real_number = Word(nums + ".")` or `real_number = Word(nums + "." + nums)`](#defining-a-real-number-expression-as-real_number--wordnums---or-real_number--wordnums----nums)
+- [Defining a real number expression as `real_number = Word(nums) + "." + Word(nums)`](#defining-a-real-number-expression-as-real_number--wordnums----wordnums)
+- [`Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"]#literalif-should-be-keywordif-if-if-must-be-distinguished-from-ifactor)
+- [`Literal("if not")` should be `Literal("if") + Literal("not")`](#literalif-not-should-be-literalif--literalnot)
+- [Using `forward_expr << term1 | term2` does not parse `term2`](#using-forward_expr--term1--term2-does-not-parse-term2)
 
 
 
