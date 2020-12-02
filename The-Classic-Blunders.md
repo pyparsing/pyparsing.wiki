@@ -50,7 +50,7 @@ This is a common problem:
 The problem here is that the terminating "end" *also* matches `body_word`, so it will be included in the tokens parsed in `OneOrMore(body_word)`, and then fail
 when not finding "end" afterward.
 
-The solution is to use the `stopOn` argument to OneOrMore, which tells it that "end" is a terminating sentinel value, and once seen, the OneOrMore repetition parsing
+The solution is to use the `stopOn` argument to `OneOrMore`, which tells it that "end" is a terminating sentinel value, and once seen, the `OneOrMore` repetition parsing
 should stop:
 
     word_section = "start" + OneOrMore(body_word, stopOn="end") + "end"
