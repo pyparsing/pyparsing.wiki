@@ -132,10 +132,16 @@ Also, because pyparsing will accept whitespace between expressions, it will also
     0
        .000001
 
-You can suppress this whitespace skipping using the `Combine` class: `real_number = Combine(Word(nums) + "." + Word(nums))`. This was in fact how early versions of
+You can suppress this whitespace skipping using the `Combine` class: 
+
+    real_number = Combine(Word(nums) + "." + Word(nums))
+
+This was in fact how early versions of
 pyparsing included real number parsing in their examples. However, at parse time, this expression is very slow, and to make things worse, it is usually at a terminal level
 in a parser, and so would be parsed (or attempted to parse) many, many times. I now recommend using the pre-defined expressions in `pyparsing_common`, `real` or `number`
-(which also include parse actions to do the conversion from str to float), but if you must define your own, use the `Regex` class: `real_number = Regex(r"\d+\.\d+")`
+(which also include parse actions to do the conversion from str to float), but if you must define your own, use the `Regex` class:
+
+    real_number = Regex(r"\d+\.\d+")
 
 
 ### `Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"
