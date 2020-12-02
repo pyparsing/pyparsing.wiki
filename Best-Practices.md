@@ -7,6 +7,10 @@ The following steps and methods are helpful in writing robust pyparsing parsers.
 
 ### Use parse actions
 
+### Use pre-defined expressions
+
 ### Test your parser in pieces
 
-### Use pre-defined expressions
+### Test your parser using runTests
+
+### View your parsed results using `pprint()` and `dump()`
