@@ -7,7 +7,7 @@ Here are some of the more common parser development mistakes that creep into eve
 - [`identifier = Word(alphanums + "._")` should be `delimitedList(Word(alphas, alphanums + '_'), '.', combine=True)`](#identifier--wordalphanums--_-should-be-delimitedlistwordalphas-alphanums--_--combinetrue)
 - [Defining a real number expression as `real_number = Word(nums + ".")` or `real_number = Word(nums + "." + nums)`](#defining-a-real-number-expression-as-real_number--wordnums---or-real_number--wordnums----nums)
 - [Defining a real number expression as `real_number = Word(nums) + "." + Word(nums)`](#defining-a-real-number-expression-as-real_number--wordnums----wordnums)
-- [`Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"]#literalif-should-be-keywordif-if-if-must-be-distinguished-from-ifactor)
+- [`Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"](#literalif-should-be-keywordif-if-if-must-be-distinguished-from-ifactor)
 - [`Literal("if not")` should be `Literal("if") + Literal("not")`](#literalif-not-should-be-literalif--literalnot)
 - [Using `forward_expr << term1 | term2` does not parse `term2`](#using-forward_expr--term1--term2-does-not-parse-term2)
 
