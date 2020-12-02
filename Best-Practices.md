@@ -11,6 +11,6 @@ The following steps and methods are helpful in writing robust pyparsing parsers.
 
 ### Test your parser in pieces
 
-### Test your parser using runTests
+### Test your parser using `runTests()`
 
 ### View your parsed results using `pprint()` and `dump()`
