@@ -16,6 +16,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * matplotlib - TeX parser in mathtext
 * pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
+* pppc (Python Conventional Commit Checker) - parser/validator of commit messages per the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/#specification) - [GitHub repo](https://github.com/jeremyagray/pccc)
 * ProDy - Protein Dynamics and Sequence Analysis - parser of a sophisticated atom selection grammar. "This makes every user a power user by enabling fast access to and easy handling of atomic data via simple selection statements." (http://prody.csb.pitt.edu/index.html)
 * classad - parser of ClassAd syntax for HTCondor [GitHub repo](https://github.com/MaineKuehn/classad) / [language specification](https://research.cs.wisc.edu/htcondor/classad/refman.pdf)
 * graphql-python - experimental parser of the GraphQL language [GitHub repo](https://github.com/lsmag/graphql-python)
