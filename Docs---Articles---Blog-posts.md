@@ -1,5 +1,7 @@
 This page will carry links to other online articles and blog posts that talk about or have tutorial info on pyparsing.
 
+- Scott Johnson - [Parsing Oracle TNS Files in Python](https://unparameterized.blogspot.com/2021/02/parsing-oracle-tns-files-in-python.html)
+
 - Pantelis Vratsalis - [Parsing a mini query language with python and pyparsing](https://m1lt0n.github.io/python/parsing/pyparsing/2020/11/08/mini-query-language-with-python-and-pyparsing.html)
 
 - Zach Todd [@zchtodd](https://twitter.com/zchtodd) - [Building Parsers for fun and profit with Pyparsing](https://dev.to/zchtodd/building-parsers-for-fun-and-profit-with-pyparsing-4l9e)
