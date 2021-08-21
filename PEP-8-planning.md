@@ -1,3 +1,5 @@
+_[The first step in PEP8 naming is taking place with release 3.0.0. PEP8 names have been implemented throughout, with compatibility synonyms defined.]_
+
 Migration of Pyparsing's API over to PEP-8 will be a multi-step process, 
 involving synonym definitions of many methods, method arguments, and module-level variables to provide a 
 migration path for existing pyparsing users. These include:
@@ -17,7 +19,7 @@ migration path for existing pyparsing users. These include:
     - `matchPreviousLiteral` -> `MatchPreviousLiteral`
     - `matchPreviousExpr` -> `MatchPreviousExpr`
     - `originalTextFor` -> `OriginalTextFor`
-    - `locatedExpr` -> `LocatedExpr`
+    - `locatedExpr` -> `Located` [done in 3.0.0]
     - `nestedExpr` -> `NestedExpr`
     - `indentedBlock` -> `IndentedBlock`
     - `opAssoc` -> `OpAssoc`
@@ -45,7 +47,7 @@ migration path for existing pyparsing users. These include:
     - `punc8bit` (may be deprecated in favor of `pyparsing_unicode.Latin1.printables`)
     - `srange`
 
- - renaming (with retained synonyms):
+ - renaming (with retained synonyms) [done in 3.0.0]:
     - `quotedString` -> `quoted_string`
     - `dblQuotedString` -> `dbl_quoted_string`
     - `sglQuotedString` -> `sgl_quoted_string`
