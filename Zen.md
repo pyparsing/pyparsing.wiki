@@ -22,5 +22,4 @@
 * No separate code-generation step (like lex/yacc)
 * No forced naming conventions (like PLY)
 * Stay Pure Python
-* Lightweight packaging – single .py file
 * Liberally licensed (MIT license – free for commercial use)
