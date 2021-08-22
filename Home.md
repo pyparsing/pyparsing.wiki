@@ -20,7 +20,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * ProDy - Protein Dynamics and Sequence Analysis - parser of a sophisticated atom selection grammar. "This makes every user a power user by enabling fast access to and easy handling of atomic data via simple selection statements." (http://prody.csb.pitt.edu/index.html)
 * classad - parser of ClassAd syntax for HTCondor [GitHub repo](https://github.com/MaineKuehn/classad) / [language specification](https://research.cs.wisc.edu/htcondor/classad/refman.pdf)
 * graphql-python - experimental parser of the GraphQL language [GitHub repo](https://github.com/lsmag/graphql-python)
-* zhpy - interpreter pre-processor to convert Chinese keywords into Python English
+* zhpy - interpreter pre-processor to convert Chinese keywords into Python English [GitHub repo](https://github.com/gasolin/zhpy)
 * whoosh - search library using pyparsing as a search query parser
 * pingparsing - parser for `ping` command on various OS [GitHub repo](https://github.com/thombashi/pingparsing)
 * PyContracts - parser of parameter preconditions (`a='int,>0'`) [GitHub repo](https://github.com/AndreaCensi/contracts)
