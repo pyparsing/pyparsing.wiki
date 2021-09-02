@@ -22,7 +22,7 @@ It is easy to misinterpret the meaning of the `Word` class this way, but `Word("
     art
     ratatattat
 
-To match the actual string "start", you should use the `Literal` or `Keyword` class. (`Literal` will match "start" even if it is part of a longer word, like "startup"; `Keyword will only match "start" as its own word.)
+To match the actual string "start", you should use the `Literal` or `Keyword` class. (`Literal` will match "start" even if it is part of a longer word, like "startup"; `Keyword` will only match "start" as its own word.)
 
 
 ### `Word(printables + " \n")` will match *everything*
