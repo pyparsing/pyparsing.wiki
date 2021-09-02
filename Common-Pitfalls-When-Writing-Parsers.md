@@ -72,9 +72,9 @@ which *works*, but also matches any of the following:
 Instead, use the two-argument form of the `Word` class, in which the first argument gives the allowable leading characters, and the second argument gives the 
 allowable body characters:
 
-    identifier = Word(alphas + "_", alphanums + "_")
+    identifier = Word(alphas + "_", alphanums + "_").setName("identifier")
 
-This enforces that the character group *only* allows alpha or "_" characters, while the body may also include numeric digits.
+This enforces that the character group *only* allows leading alpha or "_" characters, while the body may also include numeric digits.
 
 
 ### `identifier = Word(alphanums + "._")` should be `delimitedList(Word(alphas, alphanums + '_'), '.', combine=True)`
@@ -90,8 +90,8 @@ While this still enforces that the identifier starts with an alpha or `"_"`, it 
 
 Using this:
 
-    identifier = Word(alphas + "_", alphanums + "_")
-    qualified_identifier = delimitedList(identifier, ".", combine=True)
+    identifier = Word(alphas + "_", alphanums + "_").setName("identifier")
+    qualified_identifier = delimitedList(identifier, ".", combine=True).setName("qualified_identifier")
 
 is the preferred form.
 
@@ -141,7 +141,7 @@ pyparsing included real number parsing in their examples. However, at parse time
 in a parser, and so would be parsed (or attempted to parse) many, many times. I now recommend using the pre-defined expressions in `pyparsing_common`, `real` or `number`
 (which also include parse actions to do the conversion from str to float), but if you must define your own, use the `Regex` class:
 
-    real_number = Regex(r"\d+\.\d+")
+    real_number = Regex(r"\d+\.\d+").setName("real number")
 
 
 ### `Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"
