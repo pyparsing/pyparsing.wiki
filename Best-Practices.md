@@ -6,6 +6,7 @@ _(Under construction - more details to follow)_
 - [Use results names](#use-results-names)
 - [Use parse actions](#use-parse-actions)
 - [Use pre-defined expressions](#use-pre-defined-expressions)
+- [Prefer Keywords over Literals](#prefer-keywords-over-literals)
 - [Test your parser in pieces](#test-your-parser-in-pieces)
 - [Test your parser using `runTests()`](#test-your-parser-using-runtests)
 - [View your parsed results using `pprint()` and `dump()`](#view-your-parsed-results-using-pprint-and-dump)
@@ -18,6 +19,8 @@ _(Under construction - more details to follow)_
 ### Use parse actions
 
 ### Use pre-defined expressions
+
+### Prefer Keywords over Literals
 
 ### Test your parser in pieces
 
