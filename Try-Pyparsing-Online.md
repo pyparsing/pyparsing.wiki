@@ -1,5 +1,6 @@
 The following online Python sites offer pyparsing as a pre-installed module (though several are still using older versions):
 
+* [Pyodide - recommended](https://pyodide.org/en/stable/console.html)
 * [Repl.it](https://repl.it/)
 * [trinket.io](https://trinket.io/)
 * [pythonanywhere.com](https://www.pythonanywhere.com)
