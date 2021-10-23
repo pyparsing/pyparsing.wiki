@@ -53,7 +53,7 @@ when not finding "end" afterward.
 The solution is to use the `stopOn` argument to `OneOrMore`, which tells it that "end" is a terminating sentinel value, and once seen, the `OneOrMore` repetition parsing
 should stop:
 
-    word_section = "start" + OneOrMore(body_word, stopOn="end") + "end"
+    word_section = "start" + OneOrMore(body_word, stopOn=Keyword("end")) + "end"
 
 
 ### `identifier = Word(alphanums + "_")` should be `Word(alphas + '_', alphanums + '_')`
