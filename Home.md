@@ -12,7 +12,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * setuptools - parser for cracking various version dependency strings
 * httplib2 - parser for auth headers [GitHub repo](https://github.com/httplib2/httplib2)
 * Parametric_Curve_FP - parses mathematical expressions to visualize resulting curves [GitHub repo](https://github.com/mwganson/Parametric_Curve_FP)
-* plaso - timeline data aggregator (Super Timeline All The Things) [GitHub repor](https://github.com/log2timeline/plaso)
+* plaso - timeline data aggregator (Super Timeline All The Things) [GitHub repro](https://github.com/log2timeline/plaso)
 * copybook - parser for VSAM copybooks [GitHub repo](https://github.com/zalmane/copybook)
 * handcalcs - library to render Python calculation code automatically in Latex, especially useful in Jupyter Notebooks [GitHub repo](https://github.com/connorferster/handcalcs)
 * matplotlib - TeX parser in mathtext
