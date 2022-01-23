@@ -10,8 +10,7 @@ Here are some of the more common parser development mistakes that creep into eve
 - [`Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"](#literalif-should-be-keywordif-if-if-must-be-distinguished-from-ifactor)
 - [`Literal("if not")` should be `Literal("if") + Literal("not")`](#literalif-not-should-be-literalif--literalnot)
 - [Using `forward_expr << term1 | term2` does not parse `term2`](#using-forward_expr--term1--term2-does-not-parse-term2)
-
-
+- [Using `scan_string` with an expression using negative lookahead (`~` operator)](#using-scan_string-with-an-expression-using-negative-lookahead--operator)
 
 ### `Word("start")` should be `Literal("start")`
 
@@ -178,3 +177,55 @@ or:
 
     forward_expr << (term1 | term2)
 
+
+### Using `scan_string` with an expression using negative lookahead (`~` operator)
+
+The negative lookahead works in `pyparsing` for normal calls to `parse_string`, but is inherently limited when used in `scan_string` or its two related methods `transform_string` and `search_string` (which are just thin wrappers around `scan_string`).
+
+Say you have a grammar to parse identifiers, that don't start with keywords, and `input` and `print` are keywords.
+
+    text = "input x y print x y"
+
+    keyword = one_of("print input", as_keyword=True)
+    identifier = ~keyword + Word(alphas, alphanums)
+
+parse_string does what we want
+
+    result = (keyword + Group(ZeroOrMore(identifier))).parse_string(text)
+    print(result)
+
+    ['input', ['x', 'y']]
+
+But not so with scan_string. Scanning a character at a time will not match 'input', but will match 'nput'
+
+    print(identifier.search_string(text))
+
+    [['nput'], ['x'], ['y'], ['rint'], ['x'], ['y']]
+
+Upcase identifiers will upcase more than we want:
+
+    identifier.add_parse_action(pyparsing_common.upcase_tokens)
+    print(identifier.transform_string(text))
+
+    iNPUTXY pRINTXY
+
+Making our transformer recognize keywords, but not transform them is one solution.
+
+    identifier = Word(alphas, alphanums)
+    identifier.add_parse_action(pyparsing_common.upcase_tokens)
+    transformer = keyword | identifier
+    print(transformer.transform_string(text))
+
+    input X Y print X Y
+
+Adding `WordStart` before the negative lookahead is another.
+
+    identifier = WordStart() + ~keyword + Word(alphas, alphanums)
+    print(identifier.search_string(text))
+    identifier.add_parse_action(pyparsing_common.upcase_tokens)
+    print(identifier.transform_string(text))
+
+    [['x'], ['y'], ['x'], ['y']]
+    input X Y print X Y
+
+Adding `WordStart()` before the negative lookahead is probably the cleaner solution.
