@@ -49,7 +49,3 @@ Also, there is [this fascinating SlideShare presentation](https://www.slideshare
 
 Pyparsing is freely available under the MIT License. pyparsing is now included as part of the Tidelift Subscription. Get commercial maintenance and assurances, while supporting my work. More info at [Tidelift.com](https://tidelift.com/subscription/pkg/pypi-pyparsing?utm_source=pypi-pyparsing&utm_medium=social&utm_campaign=enterprise)
 
-
-## Acknowledgments
-
-Special thanks to [JetBrains](https://www.jetbrains.com/) for providing a full professional development license for their suite of products, in support of this open source project!
