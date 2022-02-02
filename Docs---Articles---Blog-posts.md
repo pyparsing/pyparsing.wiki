@@ -1,6 +1,8 @@
 This page will carry links to other online articles and blog posts that talk about or have tutorial info on pyparsing.
 
-- Kamon Ayeva and Sakis Kasampalis, "Mastering Python Design Patterns, 2d Ed.", Packt Publishing [book](https://www.packtpub.com/product/mastering-python-design-patterns-second-edition/9781788837484) - Illustrates the Interpreter pattern with a simple home device control command language
+- Kamon Ayeva and Sakis Kasampalis, "Mastering Python Design Patterns, 2d Ed.", Packt Publishing, 2018 [book](https://www.packtpub.com/product/mastering-python-design-patterns-second-edition/9781788837484) - Illustrates the Interpreter pattern with a simple home device control command language
+
+- Mark Summerfield, "Programming in Python 3, 2d Ed.", Addison-Wesley, 2010 [book](http://www.qtrac.eu/py3book.html) - Chapter on parsing includes an verview of pyparsing (with a comparative section for PLY), and a toy language for music playlists.
 
 - Wikipedia - article on [Scannerless Parsing](https://en.wikipedia.org/wiki/Scannerless_parsing)
 
