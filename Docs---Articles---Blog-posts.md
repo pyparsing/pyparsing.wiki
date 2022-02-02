@@ -1,5 +1,7 @@
 This page will carry links to other online articles and blog posts that talk about or have tutorial info on pyparsing.
 
+- Kamon Ayeva and Sakis Kasampalis, "Mastering Python Design Patterns, 2d Ed.", Packt Publishing [book](https://www.packtpub.com/product/mastering-python-design-patterns-second-edition/9781788837484) - Illustrates the Interpreter pattern with a simple home device control command language
+
 - Wikipedia - article on [Scannerless Parsing](https://en.wikipedia.org/wiki/Scannerless_parsing)
 
 - Scott Johnson - [Parsing Oracle TNS Files in Python](https://unparameterized.blogspot.com/2021/02/parsing-oracle-tns-files-in-python.html)
