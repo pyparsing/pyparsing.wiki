@@ -1,4 +1,4 @@
-Current docs for latest build of pyparsing can be found online [here](https://pyparsing-docs.readthedocs.io/en/latest/index.html). 
+Current docs for latest build of pyparsing can be found online [here](https://pyparsing-docs.readthedocs.io/en/latest/). 
 
 Older docs in previous EpyDoc format can be found [here](https://pythonhosted.org/pyparsing/pyparsing-module.html). These are only current as of pyparsing 2.2.0, as readthedocs has become the _de facto_ standard for uploading docs via pypi.
 
