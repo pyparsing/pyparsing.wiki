@@ -8,6 +8,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 
 ## Who's Using Pyparsing
 
+* periodictable - library for working with chemical and molecular properties and formulas [GitHub repo](https://github.com/pkienzle/periodictable)
 * pyparsing_helper - GUI for experimenting and testing your pyparsing parsers [GitHub repo](https://github.com/techtonik/pyparsing_helper); from [Catherine Devlin's original blog post](https://catherinedevlin.blogspot.com/2009/01/pyparsinghelper.html), saved to GitHub by techtonik
 * setuptools - parser for cracking various version dependency strings
 * httplib2 - parser for auth headers [GitHub repo](https://github.com/httplib2/httplib2)
