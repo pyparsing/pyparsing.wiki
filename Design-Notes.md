@@ -99,6 +99,11 @@ Giving us this structured result:
 
     ['pad', [['s', 'str'], ['min', 'int'], ['max', 'int']], 'str']
 
+If we run this parser against our original list of function definitions, we will
+see another benefit: _every_ function always returns exactly 3 elements. Even those
+that have no defined arguments, such as the one for `sin`, will include an empty 
+list for the second element.
+
 And lastly, to make it easier to access the individual parts of the results, 
 we'll add results names to the grammar definition:
 
