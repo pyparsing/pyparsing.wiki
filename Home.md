@@ -8,36 +8,37 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 
 ## Who's Using Pyparsing
 
-* ioc_finder - utility for finding IOC's ([indicators of compromise](https://www.techtarget.com/searchsecurity/definition/Indicators-of-Compromise-IOC)) in bodies of text [GitHub repo](https://github.com/fhightower/ioc-finder)
-* periodictable - library for working with chemical and molecular properties and formulas [GitHub repo](https://github.com/pkienzle/periodictable)
-* pyparsing_helper - GUI for experimenting and testing your pyparsing parsers [GitHub repo](https://github.com/techtonik/pyparsing_helper); from [Catherine Devlin's original blog post](https://catherinedevlin.blogspot.com/2009/01/pyparsinghelper.html), saved to GitHub by techtonik
+* Microsoft Guidance- parser for template markup for automating interactions with Large Language Models [GitHub repo](https://github.com/microsoft/guidance)
 * setuptools - parser for cracking various version dependency strings
-* httplib2 - parser for auth headers [GitHub repo](https://github.com/httplib2/httplib2)
-* Parametric_Curve_FP - parses mathematical expressions to visualize resulting curves [GitHub repo](https://github.com/mwganson/Parametric_Curve_FP)
-* plaso - timeline data aggregator (Super Timeline All The Things) [GitHub repro](https://github.com/log2timeline/plaso)
-* copybook - parser for VSAM copybooks [GitHub repo](https://github.com/zalmane/copybook)
-* handcalcs - library to render Python calculation code automatically in Latex, especially useful in Jupyter Notebooks [GitHub repo](https://github.com/connorferster/handcalcs)
 * matplotlib - TeX parser in mathtext
 * pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
-* pccc (Python Conventional Commit Checker) - parser/validator of commit messages per the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/#specification) - [GitHub repo](https://github.com/jeremyagray/pccc)
-* ProDy - Protein Dynamics and Sequence Analysis - parser of a sophisticated atom selection grammar. "This makes every user a power user by enabling fast access to and easy handling of atomic data via simple selection statements." (http://prody.csb.pitt.edu/index.html)
-* classad - parser of ClassAd syntax for HTCondor [GitHub repo](https://github.com/MaineKuehn/classad) / [language specification](https://research.cs.wisc.edu/htcondor/classad/refman.pdf)
+* httplib2 - parser for auth headers [GitHub repo](https://github.com/httplib2/httplib2)
+* handcalcs - library to render Python calculation code automatically in Latex, especially useful in Jupyter Notebooks [GitHub repo](https://github.com/connorferster/handcalcs)
 * graphql-python - experimental parser of the GraphQL language [GitHub repo](https://github.com/lsmag/graphql-python)
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English [GitHub repo](https://github.com/gasolin/zhpy)
 * whoosh - search library using pyparsing as a search query parser
 * pingparsing - parser for `ping` command on various OS [GitHub repo](https://github.com/thombashi/pingparsing)
 * PyContracts - parser of parameter preconditions (`a='int,>0'`) [GitHub repo](https://github.com/AndreaCensi/contracts)
 * ViperMonkey - a VBA parser and emulation engine to analyze malicious macros
+* bob - BobBuildTool - parser of build commands [GitHub repo](https://github.com/BobBuildTool/bob)
+* Crumble - automation scripting language - [Redfern Electronics](https://redfernelectronics.co.uk/crumble-getting-started/)
+* RoboComp - open source robotics framework [GitHub repo](https://github.com/robocomp/robocomp)
+* ioc_finder - utility for finding IOC's ([indicators of compromise](https://www.techtarget.com/searchsecurity/definition/Indicators-of-Compromise-IOC)) in bodies of text [GitHub repo](https://github.com/fhightower/ioc-finder)
+* periodictable - library for working with chemical and molecular properties and formulas [GitHub repo](https://github.com/pkienzle/periodictable)
+* pyparsing_helper - GUI for experimenting and testing your pyparsing parsers [GitHub repo](https://github.com/techtonik/pyparsing_helper); from [Catherine Devlin's original blog post](https://catherinedevlin.blogspot.com/2009/01/pyparsinghelper.html), saved to GitHub by techtonik
+* Parametric_Curve_FP - parses mathematical expressions to visualize resulting curves [GitHub repo](https://github.com/mwganson/Parametric_Curve_FP)
+* plaso - timeline data aggregator (Super Timeline All The Things) [GitHub repro](https://github.com/log2timeline/plaso)
+* copybook - parser for VSAM copybooks [GitHub repo](https://github.com/zalmane/copybook)
+* pccc (Python Conventional Commit Checker) - parser/validator of commit messages per the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/#specification) - [GitHub repo](https://github.com/jeremyagray/pccc)
+* ProDy - Protein Dynamics and Sequence Analysis - parser of a sophisticated atom selection grammar. "This makes every user a power user by enabling fast access to and easy handling of atomic data via simple selection statements." (http://prody.csb.pitt.edu/index.html)
+* classad - parser of ClassAd syntax for HTCondor [GitHub repo](https://github.com/MaineKuehn/classad) / [language specification](https://research.cs.wisc.edu/htcondor/classad/refman.pdf)
 * ddlparse - parser for SQL DDL CREATE TABLE statements [GitHub repo](https://github.com/shinichi-takii/ddlparse)
 * undebt - code refactoring and cleanup utility, developed by [Yelp Engineering](https://engineeringblog.yelp.com/2016/08/undebt-how-we-refactored-3-million-lines-of-code.html)
 * recurser - interactive web demo to illustrate principles of recursion; implements a simple language for user-input recursive code [GitHub repo](https://github.com/zchtodd/recurser)
 * nginxparser - an nginx configuration parser [GitHub repo](https://github.com/fatiherikli/nginxparser)
 * pyparsing-highlighting - alternative to Pygments using pyparsing parsers [GitHub repo](https://github.com/crowsonkb/pyparsing-highlighting)
 * ezdxf - DXF document parser (https://ezdxf.mozman.at/)
-* bob - BobBuildTool - parser of build commands [GitHub repo](https://github.com/BobBuildTool/bob)
-* Crumble - automation scripting language - [Redfern Electronics](https://redfernelectronics.co.uk/crumble-getting-started/)
-* RoboComp - open source robotics framework [GitHub repo](https://github.com/robocomp/robocomp)
 
 See [this list](https://libraries.io/pypi/pyparsing/dependents) at libraries.io.
 
