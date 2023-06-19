@@ -8,16 +8,16 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 
 ## Who's Using Pyparsing
 
-* Microsoft Guidance- parser for template markup for automating interactions with Large Language Models [GitHub repo](https://github.com/microsoft/guidance)
 * setuptools - parser for cracking various version dependency strings
 * matplotlib - TeX parser in mathtext
 * pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
 * httplib2 - parser for auth headers [GitHub repo](https://github.com/httplib2/httplib2)
-* handcalcs - library to render Python calculation code automatically in Latex, especially useful in Jupyter Notebooks [GitHub repo](https://github.com/connorferster/handcalcs)
-* graphql-python - experimental parser of the GraphQL language [GitHub repo](https://github.com/lsmag/graphql-python)
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English [GitHub repo](https://github.com/gasolin/zhpy)
 * whoosh - search library using pyparsing as a search query parser
+* Microsoft Guidance- parser for template markup for automating interactions with Large Language Models [GitHub repo](https://github.com/microsoft/guidance)
+* handcalcs - library to render Python calculation code automatically in Latex, especially useful in Jupyter Notebooks [GitHub repo](https://github.com/connorferster/handcalcs)
+* graphql-python - experimental parser of the GraphQL language [GitHub repo](https://github.com/lsmag/graphql-python)
 * pingparsing - parser for `ping` command on various OS [GitHub repo](https://github.com/thombashi/pingparsing)
 * PyContracts - parser of parameter preconditions (`a='int,>0'`) [GitHub repo](https://github.com/AndreaCensi/contracts)
 * ViperMonkey - a VBA parser and emulation engine to analyze malicious macros
