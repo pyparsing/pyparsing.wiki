@@ -6,6 +6,8 @@ This page will carry links to other online articles and blog posts that talk abo
 
 - Wikipedia - article on [Scannerless Parsing](https://en.wikipedia.org/wiki/Scannerless_parsing)
 
+- Dan Lamanna - [Building Search DSLs with Django](https://danlamanna.com/posts/building-search-dsls-with-django/) - nice walkthrough building up a small search parser that uses a parse action to convert `ParseResults` to Django `Q` objects
+
 - Scott Johnson - [Parsing Oracle TNS Files in Python](https://unparameterized.blogspot.com/2021/02/parsing-oracle-tns-files-in-python.html)
 
 - Pantelis Vratsalis - [Parsing a mini query language with python and pyparsing](https://m1lt0n.github.io/python/parsing/pyparsing/mini-query-language-with-python-and-pyparsing/)
