@@ -16,6 +16,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English [GitHub repo](https://github.com/gasolin/zhpy)
 * whoosh - search library using pyparsing as a search query parser
 * Microsoft Guidance- parser for template markup for automating interactions with Large Language Models [GitHub repo](https://github.com/microsoft/guidance)
+* TScript (Pinterest) - internal DSL for querying and alerting on observability time series data [article (Medium)](https://medium.com/pinterest-engineering/analyzing-time-series-for-pinterest-observability-95f8cc0c5885)
 * handcalcs - library to render Python calculation code automatically in Latex, especially useful in Jupyter Notebooks [GitHub repo](https://github.com/connorferster/handcalcs)
 * graphql-python - experimental parser of the GraphQL language [GitHub repo](https://github.com/lsmag/graphql-python)
 * pingparsing - parser for `ping` command on various OS [GitHub repo](https://github.com/thombashi/pingparsing)
