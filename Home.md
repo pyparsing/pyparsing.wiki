@@ -13,6 +13,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
 * httplib2 - parser for auth headers [GitHub repo](https://github.com/httplib2/httplib2)
+* godot_parser - parser of Godot game engine scene (.tscn) and resource (.tres) files [GitHub repo](https://github.com/stevearc/godot_parser)
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English [GitHub repo](https://github.com/gasolin/zhpy)
 * whoosh - search library using pyparsing as a search query parser
 * Microsoft Guidance- parser for template markup for automating interactions with Large Language Models [GitHub repo](https://github.com/microsoft/guidance)
