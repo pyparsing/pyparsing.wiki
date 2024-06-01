@@ -49,10 +49,14 @@ This is a common problem:
 The problem here is that the terminating "end" *also* matches `body_word`, so it will be included in the tokens parsed in `OneOrMore(body_word)`, and then fail
 when not finding "end" afterward.
 
-The solution is to use the `stopOn` argument to `OneOrMore`, which tells it that "end" is a terminating sentinel value, and once seen, the `OneOrMore` repetition parsing
+The solution is to use the `stop_on` argument to `OneOrMore`, which tells it that "end" is a terminating sentinel value, and once seen, the `OneOrMore` repetition parsing
 should stop:
 
-    word_section = "start" + OneOrMore(body_word, stopOn=Keyword("end")) + "end"
+    word_section = "start" + OneOrMore(body_word, stop_on=Keyword("end")) + "end"
+
+Using slicing notation for repetition, this can also be written as:
+
+    word_section = "start" + body_word[1,: "end"] + "end
 
 
 ### `identifier = Word(alphanums + "_")` should be `Word(alphas + '_', alphanums + '_')`
@@ -61,7 +65,7 @@ Another variation on the `Word` class pitfall is defining an identifier expressi
 
     identifier = Word(alphanums+"_")
 
-which *works*, but also matches any of the following:
+which *works*, but also matches any of the following (none of which are valid identifiers):
 
     57
     321_
@@ -71,14 +75,14 @@ which *works*, but also matches any of the following:
 Instead, use the two-argument form of the `Word` class, in which the first argument gives the allowable leading characters, and the second argument gives the 
 allowable body characters:
 
-    identifier = Word(alphas + "_", alphanums + "_").setName("identifier")
+    identifier = Word(alphas + "_", alphanums + "_").set_name("identifier")
 
 This enforces that the character group *only* allows leading alpha or "_" characters, while the body may also include numeric digits.
 
 
-### `identifier = Word(alphanums + "._")` should be `delimitedList(Word(alphas, alphanums + '_'), '.', combine=True)`
+### `identifier = Word(alphanums + "._")` should be `DelimitedList(Word(alphas, alphanums + '_'), '.', combine=True)`
 
-I recommend `delimitedList` with `combine=True` for dot-qualified variable names such as "namespace.var.attribute". It is tempting to modify the 
+I recommend `DelimitedList` with `combine=True` for dot-qualified variable names such as "namespace.var.attribute". It is tempting to modify the 
 identifier expression from before by just adding a "." to the allowable body characters:
 
     identifier = Word(alphas + "_", alphanums + "_.")
@@ -89,8 +93,8 @@ While this still enforces that the identifier starts with an alpha or `"_"`, it 
 
 Using this:
 
-    identifier = Word(alphas + "_", alphanums + "_").setName("identifier")
-    qualified_identifier = delimitedList(identifier, ".", combine=True).setName("qualified_identifier")
+    identifier = Word(alphas + "_", alphanums + "_").set_name("identifier")
+    qualified_identifier = DelimitedList(identifier, ".", combine=True).set_name("qualified_identifier")
 
 is the preferred form.
 
@@ -140,7 +144,7 @@ pyparsing included real number parsing in their examples. However, at parse time
 in a parser, and so would be parsed (or attempted to parse) many, many times. I now recommend using the pre-defined expressions in `pyparsing_common`, `real` or `number`
 (which also include parse actions to do the conversion from str to float), but if you must define your own, use the `Regex` class:
 
-    real_number = Regex(r"\d+\.\d+").setName("real number")
+    real_number = Regex(r"\d+\.\d+").set_name("real number")
 
 
 ### `Literal("if")` should be `Keyword("if")` if "if" must be distinguished from "ifactor"
