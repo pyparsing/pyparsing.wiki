@@ -10,6 +10,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 
 * setuptools - parser for cracking various version dependency strings
 * matplotlib - TeX parser in mathtext
+* pySigma - parser/evaluator of boolean condition expressions (used in Homebrew) [GitHub repo](https://github.com/SigmaHQ/pySigma)
 * dbus-signature-parsing - parsing DBUS method signatures [GitHub repo](https://github.com/stratis-storage/dbus-signature-pyparsing)
 * pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
