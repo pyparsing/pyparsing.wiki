@@ -58,6 +58,7 @@ This page will carry links to other online articles and blog posts that talk abo
    - [Part II](https://blog.close.com/sales-data-search-writing-a-query-parser-ast-using/)
 
 - Paul McGuire's _Things Python_ blog
+   - [Repetition in pyparsing - why is it so dumb?](https://thingspython.wordpress.com/2024/06/01/repetition-in-pyparsing-why-is-it-so-dumb/)
    - [Parsing superscript exponents](https://thingspython.wordpress.com/2018/12/22/adventures-in-unicode-parsing-superscript-exponent)
    - [Pyparsing Walkthrough - Letter Ranges](https://thingspython.wordpress.com/2021/01/01/pyparsing-walkthrough-letter-ranges/)
 
