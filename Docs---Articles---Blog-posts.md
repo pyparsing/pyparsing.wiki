@@ -32,6 +32,8 @@ This page will carry links to other online articles and blog posts that talk abo
 
 - Redouane Zait - [Flexible date arguments using argparse and pyparsing](https://www.pythonup.com/flexible-date-arguments-using-argparse-and-pyparsing/)
 
+- Rosetta Code - [Parse an IP Address - Python Using Pyparsing](https://rosettacode.org/wiki/Parse_an_IP_Address#Python:_Using_pyparsing)
+
 - Yelp Engineering - [Undebt automated refactoring utility](https://engineeringblog.yelp.com/2016/08/undebt-how-we-refactored-3-million-lines-of-code.html)
    - [GitHub repo](https://github.com/Yelp/undebt)
  
