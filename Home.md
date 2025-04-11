@@ -29,6 +29,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * ViperMonkey - a VBA parser and emulation engine to analyze malicious macros
 * bob - BobBuildTool - parser of build commands [GitHub repo](https://github.com/BobBuildTool/bob)
 * Crumble - automation scripting language - [Redfern Electronics](https://redfernelectronics.co.uk/crumble-getting-started/)
+* avimigrationtools - VMware conversion utility for AVI Load Balancer [docs](https://techdocs.broadcom.com/us/en/vmware-security-load-balancing/avi-load-balancer/avi-load-balancer/30-2/vmware-avi-load-balancer-installation-guide/installing-nsx-alb-in-vmware-nsx-t-environments/nsx-v-to-avi-load-balancer-migration-tool.html) [pypi](https://pypi.org/project/avimigrationtools/)
 * RoboComp - open source robotics framework [GitHub repo](https://github.com/robocomp/robocomp)
 * ioc_finder - utility for finding IOC's ([indicators of compromise](https://www.techtarget.com/searchsecurity/definition/Indicators-of-Compromise-IOC)) in bodies of text [GitHub repo](https://github.com/fhightower/ioc-finder)
 * periodictable - library for working with chemical and molecular properties and formulas [GitHub repo](https://github.com/pkienzle/periodictable)
