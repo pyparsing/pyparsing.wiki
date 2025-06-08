@@ -15,6 +15,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * Open vSwitch - filter expression parser for virtual network switch configuration [website](https://www.openvswitch.org/), [GitHub repo](https://github.com/openvswitch/ovs)
 * pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
+* great-expectations - parser to evaluate embedded expressions [GitHub repo](great_expectations)
 * holoviews - parser for embedded DSL for "magic" line commands [GitHub repo](https://github.com/holoviz/holoviews)
 * httplib2 - parser for auth headers [GitHub repo](https://github.com/httplib2/httplib2)
 * godot_parser - parser of Godot game engine scene (.tscn) and resource (.tres) files [GitHub repo](https://github.com/stevearc/godot_parser)
