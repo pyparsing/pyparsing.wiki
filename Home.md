@@ -21,7 +21,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * httplib2 - parser for auth headers [GitHub repo](https://github.com/httplib2/httplib2)
 * godot_parser - parser of Godot game engine scene (.tscn) and resource (.tres) files [GitHub repo](https://github.com/stevearc/godot_parser)
 * zhpy - interpreter pre-processor to convert Chinese keywords into Python English [GitHub repo](https://github.com/gasolin/zhpy)
-* whoosh - search library using pyparsing as a search query parser
+* whoosh - search library using pyparsing as a search query parser (whoosh has migrated from pyparsing to its own bespoke parser)
 * Microsoft Guidance- parser for template markup for automating interactions with Large Language Models [GitHub repo](https://github.com/microsoft/guidance)
 * TScript (Pinterest) - internal DSL for querying and alerting on observability time series data [article (Medium)](https://medium.com/pinterest-engineering/analyzing-time-series-for-pinterest-observability-95f8cc0c5885)
 * handcalcs - library to render Python calculation code automatically in Latex, especially useful in Jupyter Notebooks [GitHub repo](https://github.com/connorferster/handcalcs)
