@@ -10,6 +10,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 
 * setuptools - parser for cracking various version dependency strings
 * matplotlib - TeX parser in mathtext
+* Apache iceberg-python - Python implementation of the [Iceberg table spec](https://iceberg.apache.org/spec/). [Github repo](https://github.com/apache/iceberg-python)
 * brian2 - A clock-driven simulator for spiking neural networks [Github repo](https://github.com/brian-team/brian2)
 * pySigma - parser/evaluator of boolean condition expressions (used in Homebrew) [GitHub repo](https://github.com/SigmaHQ/pySigma)
 * dbus-signature-parsing - parsing DBUS method signatures [GitHub repo](https://github.com/stratis-storage/dbus-signature-pyparsing)
