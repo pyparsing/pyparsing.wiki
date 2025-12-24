@@ -14,6 +14,7 @@ You can read and post comments, links, questions, and suggestions (and brag on y
 * brian2 - A clock-driven simulator for spiking neural networks [Github repo](https://github.com/brian-team/brian2)
 * pySigma - parser/evaluator of boolean condition expressions (used in Homebrew) [GitHub repo](https://github.com/SigmaHQ/pySigma)
 * dbus-signature-parsing - parsing DBUS method signatures [GitHub repo](https://github.com/stratis-storage/dbus-signature-pyparsing)
+* DendroTweaks - NMODL parser/converter to Python [article](https://elifesciences.org/articles/103324) [homepage](https://dendrotweaks.dendrites.gr/)
 * Open vSwitch - filter expression parser for virtual network switch configuration [website](https://www.openvswitch.org/), [GitHub repo](https://github.com/openvswitch/ovs)
 * pydot - parser of Graphviz DOT language
 * poetry - parsing requirement and marker strings
